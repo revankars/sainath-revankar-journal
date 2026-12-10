@@ -160,6 +160,7 @@ const addSearchEntry = entry => searchIndex.push({
 });
 const sitePages = [
   { path: "index.html", title: "Home", type: "Home page", html: homeOutput },
+  { path: "journal/index.html", title: "Journal", type: "Journal page" },
   { path: "about.html", title: "About", type: "About page" },
   { path: "certifications.html", title: "Credentials", type: "Credentials page" },
   { path: "testimonials.html", title: "Testimonials", type: "Testimonials page" },
