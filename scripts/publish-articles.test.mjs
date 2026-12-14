@@ -87,6 +87,14 @@ test("site search index covers articles, projects, credentials and internal dest
   assert.ok(searchIndex.some(entry => entry.title === "Marketo Lead Uploader" && entry.url === "projects.html#marketo-lead-uploader"));
   assert.ok(searchIndex.some(entry => entry.type === "Credentials page"
     && entry.content.includes("Adobe Certified Master - Adobe Analytics Architect")));
+  const credentialsHtml = await read("certifications.html");
+  const cardTitles = [...credentialsHtml.matchAll(/<article class="credential"[^>]*>[\s\S]*?<h3>([\s\S]*?)<\/h3>/g)];
+  const credentialEntries = searchIndex.filter(entry => entry.type === "Credential" || entry.type === "Honor");
+  assert.equal(credentialEntries.length, cardTitles.length);
+  assert.ok(credentialEntries.some(entry => entry.title === "Claude Code in Action"
+    && entry.type === "Credential" && entry.content.includes("Anthropic")
+    && entry.url === "certifications.html"));
+  assert.ok(credentialEntries.some(entry => entry.title === "TARGET’s Annual Award" && entry.type === "Honor"));
   assert.ok(searchIndex.some(entry => entry.title === "Testimonials"
     && entry.type === "Testimonials page" && entry.url === "testimonials.html"));
   assert.ok(searchIndex.some(entry => entry.title.startsWith("Understanding Merchandising eVars")
@@ -136,6 +144,18 @@ test("site search returns relevant results and handles empty matches", async () 
   assert.ok(status.textContent.includes("result"));
   assert.ok(results.children.some(item => item.children.some(child =>
     child.children?.some(link => link.textContent.startsWith("Understanding Merchandising eVars")))));
+  for (const query of ["certificates", "Anthropic certificate Claude", "Tealium certification expired", "98c7d9d6"]) {
+    input.value = query;
+    input.listeners.input();
+    const links = results.children.map(item => item.children[1].children[0]);
+    const expected = query === "certificates" || query === "Anthropic certificate Claude"
+      ? "Claude Code in Action"
+      : query === "Tealium certification expired"
+        ? "AudienceStream - Product Certification"
+        : "Adobe Certified Master - Adobe Analytics Architect";
+    assert.ok(links.some(link => link.textContent === expected
+      && link.href === "https://example.test/certifications.html"), query);
+  }
   input.value = "no matching content phrase";
   input.listeners.input();
   assert.match(status.textContent, /No results/);
@@ -193,6 +213,10 @@ test("the navigation search opens results in an on-page dialog", async () => {
   assert.ok(results.children.length > 0);
   const links = results.children.flatMap(item => item.children[1].children);
   assert.ok(links.some(link => link.href.startsWith("https://example.test/site/")));
+  input.value = "Anthropic certificate Claude";
+  input.listeners.input();
+  assert.ok(results.children.some(item => item.children[1].children.some(link =>
+    link.textContent === "Claude Code in Action" && link.href === "https://example.test/site/certifications.html")));
   const closeButton = elements.find(element => element.className === "site-search-dialog-close");
   closeButton.listeners.click();
   assert.equal(dialog.open, false);

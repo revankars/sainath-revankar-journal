@@ -192,6 +192,21 @@ for (const match of projectHtml.matchAll(/<article class="project"(?: id="([^"]+
     content: htmlToText(match[2])
   });
 }
+const credentialsHtml = await read("certifications.html");
+for (const section of credentialsHtml.split(/(?=<div class="credential-section">)/)) {
+  const isHonor = section.includes('<div class="eyebrow">HONORS & AWARDS</div>');
+  for (const match of section.matchAll(/<article class="credential"[^>]*>([\s\S]*?)<\/article>/g)) {
+    const title = htmlToText(match[1].match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i)?.[1] || "");
+    if (!title) throw new Error("Credential card is missing a title in the search index.");
+    const content = match[1].replace(/<div class="credential-mark"[^>]*>[\s\S]*?<\/div>/i, "");
+    addSearchEntry({
+      title,
+      url: "certifications.html",
+      type: isHonor ? "Honor" : "Credential",
+      content: `${htmlToText(content)}${isHonor ? "" : " certificate certificates certification certifications"}`
+    });
+  }
+}
 for (const article of articles) {
   addSearchEntry({
     title: article.title,
