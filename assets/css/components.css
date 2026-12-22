@@ -60,6 +60,9 @@
 .about-preview img{width:180px;aspect-ratio:464 / 465;object-fit:cover;object-position:center 25%}
 .about-preview p{max-width:680px;color:var(--muted)}
 .credential-details{padding-left:18px;color:var(--muted);font-size:.77rem}
+.credential-certificate{width:100%;aspect-ratio:842 / 595;object-fit:contain;margin-bottom:18px;background:var(--paper);border:1px solid var(--line)}
+.credential-badge{width:72px;height:72px;object-fit:contain;margin-bottom:20px}
+.credential-badge-wide{width:180px;object-position:left center}
 .credential-details li+li{margin-top:5px}
 .credential-section+.credential-section{margin-top:68px}
 .credential-section .section-head{margin-bottom:26px}
