@@ -1,0 +1,48 @@
+<p><em>A backup strategy for Adobe Launch properties and data collection resources.</em></p>
+<p>There are some things we don’t have any control of “bad fortune”, but a good backup strategy plan gives you the confidence to face adversity.</p>
+<p>This article comprises a plan of action essential for an organization using the Adobe Experience Platform Launch (aka Data Collection) the primary Tag Management System (TMS). The strategy outlined in the article protects the development and the marketing team in case of an inadvertent accident, like deletion which may take place in the user interface of Adobe Launch. A system admin or any user on the account who has “Manage Properties” permission on the product profile can perform a delete action.</p>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-01.png" alt="CAUTION message in Adobe Launch" width="932" height="590" loading="lazy"><figcaption>CAUTION message in Adobe Launch</figcaption></figure>
+<p>Adobe Customer Care does not currently support a recovery option once a resource is deleted , as it’s beyond the scope of client care. A resource can be data elements, rules, extensions, hosts, environments, and properties.</p>
+<p>The result of a delete action is as follows:</p>
+<ul><li>All the resources complied to the development or staging library are gone with no way to retrieve them.</li><li>There is no effective way to modify the existing production Launch script governing the extensions like Adobe Analytics and additional third-party pixels.</li></ul>
+<p>The only choice left with the developer is to reconstruct a new property in Adobe Launch using the embedded library/script running on the production website. The script will have reference to all the resources compiled to the production library. The process of recovery won’t be an easy plug-and-play as the library is large and difficult to read due to code minification.</p>
+<p>The library/script is hosted on Akamai but managed by Adobe. The library will continue to host indefinitely but Adobe cannot guarantee that the files will live on Akamai forever. This is a strong indication the time is ticking, and the development team needs to accelerate the process of rebuilding the launching with all that is left after the property is deleted.</p>
+<p>The three ways to back up the Adobe Launch (a.k.a Data Collection) properties are:</p>
+<p>In Adobe Launch, initiate a copy of the property by checking the box of the property you want to copy and then select “Copy” in the actions menu, refer to screenshot (A).</p>
+<ul><li>Screenshot (A)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-02.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="744" height="103" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<p>A duplicate copy of the property is generated with a new creation date as highlighted in screenshot (B).</p>
+<ul><li>Screenshot (B)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-03.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="744" height="136" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<p>In addition, a success status dialog is generated upon clicking the “Copy Completed” button which provides an explanation of all the resources copied from the original property, refer to screenshot (C)</p>
+<ul><li>Screenshot (C)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-04.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="304" height="640" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<h3>Pros</h3>
+<ul><li>A full backup of the original launch property.</li><li>All the resources are backed up with a click of the “Copy” action</li><li>The time to restore the launch property is less than 1 hour.</li><li>The code is not minified.</li></ul>
+<h3>Cons</h3>
+<ul><li>The “Delete” action is activated when the selected property is selected.</li></ul>
+<p>The archive is a collection of all resources after each successful build of the environment. The archive includes all the build files which are delivered as a zip file. In the zip file there is the main library file which is a copy of all the resources in a normal javascript format, refer to screenshot (A)</p>
+<ul><li>Screenshot (A)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-05.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="744" height="202" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<p>The content of the file includes the same lines of code from the custom code of the rule in Launch, refer to screenshot (B).</p>
+<ul><li>Screenshot (B)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-06.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="744" height="256" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<p>To activate the “download latest archive” option, refer to screenshot (C), we need to enable the “create archive” toggle switch, refer to screenshot (D), which can be found by clicking the selected environment on the toggle switch on the selected environment.</p>
+<ul><li>Screenshot (C)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-07.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="1115" height="1000" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<ul><li>Screenshot (D)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-08.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="683" height="400" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<h3>Pros:</h3>
+<ul><li>A full backup of the original launch property.</li><li>The time to restore the launch property is less than 10 to 12 hours, again this depends on the number of resources available in the launch property.</li><li>The “Delete” action is not activated in the process.</li><li>The code is not minified.</li></ul>
+<h3>Cons:</h3>
+<ul><li>There’s no process in Launch to import the main javascript file which will create all the resources in Adobe Launch.</li><li>The developer must manually create each resource using the main javascript file as the reference.</li></ul>
+<p>The above two processes are semi-automated, as both the processes require the involvement of an authorized user of the account to take necessary actions like downloading or copying during the backup process.</p>
+<p>The last option is an automated process to use Adobe’s API service of Adobe Launch.</p>
+<p>A system admin or any user with “developers” permission has to create a new project with “Experience Platform Launch API” as the service. The service will require configuration. The official online documentation has detailed instructions on how to configure the service. The user needs to use the service in a script to take a backup of all the resources related to the Launch property.</p>
+<ul><li>A full backup of the original launch property.</li><li>The time to restore the launch property is less than 10 to 12 hours, again this depends on the number of resources available in the launch property.</li><li>The “Delete” action is not activated in the process.</li><li>The code is not minified.</li></ul>
+<ul><li>There’s no process in Launch to import the main javascript file which will create all the resources in Adobe Launch.</li><li>The developer must manually create each resource using the main javascript file as the reference.</li></ul>
+<p>The developer needs to be cautious when using the API service and avoid referencing or using the “delete” method in the script, as there is a potential risk to delete all the resources without any dialog message or notification to verify the action taken on the Adobe Launch property using the API service.</p>
+<h3>Conclusion</h3>
+<p>Adobe Launch is a good tag management solution but its important Adobe Launch resources should be backed up at least once a week, but preferably once every 24-48 hours , when the Adobe Launch property undergoes a large revision. These backups can be performed by using one of the above three processes.</p>
+<h3>References</h3>
+<ul><li>Delete-resources</li><li>Launch-environments</li></ul>

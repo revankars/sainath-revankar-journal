@@ -1,0 +1,112 @@
+<p><em>Compare Edge, streaming and batch activation patterns and match the approach to the customer experience.</em></p>
+<p>Modern customer experiences are no longer evaluated on effort—they’re judged on timing. Customers don’t think in terms of campaigns or data pipelines; they experience brands in milliseconds, minutes, and moments—not days. Expectations have shifted from “eventually relevant” to “immediately meaningful.”</p>
+<p>A discount that appears seconds too late can feel irrelevant. A reminder sent hours after intent fades can feel disconnected. An offer that ignores what a customer just did can feel generic—even careless. In a world of abundant choice, these small timing gaps don’t just reduce engagement—they erode trust and drive customers elsewhere.</p>
+<p>What makes this especially challenging is that intent is fleeting. Customers move quickly between channels, devices, and decisions. The window to act is often brief—and once missed, difficult to recover. This means that delivering the right message is no longer enough; it must also be delivered at the right time .</p>
+<p>This is where Adobe Experience Platform (AEP) creates a meaningful advantage. It doesn’t just unify customer data—it enables organizations to operationalize timing . With the ability to activate data at different speeds, AEP allows teams to match the velocity of their response to the urgency of the moment.</p>
+<p>But this flexibility introduces a new kind of complexity. The question is no longer “Can we activate this data?”—it’s “What is the right speed to activate it?” Moving too slowly risks irrelevance. Moving too quickly without sufficient context can lead to poor decisions. The goal is precision—not just speed.</p>
+<p>Understanding the three activation approaches—Edge, Streaming, and Batch—is critical to achieving that balance. These are not just technical constructs; they are strategic levers. Each one is designed to handle a different type of decision, a different level of urgency, and a different depth of context.</p>
+<ul><li>Edge activation enables instant, in-the-moment decisions during live interactions</li><li>Streaming activation powers responsive, near real-time engagement across systems</li><li>Batch activation delivers depth, scale, and historical intelligence for long-term strategies</li></ul>
+<p>When used together, they allow organizations to move from reactive marketing to intentional experience design—where every interaction is not only relevant, but perfectly timed.</p>
+<p>Before deciding when to use each activation type, it helps to clarify where they live.</p>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-01.png" alt="Instant Action vs Intelligence" width="600" height="400" loading="lazy"><figcaption>Instant Action vs Intelligence</figcaption></figure>
+<h3>The Edge: Where Experiences Happen Instantly</h3>
+<p>The Edge Network sits closest to the customer. Distributed globally, it is designed for low‑latency decisioning —acting on user interactions the moment they occur.</p>
+<ul><li>Processes data in milliseconds</li><li>Powers in‑the‑moment personalization</li><li>Enables real‑time decisioning during live sessions</li></ul>
+<p>In short: Edge is for experiences that must happen now .</p>
+<h3>The Hub: Where Intelligence Is Built</h3>
+<p>The AEP Hub is the central system of record. It aggregates data across channels, builds rich profiles, and supports sophisticated processing.</p>
+<ul><li>Stores historical and behavioral data</li><li>Runs streaming and batch processing</li><li>Orchestrates cross‑channel activation</li></ul>
+<p>In short: The Hub is for scale, context, and coordinated engagement.</p>
+<p>With this foundation, AEP enables three distinct activation speeds , each optimized for different business needs.</p>
+<ul><li>What It Is - Edge activation performs decisioning instantly—while the user is still interacting with your site or app.</li><li>When to Use Edge - Use Edge activation when milliseconds matter and the experience must respond in-session .</li></ul>
+<h3>Ideal use cases include:</h3>
+<ol><li>Real‑time personalization and content changes</li><li>On‑page offers or banners</li><li>Instant eligibility checks or suppression</li><li>Next‑best‑action decisions</li></ol>
+<ul><li>Example - A customer lands on a product page. Before the page fully loads, the Edge evaluates context and instantly displays a personalized accessory offer.</li><li>Key Rule of Thumb - If the experience loses value even a few seconds later, Edge is the right choice .</li></ul>
+<ul><li>What It Is - Streaming activation operates in near real time through the Hub. Events are processed continuously, typically within seconds to minutes, and used to trigger downstream actions.</li><li>When to Use Streaming - Use Streaming activation when the response should be fast—but not necessarily instant .</li></ul>
+<ol><li>Triggering remarketing audiences</li><li>Sending users to paid media or activation platforms</li><li>Cross‑channel orchestration after a behavior occurs</li><li>Responsive marketing workflows</li></ol>
+<ul><li>Example - A user views a product multiple times. Within minutes, they are added to a remarketing audience and synced to advertising platforms.</li><li>Key Rule of Thumb - If you need to react quickly across systems, but not during the live session itself, Streaming is the right speed .</li></ul>
+<ul><li>What It Is - Batch activation processes data on a schedule—often daily—evaluating large datasets and historical behavior.</li><li>When to Use Batch - Use Batch activation when immediacy is less critical than completeness and scale .</li></ul>
+<ol><li>Lifecycle and behavioral segmentation</li><li>CRM and email enrichment</li><li>Re‑engagement and loyalty campaigns</li><li>Long‑term insights and historical analysis</li></ol>
+<ul><li>Example - Users who have not purchased in 90 days are identified overnight and included in a re‑engagement campaign the following morning.</li><li>Key Rule of Thumb - If the use case depends on trends over time rather than a single action, Batch is the most effective approach .</li></ul>
+<p>These activation types are not competitors—they are complementary .</p>
+<h3>Consider one customer journey:</h3>
+<ol><li>Customer views a product Edge: Instantly displays a targeted offer during the session</li><li>Customer leaves the site Streaming: Adds them to a “Viewed Product” audience within minutes</li><li>Customer doesn’t convert Batch: Includes them in a high‑intent segment powering email and CRM campaigns the next day</li></ol>
+<p>Each layer builds on the previous one, creating an experience that feels:</p>
+<ul><li>Timely</li><li>Relevant</li><li>Consistent across touchpoints</li></ul>
+<p>Ask these three questions before activating a use case:</p>
+<ol><li>Does the decision need to happen during the live interaction? → Use Edge</li><li>Does it need to respond quickly across channels? → Use Streaming</li><li>Does it rely on history, scale, or segmentation over time? → Use Batch</li></ol>
+<p>Misalignment—such as using batch for real‑time personalization or edge for long‑term analytics—is one of the most common causes of underwhelming results on AEP.</p>
+<p>Once use cases are mapped to the right activation speed (Edge, Streaming, or Batch), the next step is configuring Adobe Experience Platform to support them. While implementations vary, most real‑time activation scenarios follow a consistent high‑level flow.</p>
+<p>The steps below outline a typical end‑to‑end setup path , from defining audiences to validating activation inside AEP. This framework can be adapted to match your organization’s architecture and tooling choices.</p>
+<p>Objective: Define who should qualify and when .</p>
+<p>Audiences are the foundation of all activation in AEP—regardless of speed.</p>
+<h3>Key activities</h3>
+<ul><li>Define audience criteria using: Behavioral events (e.g., page views, product views) Profile attributes Time‑based rules</li><li>Choose the appropriate evaluation type: Edge audience (for in‑session use cases) Streaming audience (for near real‑time activation) Batch audience (for scheduled segmentation)</li></ul>
+<h3>Where this happens in AEP</h3>
+<ul><li>Customer → Audiences</li></ul>
+<h3>Outcome</h3>
+<ul><li>Audience is created and eligible for activation at the intended speed.</li></ul>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-02.png" alt="Audience" width="933" height="439" loading="lazy"><figcaption>Audience</figcaption></figure>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-03.png" alt="Streaming" width="744" height="356" loading="lazy"><figcaption>Streaming</figcaption></figure>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-04.png" alt="order event streaming" width="744" height="397" loading="lazy"><figcaption>order event streaming</figcaption></figure>
+<p>Objective: Define where the audience or events should be sent.</p>
+<p>Destinations determine how and where data is activated across channels.</p>
+<ul><li>Select the destination type: Edge destination (for real‑time personalization) Streaming destination (for responsive marketing platforms) Batch destination (for CRM, email, or analytics systems)</li><li>Configure: Connection details Identity mapping Data governance and consent controls</li><li>Associate the destination with the relevant audience(s)</li></ul>
+<ul><li>Destinations → Catalog</li><li>Destinations → Browse</li></ul>
+<p>Destination is ready to receive qualified profiles or events.</p>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-05.png" alt="HTTP API" width="1067" height="503" loading="lazy"><figcaption>HTTP API</figcaption></figure>
+<p>Note: The Destination is now configured with the Audiences defined in the previous step, and qualifications are processed according to each audience’s evaluation method:</p>
+<ul><li>Edge</li><li>Streaming</li><li>Batch</li></ul>
+<p>When setting up a Destination, keep the following timing considerations in mind:</p>
+<ul><li>Initial backfill of already-qualified Profiles can take up to 2 hours to begin activating. This means Profiles that qualified before the Destination was configured are not sent immediately. The system first processes these existing qualifications, and only after this delay will those Profiles start flowing to the Destination.</li><li>Newly added Audiences can take up to 20 minutes before activation begins.</li></ul>
+<p>These delays are expected and should be accounted for when validating or troubleshooting Destination activation behavior.</p>
+<p>Even though Profiles are sent to a Destination based on Audience qualification, it’s important to understand the sequence of what actually occurs:</p>
+<ol><li>An event is ingested.</li><li>The Audience evaluates and qualifies the Profile based on its rules.</li><li>The qualification result is stored on the Profile .</li><li>The Destination is notified that the Profile has qualified.</li><li>The Destination then sends the Profile .</li></ol>
+<p>Implication: By the time the Destination sends the Profile, it no longer has visibility into the original event that triggered the Audience evaluation. Only the Profile state (including qualification) is available at that point.</p>
+<p>Objective: Enable real‑time data flow from digital properties into AEP.</p>
+<p>Datastreams act as the bridge between your website/app and the AEP Edge Network.</p>
+<ul><li>Create or update a datastream</li><li>Enable required services, such as: Experience Platform Edge segmentation Personalization Destination</li><li>Ensure schema and identity settings align with profile and audience requirements</li></ul>
+<ul><li>Data Collection → Datastreams</li></ul>
+<p>Real‑time events can be evaluated at the Edge as they occur.</p>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-06.png" alt="Geolookup" width="457" height="607" loading="lazy"><figcaption>Geolookup</figcaption></figure>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-07.png" alt="Datastream" width="1094" height="536" loading="lazy"><figcaption>Datastream</figcaption></figure>
+<p>Note: Data collected on Edge primarily appends Experience Events to the Profile. Only a limited set of Profile attributes can be updated directly via Edge-collected data:</p>
+<ul><li>Consent</li><li>Push tokens (web and mobile)</li><li>User Activity Region (UAR)</li></ul>
+<p>The User Activity Region (UAR) attribute is unique to Edge Profiles. Edge Profiles may exist in multiple regions depending on user activity.</p>
+<p>Each Edge Profile includes the UAR attribute, which maintains a list of all Edge regions the profile has interacted with over the past 14 days . When this attribute is present, any updates to the Profile are propagated to all regions listed in the UAR, ensuring consistency across Edge locations.</p>
+<p>Data Expiration on Edge Profiles: Data expiration controls how long a Profile remains available on Edge before it is removed. This operates on a rolling window :</p>
+<ul><li>Each time the Profile is accessed on Edge, the expiration timer resets</li><li>By default, Edge Profile data expires after 14 days of inactivity</li></ul>
+<p>This means Profiles that are actively used will persist on Edge, while inactive Profiles will eventually be removed after the expiration window.</p>
+<p>Objective: Start collecting live data that drives audience qualification.</p>
+<p>Events can be sent to AEP through multiple paths.</p>
+<h3>Common approaches</h3>
+<ul><li>Website or app using Adobe Tags / Web SDK</li><li>Direct event submission using tools like Postman (for testing and validation)</li></ul>
+<ul><li>Validate event payloads match the expected XDM schema</li><li>Confirm identity fields are populated</li><li>Trigger key behaviors used in audience logic</li></ul>
+<p>Events are ingested and evaluated by Edge, Streaming, or Batch processes depending on configuration.</p>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-08.png" alt="Web Event" width="1336" height="1000" loading="lazy"><figcaption>Web Event</figcaption></figure>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-09.png" alt="Order Event" width="1298" height="1000" loading="lazy"><figcaption>Order Event</figcaption></figure>
+<h3>Step 5: Validate Profiles and Destination Activation</h3>
+<p>Objective: Confirm that setup behaves as expected.</p>
+<p>Validation ensures that audiences qualify correctly and activation is successful.</p>
+<h3>Key checks</h3>
+<ul><li>Inspect profiles to confirm: Events are visible Attributes are populated Audience membership is updated</li><li>Verify destination status and delivery</li><li>Check timing against expectations: Immediate (Edge) Minutes (Streaming) Scheduled (Batch)</li></ul>
+<ul><li>Customer → Profiles</li><li>Audience membership view</li><li>Destination monitoring</li></ul>
+<p>Confidence that data is flowing, audiences are qualifying, and activation is working end‑to‑end.</p>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-10.png" alt="Profile Hub" width="744" height="260" loading="lazy"><figcaption>Profile Hub</figcaption></figure>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-11.png" alt="Profile Edge" width="744" height="259" loading="lazy"><figcaption>Profile Edge</figcaption></figure>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-12.png" alt="Profile UAR" width="744" height="183" loading="lazy"><figcaption>Profile UAR</figcaption></figure>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-13.png" alt="JSON View" width="586" height="767" loading="lazy"><figcaption>JSON View</figcaption></figure>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-14.png" alt="Audience Membership" width="744" height="134" loading="lazy"><figcaption>Audience Membership</figcaption></figure>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-15.png" alt="UPS - Edge &amp; Streaming" width="491" height="651" loading="lazy"><figcaption>UPS - Edge &amp; Streaming</figcaption></figure>
+<h3>Audience Evaluation Reminder:</h3>
+<ul><li>Any event processed on Edge is evaluated within approximately 15 minutes</li><li>All audiences configured for Edge evaluation are also evaluated on the Hub when streaming data is ingested</li></ul>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-16.png" alt="UPS - Order Event Streaming" width="496" height="545" loading="lazy"><figcaption>UPS - Order Event Streaming</figcaption></figure>
+<p>This is an example of a use case where a backend system streams an event but does not need to forward it to the Edge.</p>
+<figure><img src="../../../assets/images/articles/activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform-source-17.png" alt="Enrichment" width="529" height="873" loading="lazy"><figcaption>Enrichment</figcaption></figure>
+<p>These steps reinforce a critical principle:enrichment</p>
+<h3>Activation speed is not just a design decision—it’s a configuration decision.</h3>
+<p>Audiences, destinations, datastreams, and event flows must all align with the intended timing of the experience . When they do, Edge, Streaming, and Batch activation work together to deliver experiences that feel seamless rather than staged.</p>
+<p>Adobe Experience Platform is not just a data platform—it’s a timing platform . Its real strength lies in allowing organizations to decide how fast intelligence should turn into action .</p>
+<ul><li>Edge delivers instant experiences</li><li>Streaming powers responsive engagement</li><li>Batch enables strategic scale</li></ul>
+<p>When teams align speed with purpose , customer interactions stop feeling reactive—and start feeling intentional.</p>
+<p>The brands that win aren’t just collecting data. They’re activating it at the right speed, for the right moment, every time .</p>

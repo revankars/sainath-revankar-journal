@@ -1,0 +1,34 @@
+<p><em>Explore how the getTimeBetweenEvents plugin measures the interval between Adobe Analytics events.</em></p>
+<p>Adobe kindly offers us sophisticated solutions to maximize the use of Adobe Analytics. Adobe Consulting provides many refined plug-ins, one among them is GetTimeBetweenEvents which is the subject of this article because it is the least frequently used plug-in, but if we are aware of its present usage, we can explore all of its potential use cases.</p>
+<p>With the help of the getTimeBetweenEvents plugin, you can monitor the interval between any two Analytics events, including custom and shopping cart events. It is helpful for keeping note of the length of time it takes to finish a checkout process or any other process you want to measure time for. If you don&#x27;t want to track the duration of any conversion procedures, you don&#x27;t need this plug-in.</p>
+<p>There are numerous use cases to use this plugin, but one frequent application is to measure time between user arriving on product detailed page (PDP) and a confirmation page. Here&#x27;s how you guarantee a high-fidelity signal and a reliable, stable plugin implementation to enable data flow to Adobe Analytics.</p>
+<p>The time between the start timer event and the stop timer event is represented as an integer in the chosen format when this function is called.</p>
+<p>The function uses required and optional parameters.</p>
+<p>ste (data type: string): An Analytics event to “start the timer”.</p>
+<ul><li>Example: = &quot;scAdd&quot;</li></ul>
+<p>rt (data type is boolean): If you want the timer to restart each time the events variable includes a start timer event, set the value to true. If you don&#x27;t want the timer to restart when it detects a start timer event, set the value to false. Essentially, used to restart timer.</p>
+<ul><li>Example = set equal to false, this means only the first instance of s.events containing &quot;scAdd&quot; event will start the timer.</li></ul>
+<p>stp (data type: string): An Analytics event to “stop the timer”.</p>
+<ul><li>Example : &quot;purchase&quot;</li></ul>
+<p>res (data type: Boolean): Timer reset option. If you wish to reset the timer once it stops and record the time since the timer began, set the value to true. If you wish to record the time but keep the timer running, set false. When the events variable records a stop event, the timer stops if false is set. Essentially, used to reset option.</p>
+<ul><li>Example : &quot;true&quot; Set to true if you want to record the time since the timer started AND reset the timer after it stops.</li></ul>
+<p>cn (data type: string): The name of the cookie where the time of the first event is stored, by default cookie name is &quot;s_tbe&quot;.</p>
+<ul><li>Example : &quot;&quot;</li></ul>
+<p>etd (data type: integer): The expiration time fo r the cookie in days. Set to 0 to expire at the end of the browser session. Defaults to 1 day when not set</p>
+<ul><li>Example : 0; set to 0 to expire at the end of the browser session.</li></ul>
+<p>fmt (data type: string): The format of the time that the number of seconds is returned in: “s” for seconds, “m” for minutes, “h” for hours and “d” for days</p>
+<ul><li>Example : &quot;m&quot; - The format of the time that the number of minutes is returned.</li></ul>
+<p>The following guidelines govern the format of return values when they are not set:</p>
+<ol><li>Anything less than a minute is rounded to the closest 5-second benchmark.</li><li>Anything between a minute and an hour is rounded to the closest 1/2-minute benchmark.</li><li>Anything between an hour and a day is rounded to the closest quarter-hour benchmark.</li><li>Anything greater than a day is rounded to the closest day benchmark.</li></ol>
+<p>bml (data type: number): The length of the rounding benchmark in the fmt argument&#x27;s specified format. For instance, the return result is rounded to the nearest 2-second benchmark if the fmt parameter is &quot;s&quot; and this argument is 2. When this parameter is 0.5 and the fmt argument is &quot;m,&quot; the return value is rounded to the nearest benchmark time of a half-minute.</p>
+<ul><li>Example : 0.5 ; the return value is rounded to the closest half-minute benchmark.</li></ul>
+<p>rte (data type: string): An Analytics events that remove or delete the timer.</p>
+<ul><li>Example : &quot;&quot;</li></ul>
+<p>If you enjoy using this plugin, keep note of the interval between two regular occurrences to determine when the conversion will take place. This should be the getTimeBetweenEvents plugin&#x27;s syntax</p>
+<p>eVarN = s.getTimeBetweenEvents(&quot;scAdd&quot;, false, &quot;purchase&quot;, true, &quot;&quot;, 0, &quot;m&quot;, 0.5, &quot;&quot;);</p>
+<ul><li>The timer starts or restarts when the events variable contains scAdd (on the Product Details Page).</li><li>The timer stops and resets when the events variable contains a purchase (on Thank or Confirmation Page).</li><li>Rounding to the closest 2-second benchmark, eVarN(time between events) represents the duration in seconds between scAdd and purchase.</li></ul>
+<p>After the implementation is complete, the data in Adobe Analytics report looks like this:</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-plugin-on-gettimebetweenevents-source-01.png" alt="Results of the plugin" width="744" height="214" loading="lazy"><figcaption>Results of the plugin</figcaption></figure>
+<h3>References:</h3>
+<ul><li>https://experienceleague.adobe.com/docs/analytics/implementation/vars/plugins/gettimebetweenevents.html?lang=en</li></ul>
+<p>The article is co-authored by Oshu Kapil</p>

@@ -1,0 +1,26 @@
+<p><em>A walkthrough of lift and confidence calculations for metrics in Adobe Analytics Workspace.</em></p>
+<p>The current document for A4T says that every metric is available, including any custom or calculated metrics that are built-in in Analytics. However, when we select the calculated metrics as the primary goal for activity in Target, the lift and confidence calculations are not available in Target and Analytics.</p>
+<p>The confidence calculator will help you compute confidence for regular conversion rate metrics, (e.g., sign-ups, orders, button clicks) or revenue per visitor (RPV). RPV is a calculated metric (order total/visitors). And because this requires the input of &quot;sum of revenue squared&quot; (see the ** note on the screenshot) to properly calculate the confidence on a calculated metric. The sum of revenue squared helps determine the skew of the order distribution. It requires knowing each order&#x27;s total.</p>
+<figure><img src="../../../assets/images/articles/automate-lift-confidence-calculation-within-adobe-analytics-workspace-source-01.png" alt="Example" width="980" height="690" loading="lazy"><figcaption>Example</figcaption></figure>
+<p>Here Exp A will have a much higher RPV assuming both experiences were shown to a similar number of visitors. However, Exp A data is much more volatile – and consequently less &quot;confident&quot;. This sum of rev squared helps inform the formula of this volatility.</p>
+<p>Without the 10,100 for Exp A and the 300 for Exp B, you cannot compute confidence for this calculated metric.</p>
+<p>I was on a project where the number of target tests planning to run is starting to increase and so will be reporting needs. The lift/confidence was manually calculated using an excel workbook. The manual calculation took several hours of manual work. So, I had to automate a solution within Adobe Analytics Workspace to implement calculated metrics using Engagement Score (ES) that will compute the above example in the workspace.</p>
+<figure><img src="../../../assets/images/articles/automate-lift-confidence-calculation-within-adobe-analytics-workspace-source-02.png" alt="Sum of visits squared" width="974" height="539" loading="lazy"><figcaption>Sum of visits squared</figcaption></figure>
+<p>The solution explained is using regular metrics (visits) but the metrics can be replaced with any standard metric or custom metric. For my project, I used Engagement Score (ES), a metric that represents a number based on customer activity and usage of products and services.</p>
+<p>I’ll break down each block of the calculated metrics to explain how is the solution implemented in the workspace. Finally, replace visits with ES metrics to compare excel results with Workspace.</p>
+<p>I used two basic built-in functions to build calculated metrics.</p>
+<ul><li>Exponentiation: is the Power Operator</li></ul>
+<p>pow(x,y) = x^y = x*x*x*… (y times)</p>
+<p>For example: pow (2,3) = 2^3 = 2*2*2 = 8</p>
+<ul><li>Column Sum: Adds all of the numeric values for a metric within a column (across the elements of a dimension)</li></ul>
+<p>Sum(metric) - The metric for which you want the total value or sum</p>
+<figure><img src="../../../assets/images/articles/automate-lift-confidence-calculation-within-adobe-analytics-workspace-source-03.png" alt="Inner Block" width="637" height="206" loading="lazy"><figcaption>Inner Block</figcaption></figure>
+<ul><li>metric_X – The metric on which square has to be performed. In this case, it’s Visits</li><li>metric_Y – The static value of 2 is to square a metric.</li></ul>
+<figure><img src="../../../assets/images/articles/automate-lift-confidence-calculation-within-adobe-analytics-workspace-source-04.png" alt="Outer Block" width="744" height="322" loading="lazy"><figcaption>Outer Block</figcaption></figure>
+<figure><img src="../../../assets/images/articles/automate-lift-confidence-calculation-within-adobe-analytics-workspace-source-05.png" alt="Exclusion" width="974" height="168" loading="lazy"><figcaption>Exclusion</figcaption></figure>
+<p>The above solution was applied to reporting dimensions of Adobe Target like: Target Activities and Target Experience. I replaced the above visits metric with Engagement Score metric to automate the lift/confidence reporting. The calculation looks something like the screenshot below.</p>
+<figure><img src="../../../assets/images/articles/automate-lift-confidence-calculation-within-adobe-analytics-workspace-source-06.png" alt="Sum of Engagement Score squared" width="744" height="58" loading="lazy"><figcaption>Sum of Engagement Score squared</figcaption></figure>
+<p>Finally, the results of Excel match the numbers of Workspace, see the below screenshots.</p>
+<figure><img src="../../../assets/images/articles/automate-lift-confidence-calculation-within-adobe-analytics-workspace-source-07.png" alt="Results in Excel" width="1085" height="706" loading="lazy"><figcaption>Results in Excel</figcaption></figure>
+<figure><img src="../../../assets/images/articles/automate-lift-confidence-calculation-within-adobe-analytics-workspace-source-08.png" alt="Results in Workspace" width="1145" height="606" loading="lazy"><figcaption>Results in Workspace</figcaption></figure>
+<p>I hope you found this solution interesting and easy enough to automate the manual process. Enjoy!!</p>

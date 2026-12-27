@@ -1,0 +1,30 @@
+<p><em>Explore streaming Meta Marketing API data into AEP for Customer Journey Analytics.</em></p>
+<p>In today’s hyperconnected digital marketing landscape, marketers and data teams strive for a comprehensive, unified view of the customer journey. A key part of this vision is breaking down silos between advertising platforms and customer data systems.</p>
+<p>One such integration is bringing Meta Marketing API (formerly Facebook Marketing API) data directly into Adobe Experience Platform (AEP). By streaming this data in real time, brands can surface it in Customer Journey Analytics (CJA) — enriching cross-channel insights, enabling smarter attribution, and unlocking near real-time optimization.</p>
+<p>Meta platforms — Facebook, Instagram, Messenger, and Audience Network — represent a major share of digital ad spend. The Marketing API provides access to campaign performance metrics such as:</p>
+<ul><li>Impressions, clicks, and conversions</li><li>Spend and cost efficiency metrics</li><li>Audience and placement details</li></ul>
+<p>While this data is powerful on its own, it becomes truly transformative when combined with CRM, web, email, call center, and offline data inside AEP. With CJA consuming that unified data, organizations can:</p>
+<ul><li>Attribute conversions across multiple touchpoints</li><li>Understand cross-device and cross-channel behavior</li><li>Optimize budget allocation in near real time</li><li>Drive deeper personalization through identity resolution</li></ul>
+<p>Unlike traditional ETL pipelines, this architecture focuses on streaming ingestion. The simplified flow looks like this:</p>
+<p>Meta Marketing API → Streaming Ingestion → AEP (XDM datasets) → Customer Journey Analytics (CJA)</p>
+<h3>1. Authenticate &amp; Extract</h3>
+<ul><li>Register your app in Meta for Developers</li><li>Generate access tokens with ads_read or ads_management permissions</li><li>Query the Ad Insights API for metrics at the campaign, ad set, or ad level. Example endpoint:</li></ul>
+<p>This returns JSON with the latest campaign metrics.</p>
+<figure><img src="../../../assets/images/articles/streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an-source-01.png" alt="Meta Script" width="744" height="266" loading="lazy"><figcaption>Meta Script</figcaption></figure>
+<h3>2. Stream into Adobe Experience Platform</h3>
+<ul><li>Use AEP Streaming Ingestion APIs or Flow Service to push JSON responses directly.</li><li>Map raw fields to XDM (Experience Data Model) schemas for interoperability.</li><li>Example mapping:</li></ul>
+<figure><img src="../../../assets/images/articles/streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an-source-02.png" alt="Field Mapping" width="977" height="299" loading="lazy"><figcaption>Field Mapping</figcaption></figure>
+<ul><li>With streaming ingestion, updates can flow continuously — no daily batch jobs required.</li></ul>
+<figure><img src="../../../assets/images/articles/streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an-source-03.png" alt="Streaming Endpoint - Output" width="720" height="400" loading="lazy"><figcaption>Streaming Endpoint - Output</figcaption></figure>
+<h3>3. Activate in Customer Journey Analytics</h3>
+<p>Once in AEP, the data is ready for analysis in CJA:</p>
+<ul><li>Data Views in CJA link the Meta dataset with other sources like web, CRM, and email.</li><li>Identity stitching in AEP connects ad interactions to known customers.</li><li>Analysts can build dashboards and segments to see how Meta ads influence conversions, retention, and customer lifetime value.</li></ul>
+<figure><img src="../../../assets/images/articles/streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an-source-04.png" alt="Real-Time data processing" width="744" height="297" loading="lazy"><figcaption>Real-Time data processing</figcaption></figure>
+<figure><img src="../../../assets/images/articles/streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an-source-05.png" alt="Real-Time data success" width="744" height="301" loading="lazy"><figcaption>Real-Time data success</figcaption></figure>
+<figure><img src="../../../assets/images/articles/streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an-source-06.png" alt="CJA Connection" width="744" height="235" loading="lazy"><figcaption>CJA Connection</figcaption></figure>
+<figure><img src="../../../assets/images/articles/streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an-source-07.png" alt="CJA Connection Preview" width="744" height="98" loading="lazy"><figcaption>CJA Connection Preview</figcaption></figure>
+<figure><img src="../../../assets/images/articles/streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an-source-08.png" alt="CJA Workspace Report" width="744" height="242" loading="lazy"><figcaption>CJA Workspace Report</figcaption></figure>
+<ul><li>Unified Reporting – Combine Meta campaign metrics with web and offline conversions in a single view.</li><li>Near Real-Time Optimization – Fresh data enables faster campaign pivots.</li><li>Cross-Channel Attribution – Understand Meta’s contribution to multi-touch journeys.</li><li>Future-Ready – No dependency on browser cookies; server-side data flow is privacy-first.</li></ul>
+<h3>Final Thoughts</h3>
+<p>Streaming Meta Marketing API data directly into AEP — and surfacing it through CJA — eliminates the need for heavy ETL processing while giving brands real-time, unified insights . Instead of waiting for batch reports, marketers can continuously enrich customer journeys with paid media data and make faster, data-driven decisions .</p>
+<p>As digital ecosystems evolve, this kind of streaming integration ensures your marketing analytics infrastructure is scalable, future-proof, and insight-rich</p>

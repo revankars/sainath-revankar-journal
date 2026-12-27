@@ -1,0 +1,50 @@
+<p><em>An approach to consolidating click tracking and Activity Map context to reduce duplicate Web SDK events.</em></p>
+<p>When you&#x27;re deep into an Adobe Experience Platform Web SDK migration, your focus is usually on the big milestones. Datastreams are configured. Schemas are aligned. Identity mapping is validated. Edge responses are returning correctly. Everything appears to be moving in the right direction.</p>
+<p>In the middle of that momentum, certain smaller behaviors are easy to overlook.</p>
+<p>The implementation goes live. Reporting looks stable. Dashboards are populating. And then a stakeholder reaches out.</p>
+<p>“Why have our server calls increased?” “Why are click metrics trending slightly higher than before?”</p>
+<p>You open the network tab to validate. You click a link.</p>
+<p>Two collect calls fire. You click again. Two collect calls again.</p>
+<p>One request contains Activity Map context. The other carries Analytics variables. Both are valid. Both are technically correct. But together, they represent duplication — two signals for a single user action.</p>
+<p>This is exactly the moment where a Web SDK migration becomes more than a technical upgrade — it becomes an opportunity to rethink old tracking patterns . Instead of allowing:</p>
+<p>we can intentionally design:</p>
+<p>By consolidating both Activity Map and Analytics into a single event, we reduce network calls, prevent metric inflation, and maintain a clean, authoritative dataset for reporting and personalization.</p>
+<p>This article walks through exactly how to achieve that consolidation using two strategic configuration points inside Adobe Tags:</p>
+<ul><li>filterClickDetails</li><li>onBeforeEventSend</li></ul>
+<p>When used thoughtfully, these callbacks let you transform duplicate click tracking into a single, precise collect call — ensuring that one interaction always equals one signal.</p>
+<p>In many Web SDK migration scenarios, the duplication arises because:</p>
+<ul><li>Automatic link tracking generates Activity Map context.</li><li>A custom rule fires sendEvent for Analytics variables.</li></ul>
+<p>Both events are valid independently, but they are unnecessary in parallel.</p>
+<p>The goal is not to remove tracking. The goal is to unify it .</p>
+<p>We achieve this by:</p>
+<ol><li>Blocking incomplete automatic Activity Map events.</li><li>Enriching Analytics events with Activity Map context.</li><li>Allowing only the enriched event to be sent.</li></ol>
+<p>This callback executes before any event is sent to Edge .</p>
+<p>We use it to:</p>
+<ul><li>Detect non-auto Analytics events</li><li>Inject Activity Map context</li><li>Deep merge data structures</li><li>Ensure a single enriched payload</li></ul>
+<p>This is the core of event consolidation.</p>
+<figure><img src="../../../assets/images/articles/adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge-source-01.png" alt="onBeforeEventSend" width="887" height="521" loading="lazy"><figcaption>onBeforeEventSend</figcaption></figure>
+<p>This callback executes when Web SDK prepares a link click event. Returning false prevents that event from being sent.</p>
+<p>We use it to block auto-generated click events unless the required Analytics context exists. This ensures we don’t double-count a user interaction.</p>
+<figure><img src="../../../assets/images/articles/adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge-source-02.png" alt="filterClickDetails" width="941" height="521" loading="lazy"><figcaption>filterClickDetails</figcaption></figure>
+<p>Before implementing the solution, it’s helpful to see exactly what was happening in my project. When inspecting the network tab during a link click, we noticed two separate collect calls for a single interaction:</p>
+<p>1. Activity Map Event – automatically captured by the Web SDK</p>
+<figure><img src="../../../assets/images/articles/adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge-source-03.png" alt="Activity Map Event" width="744" height="354" loading="lazy"><figcaption>Activity Map Event</figcaption></figure>
+<p>2. Analytics Event – fired via a custom sendEvent rule</p>
+<figure><img src="../../../assets/images/articles/adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge-source-04.png" alt="Analytics Event" width="1215" height="1000" loading="lazy"><figcaption>Analytics Event</figcaption></figure>
+<p>This clearly illustrated the duplication: one user action generating two signals , which could lead to inflated metrics and unnecessary network traffic.</p>
+<p>During my Web SDK migration, I faced the exact scenario of duplicate collect calls. To solve it, I implemented a pattern using onBeforeEventSend and filterClickDetails that allowed us to consolidate both Activity Map and Analytics data into a single enriched event.</p>
+<p>Below is how this approach was applied in the project.</p>
+<ul><li>If the event is a custom Analytics event , Activity Map context is injected.</li><li>If the event is an automatic Activity Map event, it is left untouched.</li><li>The result is a single enriched event ready for the collect endpoint</li></ul>
+<ul><li>Automatic click events without Analytics context are blocked .</li><li>Only properly enriched events pass through.</li><li>Outcome: one collect call per click .</li></ul>
+<figure><img src="../../../assets/images/articles/adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge-source-05.png" alt="Single Call" width="629" height="400" loading="lazy"><figcaption>Single Call</figcaption></figure>
+<p>A Web SDK migration is not just about modernizing libraries — it’s about improving event architecture.</p>
+<p>Two collect calls per click may not immediately break reporting. In fact, everything might look fine at first glance. But over time, duplication introduces subtle inconsistencies — inflated engagement, higher server volume, and ambiguity in attribution.</p>
+<p>Consolidating Activity Map and Analytics into a single enriched event establishes clarity:</p>
+<ul><li>One interaction → one signal</li><li>One signal → one payload</li><li>One payload → one version of truth</li></ul>
+<p>That level of precision is what makes an implementation scalable.</p>
+<p>However — and this is critical — any consolidation logic must be validated thoroughly. When modifying filterClickDetails and onBeforeEventSend, you are influencing how events are shaped and whether they are sent at all. That means careful testing is not optional.</p>
+<p>Before considering the work complete:</p>
+<ul><li>Validate click tracking across all major templates and components</li><li>Confirm Activity Map reporting remains intact</li><li>Verify Analytics dimensions and events populate correctly</li><li>Monitor server call volume before and after deployment</li><li>Ensure no personalization or Edge-dependent use cases are impacted</li></ul>
+<p>Consolidation should reduce redundancy — not introduce blind spots.</p>
+<p>A well-architected Web SDK implementation is not defined by how much data it sends, but by how precisely and reliably it sends it. Precision without validation is risky. Precision with validation is architecture.</p>
+<h3>One click. One call. No inflation — and no surprises.</h3>

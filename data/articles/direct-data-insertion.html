@@ -1,0 +1,48 @@
+<p><em>A practical guide to sending data directly through the Adobe Analytics Data Insertion API and Adobe Experience Platform Edge Network without loading a client-side SDK.</em></p>
+<p>In my previous article, I introduced a Bulk Data Insertion API (BDIA) application designed to move millions of historical analytics events into Adobe Analytics with validation, duplicate protection, and processing monitoring.</p>
+<p>But bulk ingestion is only one part of the data collection story.</p>
+<p>What if you want to send a few test events directly to Adobe Analytics? What if your application runs on a server, or your platform cannot execute JavaScript? Or perhaps you want to validate your analytics configuration before integrating data collection into a larger system.</p>
+<p>That is where Adobe Analytics Data Insertion API becomes useful.</p>
+<p>I built a lightweight application that supports direct Analytics data insertion through GET requests , along with a separate Web SDK-style event workflow through Adobe Experience Platform Edge Network .</p>
+<p>🔗 Try the application: https://data-insertion-api-get-method.onrender.com/</p>
+<p>Traditional client-side collection libraries, such as AppMeasurement and Adobe Experience Platform Web SDK, send analytics data to Adobe&#x27;s collection infrastructure. Direct insertion offers another option when you want to construct and send the data yourself.</p>
+<p>The application supports two workflows:</p>
+<ul><li>Data Insertion API (GET): Sends analytics parameters directly to the Adobe Analytics collection endpoint using a tracking server and report suite ID.</li><li>Web SDK / Edge Network: Constructs an event payload using event.xdm and event.data.__adobe.analytics, then sends it directly to the Edge Network endpoint using a configured datastream.</li></ul>
+<p>The Edge workflow does not install or invoke the Web SDK library. Instead, it sends the event payload directly through the Edge Network API.</p>
+<p>Consider a server-side application that records an order, a backend service that processes a transaction, or a platform that cannot run browser JavaScript.</p>
+<p>Rather than relying on a browser-based tagging implementation, the system can construct the required analytics data and send it directly through an appropriate collection endpoint.</p>
+<p>The same approach is useful when testing an implementation. You can send sample data, inspect the request and response, and troubleshoot configuration or parameter issues before building the integration into a larger application.</p>
+<p>The application provides a simple interface for constructing, validating, and sending requests without introducing a large frontend framework.</p>
+<h3>For the GET workflow, you can:</h3>
+<ul><li>Upload a JSON parameter file or a supported Python parameter file.</li><li>Configure the report suite ID and tracking server.</li><li>Validate parameter names and values against the application&#x27;s Data Insertion API reference.</li><li>Review the request and copy the equivalent cURL command.</li><li>Send the request and inspect the response.</li></ul>
+<p>For example, a parameter file can contain a page name, page URL, event, props, eVars, and visitor ID. The application checks the request structure before enabling the send action.</p>
+<h3>For the Edge workflow, you can:</h3>
+<ul><li>Configure a datastream ID and ECID.</li><li>Generate a new ECID through an Edge identity request, if needed.</li><li>Enter a page name, URL, referrer, and Analytics variables.</li><li>Construct and review the event JSON.</li><li>Send the event and inspect the response separately from the GET workflow.</li></ul>
+<p>The application also revalidates requests on the backend before forwarding them to Adobe.</p>
+<p>I wanted to make direct data insertion easier to explore—not just by explaining the API, but by providing a simple interface where you can configure a request, validate the data, send it, and inspect the response.</p>
+<p>Here are a few screenshots that walk through the application.</p>
+<h3>1. Data Insertion API (GET) — Configure and Validate</h3>
+<figure><img src="../../../assets/images/articles/direct-data-insertion-source-01.png" alt="The GET workflow" width="744" height="272" loading="lazy"><figcaption>The GET workflow</figcaption></figure>
+<figure><img src="../../../assets/images/articles/direct-data-insertion-source-02.png" alt="the tracking server, report suite ID, and data parameters" width="1333" height="1000" loading="lazy"><figcaption>the tracking server, report suite ID, and data parameters</figcaption></figure>
+<p>This workflow lets you provide analytics parameters through a supported JSON or Python parameter file. The application validates the structure and parameter values before allowing you to send the request. It also provides a corresponding cURL command that you can copy for further testing.</p>
+<h3>2. Web SDK-Style Event Payload — Construct and Review</h3>
+<figure><img src="../../../assets/images/articles/direct-data-insertion-source-03.png" alt="The Edge Network workflow showing the datastream ID, ECID, page details, and Analytics variables" width="1075" height="1000" loading="lazy"><figcaption>The Edge Network workflow showing the datastream ID, ECID, page details, and Analytics variables</figcaption></figure>
+<p>For scenarios using Adobe Experience Platform Edge Network, you can construct an event payload, review the JSON, and send it through the configured datastream. This workflow sends the payload directly to Edge Network; it does not load or execute the Web SDK library.</p>
+<h3>3. Inspect the Response</h3>
+<figure><img src="../../../assets/images/articles/direct-data-insertion-source-04.png" alt="The GET curl command" width="1312" height="1000" loading="lazy"><figcaption>The GET curl command</figcaption></figure>
+<figure><img src="../../../assets/images/articles/direct-data-insertion-source-05.png" alt="The GET request response showing the HTTP status, response headers, and response body" width="1070" height="1500" loading="lazy"><figcaption>The GET request response showing the HTTP status, response headers, and response body</figcaption></figure>
+<figure><img src="../../../assets/images/articles/direct-data-insertion-source-06.png" alt="The event body for WebSDK" width="926" height="1000" loading="lazy"><figcaption>The event body for WebSDK</figcaption></figure>
+<figure><img src="../../../assets/images/articles/direct-data-insertion-source-07.png" alt="The WebSDK request response showing the HTTP status, response headers, and response body" width="932" height="1000" loading="lazy"><figcaption>The WebSDK request response showing the HTTP status, response headers, and response body</figcaption></figure>
+<p>After sending a request, you can inspect the response to help troubleshoot the request and verify how the endpoint responded. This is particularly useful when validating your initial setup or diagnosing a request that does not behave as expected.</p>
+<p>Together, these workflows provide a practical way to experiment with direct data collection before incorporating it into a production integration.</p>
+<p>Direct data insertion provides an alternative for server-side collection, platforms that cannot run JavaScript, and testing analytics implementations.</p>
+<ol><li>Server-Side Collection - Send analytics data from backend systems processing orders, transactions, or customer activities without relying on browser page views.</li><li>Platforms Without JavaScript - Transmit analytics data from backend services, scheduled jobs, or environments that cannot run AppMeasurement or the Web SDK in a browser.</li><li>Testing and Validation - Verify report suite or datastream configuration, validate request parameters, inspect responses, and generate cURL commands to reproduce requests.</li><li>Prototyping Integrations - Test sample requests and payloads before investing in a full application or backend integration.</li><li>Troubleshooting and Learning - Experiment with parameters, inspect requests and responses, and understand the differences between the GET and Edge Network workflows.</li></ol>
+<p>The key takeaway: This application simplifies testing, prototyping, and exploring server-side collection. A successful HTTP response alone doesn&#x27;t guarantee that data appears in Adobe Analytics reports—end-to-end ingestion must still be verified.</p>
+<p>A successful HTTP response does not necessarily mean the event is visible in Adobe Analytics reporting.</p>
+<p>For the GET workflow, validate the request parameters and confirm that the intended report suite and tracking server are configured correctly. For the Edge workflow, confirm that the datastream, schema, consent settings, and Analytics configuration are appropriate for the event.</p>
+<p>Treat the response as one validation step—not the final proof of end-to-end ingestion.</p>
+<p>The application is available here:</p>
+<p>👉 https://data-insertion-api-get-method.onrender.com/</p>
+<p>Whether you&#x27;re testing an implementation, sending data from a server-side platform, or working with a system that cannot run JavaScript, direct data insertion provides another way to connect your data to Adobe Analytics.</p>
+<p>The bigger idea is simple: analytics collection doesn&#x27;t always have to start in a browser. With the right endpoint, payload, and configuration, you can build a controlled path from your application to Adobe&#x27;s data collection infrastructure.</p>
+<p>In the previous article, the focus was making large-scale ingestion reliable. This time, it&#x27;s about making direct collection more accessible, testable, and practical.</p>

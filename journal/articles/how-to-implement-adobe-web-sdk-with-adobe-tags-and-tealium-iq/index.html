@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ | The Sainath Revankar Journal</title>
+<meta name="description" content="Compare the implementation workflows and components for deploying Web SDK through Adobe Tags and Tealium iQ."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ">
+<meta property="og:description" content="Compare the implementation workflows and components for deploying Web SDK through Adobe Tags and Tealium iQ."><meta property="article:published_time" content="2026-01-17">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ"><meta name="twitter:description" content="Compare the implementation workflows and components for deploying Web SDK through Adobe Tags and Tealium iQ.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ","description":"Compare the implementation workflows and components for deploying Web SDK through Adobe Tags and Tealium iQ.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2026-01-17","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/","isBasedOn":"https://www.linkedin.com/pulse/how-implement-adobe-web-sdk-tags-tealium-iq-sainath-revankar-qeeff/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Adobe Web SDK</div>
+<h1>How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ</h1><p>Compare the implementation workflows and components for deploying Web SDK through Adobe Tags and Tealium iQ.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2026-01-17">January 17, 2026</time> · <span data-reading-time>8 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/how-implement-adobe-web-sdk-tags-tealium-iq-sainath-revankar-qeeff/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>Compare the implementation workflows and components for deploying Web SDK through Adobe Tags and Tealium iQ.</em></p>
+<p>Adobe Experience Platform (AEP) Web SDK is the primary JavaScript library for sending customer interaction data from websites to Adobe Experience Platform and its downstream solutions such as Adobe Analytics, Adobe Journey Optimizer, and Real-Time CDP. As organizations modernize their digital data collection strategy, Web SDK often becomes a foundational component of their architecture.</p>
+<p>In most enterprise environments, JavaScript libraries are not implemented directly on websites. Instead, they are deployed and managed through a Tag Management System (TMS) . This article focuses on implementing AEP Web SDK using a TMS, with specific attention to Adobe Tags (formerly Adobe Launch) and Tealium iQ .</p>
+<p>The goal of this article is not to compare tools or evaluate their advantages and disadvantages. Rather, it aims to help readers—especially those new to Web SDK projects—develop a high-level understanding of the implementation workflow , the moving parts involved, and how the experience differs when Adobe Tags versus Tealium iQ is used.</p>
+<p>Official Adobe documentation provides step-by-step guidance and support primarily for Adobe Tags, as it is Adobe’s recommended TMS. However, many organizations already have Tealium iQ in place. In such cases, understanding how Web SDK fits into Tealium’s model is critical for successful implementation.</p>
+<p>By now, most people are familiar with the Adobe Experience Platform (AEP) Web SDK.</p>
+<p>What is AEP Web SDK? AEP Web SDK (often referred to as Alloy.js) is a unified client-side library that replaces older Adobe libraries such as:</p>
+<ul><li>AppMeasurement.js</li><li>Visitor API</li><li>Adobe Target at.js (in supported use cases)</li><li>Audience Manager DIL library.</li></ul>
+<p>Instead of sending data to individual Adobe solutions, Web SDK sends events to the Adobe Experience Platform Edge Network, where the data is processed and routed based on configuration.</p>
+<p>At a high level, Web SDK:</p>
+<ul><li>Collects user interaction data from the browser</li><li>Structures the data using XDM (Experience Data Model)</li><li>Sends events to the Edge Network via a datastream</li><li>Enables Adobe solutions to consume the data in real time or in batch</li></ul>
+<h3 id="section-1">Key Components in a Web SDK Implementation</h3>
+<p>Regardless of the tag management system (TMS) used, an Adobe Experience Platform (AEP) Web SDK implementation typically includes the following components:</p>
+<ul><li>AEP Web SDK library The JavaScript library that is loaded on the website to collect and send user interaction data.</li><li>Datastream Determines where incoming data is routed, such as Adobe Analytics, Adobe Experience Platform, or Adobe Target.</li><li>Schema (XDM) Defines the structure and format of the data being sent to Adobe Experience Platform.</li><li>Tags and rules Control when events are triggered and which data is sent based on user actions.</li><li>Identity configuration Manages visitor identity, including the Experience Cloud ID (ECID) and other supported identity namespaces.</li></ul>
+<p>The tag management system acts as the orchestration layer, controlling when the Web SDK library is loaded and when events are sent to the Adobe Edge Network.</p>
+<p>The focus of this article is to explain how the AEP Web SDK library, Identity configuration and tags/rules are implemented to send events to the Adobe Edge Network using:</p>
+<ul><li>Tealium iQ</li><li>Adobe Tags (Adobe Launch)</li></ul>
+<p>This article does not cover the configuration settings of:</p>
+<ul><li>Datastream configuration</li><li>Creation of schemas (XDM)</li><li>Dataset setup</li></ul>
+<p>These components are configured directly within Adobe Experience Platform and are assumed to be completed prior to implementing Web SDK in a tag management system.</p>
+<p>Adobe Tags provides native support for the AEP Web SDK through a dedicated extension, offering a structured and guided implementation experience. This approach is well suited for teams that prefer a UI-driven workflow with minimal custom code.</p>
+<h3 id="section-2">High-Level Workflow</h3>
+<p>1. Add the AEP Web SDK Extension in Adobe Tags</p>
+<p>a. Configure the extension with the required settings, including - Organization ID, Datastream ID, and Environment (development, staging, production)</p>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-01.png" alt="Extension" width="744" height="382" loading="lazy"><figcaption>Extension</figcaption></figure>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-02.png" alt="alloy.js" width="886" height="1000" loading="lazy"><figcaption>alloy.js</figcaption></figure>
+<h3 id="section-3">2. Configure Data Elements and Rules</h3>
+<p>a. Create identity data elements</p>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-03.png" alt="Identity Map" width="744" height="367" loading="lazy"><figcaption>Identity Map</figcaption></figure>
+<p>b. Define variable data elements for XDM and data objects</p>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-04.png" alt="XDM Object" width="744" height="348" loading="lazy"><figcaption>XDM Object</figcaption></figure>
+<p>c. Set up page load rules to set global variables and send page view events.</p>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-05.png" alt="Rules" width="744" height="174" loading="lazy"><figcaption>Rules</figcaption></figure>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-06.png" alt="Set Global Variable 1" width="744" height="324" loading="lazy"><figcaption>Set Global Variable 1</figcaption></figure>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-07.png" alt="Set Global Variable 2" width="744" height="236" loading="lazy"><figcaption>Set Global Variable 2</figcaption></figure>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-08.png" alt="Send Event" width="689" height="400" loading="lazy"><figcaption>Send Event</figcaption></figure>
+<p>d. Publish the Library - Build and deploy the Adobe Tags library to the website</p>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-09.png" alt="Publish Library" width="744" height="220" loading="lazy"><figcaption>Publish Library</figcaption></figure>
+<ul><li>Most Web SDK settings are exposed via UI</li><li>XDM mapping is guided through form-based configuration</li><li>Debugging is well-integrated with Adobe Experience Platform Debugger</li><li>Official documentation aligns closely with this workflow</li></ul>
+<p>For teams using Adobe Tags, this approach provides a relatively smooth onboarding experience to Web SDK.</p>
+<p>When Tealium iQ is the preexisting TMS, the implementation approach changes—not in terms of what Web SDK does, but how it is configured and managed .</p>
+<p>Unlike Adobe Tags, Tealium does not provide a first-party, UI-driven Web SDK extension that mirrors Adobe’s documentation. As a result, teams must adapt Web SDK concepts to Tealium’s data and tag model.</p>
+<p>1. Load Web SDK via Tealium</p>
+<ul><li>Web SDK is typically added using a vendor tag available in the Tag Marketplace.</li></ul>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-10.png" alt="Marketplace" width="1194" height="812" loading="lazy"><figcaption>Marketplace</figcaption></figure>
+<ul><li>Tag Initialization (alloy(&quot;configure&quot;)) is handled manually</li></ul>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-11.png" alt="Tags" width="744" height="213" loading="lazy"><figcaption>Tags</figcaption></figure>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-12.png" alt="SDK Config" width="1037" height="1000" loading="lazy"><figcaption>SDK Config</figcaption></figure>
+<p>2. Create Extensions for Web SDK Initialization</p>
+<h3 id="section-4">a. Initialize Web SDK Settings</h3>
+<p>The Initialize Web SDK Settings extension is implemented as a Pre-loader JavaScript extension in Tealium iQ. Its primary purpose is to define global Web SDK configuration options before the SDK library loads , ensuring consistent behavior across all events sent to the Adobe Edge Network.</p>
+<p>This extension creates and populates a global pre-configuration object (alloyPreConfig) that the Web SDK reads during initialization.</p>
+<p>This initialization step performs the following high-level functions:</p>
+<ul><li>Disables automatic click tracking Native Web SDK click collection is disabled to ensure that all interaction tracking is explicitly controlled through Tealium rules and extensions.</li><li>Defines required context information Context hints are configured to include web, device, environment, location, and high-entropy user agent details. These contexts enrich incoming events with standardized metadata.</li><li>Sets the default consent state A default consent value is defined to control whether events are allowed to be sent before a consent management solution updates the user’s consent status.</li><li>Controls identity migration behavior Identity migration is explicitly disabled, as legacy Adobe AppMeasurement libraries are not present on the site.</li><li>Applies prehiding logic for Adobe Target A prehiding style is defined to prevent visual flicker while personalization content is being resolved.</li><li>Disables third-party cookies Third-party cookie usage is turned off to align with modern privacy and browser restrictions.</li></ul>
+<ul><li>The extension runs before the Web SDK library loads , ensuring all settings are applied at initialization time.</li><li>Error handling is included to safely log issues without impacting page execution or Tealium processing.</li></ul>
+<p>By configuring these settings upfront, this extension establishes a predictable and controlled foundation for all subsequent Web SDK activity, including identity resolution and event dispatching.</p>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-13.png" alt="Initialization" width="593" height="400" loading="lazy"><figcaption>Initialization</figcaption></figure>
+<h3 id="section-5">3. Configure Web SDK Identity (ECID)</h3>
+<p>This JavaScript extension manages the retrieval and reuse of the Experience Cloud ID (ECID) using the AEP Web SDK.</p>
+<p>The extension:</p>
+<ul><li>Checks whether an ECID already exists in session storage</li><li>Retrieves the ECID from Web SDK using alloy(&quot;getIdentity&quot;) when not present</li><li>Stores the ECID in session storage for reuse during the session</li><li>Exposes the ECID to the Tealium data layer for use in downstream rules and events</li></ul>
+<p>If an ECID is already available, it is reused without making an additional Web SDK call. Error handling is included to ensure failures do not impact page execution.</p>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-14.png" alt="ECID" width="1373" height="1000" loading="lazy"><figcaption>ECID</figcaption></figure>
+<h3 id="section-6">4. Send Web SDK Events to Adobe Edge Network</h3>
+<p>This extension builds event-specific XDM payloads from the Tealium data layer and sends them to the Adobe Edge Network using alloy(&quot;sendEvent&quot;).</p>
+<p>It supports multiple interaction types, including:</p>
+<ul><li>Page views (cart page, order confirmation)</li><li>Commerce actions (add to cart, remove item, empty cart)</li><li>Checkout interactions</li></ul>
+<p>For each event, the extension:</p>
+<ul><li>Constructs identity information (ECID and persistent ID)</li><li>Maps product, commerce, page, and user data into XDM-compliant structures</li><li>Applies custom business data using an extension namespace</li><li>Triggers the appropriate Web SDK event based on Tealium rules and load conditions</li></ul>
+<p>This approach centralizes event logic within Tealium while ensuring all events sent to Adobe Experience Platform are consistent, structured, and schema-compliant.</p>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-15.png" alt="Send event 1" width="596" height="400" loading="lazy"><figcaption>Send event 1</figcaption></figure>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-16.png" alt="Send event 2" width="1319" height="1000" loading="lazy"><figcaption>Send event 2</figcaption></figure>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-17.png" alt="Extension for WebSDK" width="744" height="160" loading="lazy"><figcaption>Extension for WebSDK</figcaption></figure>
+<p>5. Publish tags and extension and then test network calls</p>
+<ul><li>Use Tealium’s publish workflow</li><li>Debug using browser tools, Adobe Experience Platform Debugger, and network calls</li></ul>
+<figure><img src="../../../assets/images/articles/how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq-source-18.png" alt="Published tags and extensions" width="744" height="220" loading="lazy"><figcaption>Published tags and extensions</figcaption></figure>
+<ul><li>More hands-on JavaScript work</li><li>Greater responsibility for constructing valid XDM payloads</li><li>Less alignment with Adobe’s step-by-step documentation</li><li>Troubleshooting may require deeper understanding of Web SDK internals</li></ul>
+<p>This does not make the implementation incorrect or unsupported—but it does mean teams need stronger familiarity with both Tealium and AEP concepts.</p>
+<p>While the end result is the same—sending Web SDK events to Adobe Edge—the implementation experience differs:</p>
+<ul><li>Adobe Tags abstracts much of the complexity through UI</li><li>Tealium iQ requires manual orchestration of Web SDK commands</li><li>XDM mapping is guided in Adobe Tags and custom-built in Tealium</li><li>Adobe documentation assumes Adobe Tags by default</li></ul>
+<p>Understanding these differences early helps set realistic expectations for effort, timelines, and skill requirements.</p>
+<p>Implementing Adobe Experience Platform Web SDK is a critical step in modernizing digital data collection. Whether your organization uses Adobe Tags or Tealium iQ, the foundational concepts—datastreams, schemas, identities, and events—remain the same.</p>
+<p>If you are part of a project that requires installing Web SDK, having a high-level understanding of the workflow is invaluable. Official Adobe documentation should always be your primary reference, especially when using Adobe Tags. However, when working with Tealium iQ, be prepared to translate Adobe’s guidance into Tealium’s model and rely more heavily on implementation expertise.</p>
+<p>Ultimately, success with Web SDK depends less on the TMS itself and more on how well the underlying AEP concepts are understood and applied.</p>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fhow-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fhow-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html"><span>Previous article</span><strong>From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer</strong></a><a href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html"><span>Next article</span><strong>Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../classification-manager/index.html">The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../demystifying-complex-fields-in-adobe-experience-platform-query-service/index.html">Demystifying Complex Fields in Adobe Experience Platform Query Service →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/index.html">Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/index.html">Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/index.html">Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html">From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer →</a></p>
+<p><a class="text-link" href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html">Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/index.html">Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-data-feed/index.html">Adobe Analytics - Data Feed! →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">Key Components in a Web SDK Implementation</a>
+<a class="h3" href="#section-2">High-Level Workflow</a>
+<a class="h3" href="#section-3">2. Configure Data Elements and Rules</a>
+<a class="h3" href="#section-4">a. Initialize Web SDK Settings</a>
+<a class="h3" href="#section-5">3. Configure Web SDK Identity (ECID)</a>
+<a class="h3" href="#section-6">4. Send Web SDK Events to Adobe Edge Network</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

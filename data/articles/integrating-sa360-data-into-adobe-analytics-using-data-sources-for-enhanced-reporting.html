@@ -1,0 +1,99 @@
+<p><em>Approaches to combining Search Ads 360 data with Adobe Analytics, including data source mapping, validation and reporting considerations.</em></p>
+<p>You&#x27;re in a strategy meeting with your team. Someone asks: &quot;How much did our search campaigns actually cost us per conversion last month?&quot;</p>
+<p>You know the answer should be simple. You know the clicks and impressions from SA360. You know the conversions from Adobe Analytics. But they&#x27;re in different systems, and connecting the dots requires manual work, spreadsheets, and way too much time.</p>
+<p>You&#x27;re not alone. This is the moment every performance marketer hits when they&#x27;re managing paid search through SA360 but running analytics in Adobe Analytics. You invest heavily in search, your data lives in two places, and getting a complete picture feels harder than it should be.</p>
+<p>Here&#x27;s the good news: it doesn&#x27;t have to be this complicated. SA360 data can flow directly into Adobe Analytics. We&#x27;ve tested this approach end-to-end with real data, and it works. Better yet, we&#x27;ve documented exactly how to set it up—including the constraints you&#x27;ll encounter and how to handle them.</p>
+<p>This article walks you through two viable paths to integrate SA360 data into Adobe Analytics, plus the specific technical requirements and constraints you&#x27;ll encounter.</p>
+<p>Search Ads 360 (SA360) is Google&#x27;s powerful platform for managing paid search campaigns across multiple channels. Adobe Analytics is a best-in-class analytics solution for understanding customer behavior across all digital touchpoints. When you combine these two platforms using Adobe Analytics&#x27; Data Sources feature, you unlock a complete view of your paid search performance alongside organic site behavior—enabling smarter attribution modeling, budget optimization, and performance analysis.</p>
+<p>Before diving into technical details, understand that there are two distinct approaches. Choose based on your current setup and reporting needs.</p>
+<p>Use if: Your primary paid search is in Google Ads or Microsoft Advertising</p>
+<p>With Advertising Analytics, Adobe Analytics has a native connector that automatically pulls search data:</p>
+<ul><li>No manual file uploads or custom mapping</li><li>Automatic daily data refresh</li><li>Pre-built Paid Search Performance template in Analysis Workspace</li><li>Fewer technical requirements</li></ul>
+<h3>Setup:</h3>
+<ol><li>Enable Advertising Analytics in Adobe Analytics Admin</li><li>Add your search account credentials</li><li>Start reporting within hours</li></ol>
+<p>Limitation: Primarily supports Google Ads and Microsoft Advertising. If you&#x27;re using SA360 as a multi-channel management layer on top of these platforms, Advertising Analytics may handle your needs directly.</p>
+<p>Use if: Your search data comes from SA360 or other non-native sources, or you need granular control over data mapping</p>
+<p>This is the approach we&#x27;ll focus on in this guide, as it&#x27;s the most flexible for SA360 environments. It requires manual exports and file uploads, but gives you complete control over what data flows into Adobe Analytics.</p>
+<ol><li>Export data from SA360</li><li>Format the file according to Adobe specifications</li><li>Map dimensions and metrics in Adobe Analytics</li><li>Upload the file</li><li>Automate the process over time</li></ol>
+<p>I conducted a live test importing SA360 data into Adobe Analytics using Path 2 (Data Sources). Here&#x27;s what we discovered:</p>
+<ul><li>SA360 data successfully imports into Adobe Analytics via Data Sources</li><li>Files process and appear in reports within 4-8 hours</li><li>Data validates accurately against source records</li><li>The approach is repeatable and automatable</li></ul>
+<ol><li>Date-Time Format is Strict Your export file must include dates in this exact format: MM/DD/YYYY/HH/mm/SS - Any deviation causes processing errors. Plan your export script to format dates correctly.</li><li>Dimension Limit: Maximum 4 Dimensions Adobe Analytics Data Sources allows you to map a maximum of 4 dimensions per data source file.</li></ol>
+<p>If your SA360 export includes more dimensions, you&#x27;ll need to either:</p>
+<ul><li>Choose your top 4 most important dimensions for reporting</li><li>Create multiple data sources (one per set of dimensions)</li><li>Aggregate less critical dimensions into a single field</li></ul>
+<p>This is a hard constraint. Dimension selection is your biggest planning decision. We recommend prioritizing:</p>
+<ol><li>Campaign (highest impact for optimization)</li><li>Search Engine or Network (compare performance across channels)</li><li>Keyword or Ad Group (granular reporting)</li><li>Match Type or Device (performance insights)</li><li>Metrics Are Flexible You can include 5+ metrics without limitation, so focus your constraint-solving on the dimension side.</li></ol>
+<h3>Example metrics to import:</h3>
+<ul><li>Impressions</li><li>Clicks</li><li>Cost</li><li>Average CPC</li><li>Quality Score</li></ul>
+<p>Adobe Analytics Data Sources is a feature that allows you to import offline data and third-party data directly into Adobe Analytics reporting suites. Rather than relying solely on the Adobe Analytics JavaScript tracking code deployed on your website, Data Sources lets you upload supplementary data that fills gaps in your measurement strategy.</p>
+<p>Data Sources can include:</p>
+<ul><li>Cost data from search engines and ad platforms</li><li>Offline conversion data</li><li>Email engagement metrics</li><li>Call center performance</li><li>Inventory or product data</li><li>Any other offline or external system data</li></ul>
+<p>Once imported, this data combines with your on-site analytics data, giving you a holistic view of customer interactions and campaign performance.</p>
+<p>Without SA360 data in Adobe Analytics, you&#x27;re missing critical context about how paid search campaigns drive traffic. Data Sources lets you see exactly which search keywords, campaigns, and ad groups generated conversions, giving you the foundation for accurate multi-touch attribution.</p>
+<p>Instead of switching between SA360 and Adobe Analytics, you can build consolidated reports that show paid search metrics alongside website engagement metrics—bounce rates, time on site, page views, and custom events. This unified view reveals which search campaigns not only drive clicks but also create engaged, valuable visitors.</p>
+<p>Once SA360 data is in Adobe Analytics, you can segment and analyze it using all of Adobe Analytics&#x27; segmentation capabilities. Create segments for high-intent keywords, compare performance across search engines, and drill into detailed behavioral patterns for your paid search traffic.</p>
+<p>By combining search cost data with on-site outcomes (registrations, purchases, downloads), you can calculate true cost-per-conversion metrics, return on ad spend (ROAS), and cost-per-engagement. This goes beyond basic click metrics to show real business impact.</p>
+<p>With comprehensive performance data, you can make data-driven decisions about where to allocate your search budget. Identify which campaigns, keywords, and channels deliver the highest-value conversions, not just the most clicks.</p>
+<p>The first step is extracting the data you need from SA360. You can export:</p>
+<ul><li>Campaign and keyword performance metrics</li><li>Cost and spend data</li><li>Click data</li><li>Impression data</li><li>Quality Score information</li><li>Custom SA360 columns</li></ul>
+<h3>Export methods:</h3>
+<ul><li>SA360 Reports : Build custom reports in SA360 and export to CSV</li><li>SA360 API : Use the SA360 API to programmatically pull data into your data warehouse</li><li>Scheduled Exports : Set up automated report schedules from SA360 to your email or FTP</li></ul>
+<p>Consider exporting data at the campaign, ad group, or keyword level, depending on your reporting needs and Adobe Analytics variable capacity.</p>
+<p>Adobe Analytics Data Sources requires data in a specific format. You&#x27;ll need:</p>
+<h3>Required Columns:</h3>
+<ul><li>Date : Transaction date (YYYY-MM-DD format)</li><li>Tracking Code/Dimension : A value that matches a dimension in your Adobe Analytics implementation (e.g., campaign name, keyword ID)</li><li>Metrics : The values you want to import (impressions, clicks, cost, etc.)</li></ul>
+<h3>Example format:</h3>
+<p>Ensure your data is clean, properly formatted, and free of duplicates before import.</p>
+<p>Once you&#x27;ve formatted your data, you need to map it to Adobe Analytics variables. This typically involves:</p>
+<h3>Mapping Dimensions:</h3>
+<ul><li>SA360 campaign names → Adobe Analytics campaign dimension or eVar</li><li>Keywords → Custom eVar for keyword tracking</li><li>Ad groups → Custom eVar or classification</li></ul>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-01.png" alt="Dimension" width="744" height="309" loading="lazy"><figcaption>Dimension</figcaption></figure>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-02.png" alt="Map dimension" width="744" height="224" loading="lazy"><figcaption>Map dimension</figcaption></figure>
+<h3>Mapping Metrics:</h3>
+<ul><li>SA360 clicks → Custom success event</li><li>SA360 impressions → Custom success event</li><li>SA360 cost → Revenue metric (if using revenue variable)</li></ul>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-03.png" alt="Metric" width="925" height="542" loading="lazy"><figcaption>Metric</figcaption></figure>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-04.png" alt="Map Metric" width="744" height="308" loading="lazy"><figcaption>Map Metric</figcaption></figure>
+<p>Decide whether to use existing dimensions or set up custom eVars and events. Many organizations dedicate specific variables to search data.</p>
+<p>In Adobe Analytics, navigate to Admin &gt; Data Sources and follow the steps:</p>
+<p>1. Create a new data source</p>
+<ul><li>Select Category and Type that is relevant to the data being imported.</li><li>Select the report suite</li><li>Name your data source (e.g., &quot;SA360 Paid Search&quot;)</li></ul>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-05.png" alt="Activate New Data Source" width="1129" height="409" loading="lazy"><figcaption>Activate New Data Source</figcaption></figure>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-06.png" alt="Data Source Name" width="744" height="394" loading="lazy"><figcaption>Data Source Name</figcaption></figure>
+<p>2. Map columns</p>
+<ul><li>Map your CSV columns to Adobe Analytics dimensions and metrics</li><li>Specify your date column</li></ul>
+<p>3. Upload your file</p>
+<ul><li>FTP upload for recurring files</li><li>Direct upload via UI for one-time imports</li></ul>
+<p>4. Verify the import</p>
+<ul><li>Check that data processed correctly</li><li>Look for any warnings or errors</li><li>Validate row counts match your source</li></ul>
+<p>For ongoing reporting, set up automated data imports:</p>
+<ul><li>Option A: FTP Automation Configure automated SA360 exports to an FTP location that Adobe Analytics monitors for new files.</li><li>Option B: Third-Party ETL Tools Tools like Zapier, Stitch, or custom Python scripts can automate data extraction from SA360 and delivery to Adobe Analytics via API.</li></ul>
+<p>Most organizations process SA360 data daily, though frequency depends on reporting needs and data volume.</p>
+<p>Once SA360 data flows into Adobe Analytics, you can build powerful reports:</p>
+<p>Create a dashboard showing:</p>
+<ul><li>Impressions, clicks, and cost from SA360</li><li>Visits and visitors from on-site tracking</li><li>Conversion rate comparison</li><li>Cost per conversion</li><li>ROAS by campaign</li></ul>
+<p>Drill into individual keywords to see:</p>
+<ul><li>Which keywords drive the most engaged traffic</li><li>Conversion patterns by keyword</li><li>Revenue impact of specific search terms</li><li>Quality score correlation with conversion rate</li></ul>
+<p>Use Adobe Analytics&#x27; attribution models to show:</p>
+<ul><li>Multi-touch attribution credit for paid search</li><li>First-click vs. last-click attribution</li><li>Customer journey from search to conversion</li></ul>
+<p>Compare performance between:</p>
+<ul><li>Paid search traffic (SA360)</li><li>Organic search traffic (on-site tracking)</li><li>Other traffic channels</li></ul>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-07.png" alt="Adobe Workspace" width="744" height="268" loading="lazy"><figcaption>Adobe Workspace</figcaption></figure>
+<p>Ensure your SA360 export data matches your on-site tracking. Use the same date ranges, time zones, and dimension definitions. Discrepancies can create confusion in reporting.</p>
+<p>Supplement your SA360 data with classification files that add context:</p>
+<ul><li>Campaign type (branded vs. non-branded)</li><li>Bid strategy (manual vs. automated)</li><li>Product line or business unit</li><li>Geography or market</li></ul>
+<p>Keep detailed documentation of which SA360 metrics and dimensions map to which Adobe Analytics variables. This is essential for team collaboration and troubleshooting.</p>
+<p>Set up alerts and regular data audits to catch:</p>
+<ul><li>Missing data or zero values</li><li>Duplicate entries</li><li>Misaligned dates or timezone issues</li><li>Unexpected cost or click spikes</li></ul>
+<p>Use Adobe Analytics segments to separate SA360 data from other traffic sources when needed. This makes reporting cleaner and prevents accidentally mixing data types.</p>
+<p>Keep exports of your SA360 data archived for audit trails and historical analysis. This protects against accidental data loss and supports compliance requirements.</p>
+<p>Start with a limited data set or single campaign to test your mapping and processes. Validate results match SA360 before scaling to all campaigns.</p>
+<p>Solution: Adobe Analytics has row limits for Data Sources. If you&#x27;re hitting limits, consider aggregating data at a higher level (campaign instead of keyword) or using the API for higher volumes.</p>
+<p>Solution: SA360 and Adobe Analytics may process data at different times. Build in buffer time (usually 48 hours) before assuming data is complete.</p>
+<p>Solution: If you track search in multiple ways (SA360 tag, URL parameters, manual tagging), deduplicate to avoid inflated metrics.</p>
+<p>Solution: Decide upfront how to handle shared costs (e.g., agency fees or platform costs). Document your cost allocation methodology.</p>
+<p>After integrating SA360 data, you should be able to answer:</p>
+<ul><li>How many conversions does each campaign generate (not just clicks)?</li><li>What&#x27;s the actual cost per conversion?</li><li>Which keywords drive the highest-value customers?</li><li>How does paid search performance compare to organic?</li><li>What&#x27;s the contribution of paid search to overall revenue?</li></ul>
+<p>If your reporting can&#x27;t answer these questions, revisit your data mapping and variable setup.</p>
+<p>Integrating SA360 data into Adobe Analytics via Data Sources transforms paid search from an isolated channel metric into a fully integrated part of your analytics picture. You gain the ability to see how search campaigns influence overall site behavior, connect costs to outcomes, and make smarter optimization decisions.</p>
+<p>The setup requires some initial configuration and ongoing maintenance, but the investment pays dividends through better attribution, clearer performance insights, and more confident budget decisions. Start with a pilot implementation, validate your process, and scale as your comfort with the integration grows.</p>
+<p>With SA360 and Adobe Analytics working in concert, you&#x27;ll have the comprehensive view of paid search performance your organization needs to compete effectively in today&#x27;s data-driven marketing landscape.</p>
+<ul><li>How to link an advertiser to Adobe Analytics in Google SA360</li><li>Advertising Analytics</li><li>Frequently Asked Questions for advertising analytics</li><li>Configure Advertising Analytics</li><li>Workflow overview</li><li>Import Paid Search metrics</li></ul>

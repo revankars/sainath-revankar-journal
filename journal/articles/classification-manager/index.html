@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow | The Sainath Revankar Journal</title>
+<meta name="description" content="From legacy SAINT classification imports to Adobe Analytics Classification Sets: How a real-world migration challenge inspired me to build an API-driven utility for historical data migration, validation, and ongoing classification management."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/classification-manager/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/classification-manager/">
+<meta property="og:type" content="article"><meta property="og:title" content="The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow">
+<meta property="og:description" content="From legacy SAINT classification imports to Adobe Analytics Classification Sets: How a real-world migration challenge inspired me to build an API-driven utility for historical data migration, validation, and ongoing classification management."><meta property="article:published_time" content="2026-11-16">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow"><meta name="twitter:description" content="From legacy SAINT classification imports to Adobe Analytics Classification Sets: How a real-world migration challenge inspired me to build an API-driven utility for historical data migration, validation, and ongoing classification management.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"The SAINT Era Is Over. The Classification Challenge Isn't: Building a Smarter Adobe Analytics Migration Workflow","description":"From legacy SAINT classification imports to Adobe Analytics Classification Sets: How a real-world migration challenge inspired me to build an API-driven utility for historical data migration, validation, and ongoing classification management.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2026-11-16","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/classification-manager/","isBasedOn":"https://www.linkedin.com/pulse/saint-era-over-classification-challenge-isnt-building-revankar-f5pmc/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Adobe Analytics</div>
+<h1>The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow</h1><p>From legacy SAINT classification imports to Adobe Analytics Classification Sets: How a real-world migration challenge inspired me to build an API-driven utility for historical data migration, validation, and ongoing classification management.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2026-11-16">November 16, 2026</time> · <span data-reading-time>13 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/saint-era-over-classification-challenge-isnt-building-revankar-f5pmc/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>From legacy SAINT classification imports to Adobe Analytics Classification Sets: How a real-world migration challenge inspired me to build an API-driven utility for historical data migration, validation, and ongoing classification management.</em></p>
+<p>Back in March 2023, I published an article about SAINT (SiteCatalyst Attribute Importing and Naming Tool) classification in Adobe Analytics.</p>
+<p>At the time, the process was familiar to most Adobe Analytics practitioners: prepare classification files, upload them through the browser or FTP, and let Adobe Analytics process the classification data.</p>
+<p>For many organizations, this had become an established operational process.</p>
+<p>Some organizations had built their entire classification infrastructure around scheduled FTP deliveries. Source systems generated classification files, automated jobs transferred them to Adobe&#x27;s FTP location, and Adobe Analytics picked them up for processing.</p>
+<p>It worked. It was predictable. And for many teams, it had been running for years.</p>
+<p>Fast-forward to November 2026, and that process has fundamentally changed.</p>
+<p>Adobe introduced Classification Sets , bringing classification schemas, subscriptions, rules, imports, automation, and job management into a more unified experience.</p>
+<p>Two important retirement milestones define this transition:</p>
+<ul><li>August 31, 2026: The legacy Classification Importer reached its announced retirement milestone. Standard FTP-based classification imports through this legacy workflow are no longer available.</li><li>February 28, 2027: The legacy Classification Rule Builder is scheduled for retirement.</li></ul>
+<p>The direction is clear: organizations need to transition their classification management processes to Classification Sets.</p>
+<p>However, there is a practical challenge that deserves more attention.</p>
+<h3 id="section-1">What happens to the classification data that was supposed to be synchronized while the legacy FTP import process was no longer available?</h3>
+<p>This is where the migration becomes more than a platform upgrade.</p>
+<p>It becomes a classification continuity and historical recovery exercise.</p>
+<p>Consider an organization that has been using legacy FTP imports for years.</p>
+<p>Its source system generates classification files containing campaign metadata, marketing channel information, product attributes, tracking code descriptions, or other business attributes.</p>
+<p>A scheduled process generates the files and delivers them to Adobe&#x27;s FTP location.</p>
+<p>Adobe Analytics processes those files, and the corresponding dimension values become available with their classification attributes in reporting.</p>
+<p>Now consider what happens when the legacy import mechanism is retired.</p>
+<p>The source systems may continue generating classification data. Adobe Analytics may continue collecting tracking codes, campaign IDs, product IDs, and other dimension values.</p>
+<p>But the existing FTP-based classification delivery process can no longer synchronize those classification files into Adobe Analytics.</p>
+<p>This creates a gap.</p>
+<p>For example:</p>
+<ul><li>Campaign tracking codes continue to be generated.</li><li>New products are introduced.</li><li>Marketing campaigns launch and generate new tracking values.</li><li>Business attributes change.</li><li>Source systems continue maintaining classification mappings.</li><li>The old FTP import process is no longer available to deliver these updates.</li></ul>
+<p>The result is an increasing number of dimension values without their corresponding classification metadata being synchronized.</p>
+<p>In Adobe Analytics reporting, these values may appear under Unspecified or without the expected classification attributes until the appropriate mappings are imported.</p>
+<p>The longer the interruption continues, the larger the classification backlog can become.</p>
+<p>And this is the part that can easily be overlooked when planning a migration.</p>
+<h3 id="section-2">The challenge isn&#x27;t just moving the existing classification structure. It is recovering the classification updates that were missed during the transition.</h3>
+<p>When I looked at this migration scenario, I realized that the solution needed to address two separate requirements.</p>
+<p>The first requirement is to identify and recover the classification records that were not successfully synchronized through the legacy FTP process.</p>
+<p>This is particularly important for organizations that relied on automated FTP imports and did not have an alternative mechanism for delivering classification updates.</p>
+<p>The historical recovery period should be determined by looking at:</p>
+<ul><li>The date of the last successfully processed legacy FTP import.</li><li>The date the legacy import process stopped operating.</li><li>Classification files generated during the interruption.</li><li>Records that were generated but never successfully delivered.</li><li>Any classification updates that were missed or partially processed.</li></ul>
+<p>The objective is to recover the outstanding classification mappings and make them available through the new Classification Sets architecture.</p>
+<p>This is not necessarily a complete reload of every classification record created over the organization&#x27;s lifetime.</p>
+<p>It is a targeted recovery of the records required to restore classification continuity, including historical mappings where necessary.</p>
+<p>The second requirement is equally important.</p>
+<p>Once the historical backlog is recovered, the organization must ensure that new classification records continue to be synchronized.</p>
+<p>There is little value in completing a historical migration if the new process is not ready to handle tomorrow&#x27;s classification updates.</p>
+<p>This is where Adobe&#x27;s native Classification Sets cloud-based automation becomes important.</p>
+<p>The source systems can continue generating incremental classification files, placing them in a configured cloud location, and allowing Adobe&#x27;s cloud ingestion process to handle the updates.</p>
+<p>The objective is to establish a sustainable operating model:</p>
+<h3 id="section-3">Recover the historical gap + establish ongoing incremental synchronization.</h3>
+<p>Both are necessary for a successful migration.</p>
+<p>While working through this scenario, I wanted to simplify the operational effort involved in recovering historical classification data.</p>
+<p>Instead of creating another standalone script that would only work for one dataset, I decided to build a reusable application around the Adobe Analytics Classifications API.</p>
+<p>The objective was to bring the important parts of the classification migration and import workflow into one interface.</p>
+<p>The application provides:</p>
+<ul><li>Adobe Analytics authentication.</li><li>Global Company ID and report suite discovery.</li><li>Classification dataset discovery.</li><li>Official classification template retrieval.</li><li>CSV, TSV, and JSON file preparation and validation.</li><li>Import submission and explicit commit confirmation.</li><li>Adobe classification job history and processing monitoring.</li></ul>
+<p>The application is designed to help teams prepare and execute controlled classification imports rather than relying on manually prepared files and disconnected scripts.</p>
+<p>The principle behind it is simple:</p>
+<h3 id="section-4">A classification migration should never be a blind upload exercise.</h3>
+<p>You should know what you are uploading, which dataset you are targeting, whether the file is valid, and what Adobe reports after processing.</p>
+<h3 id="section-5">Explore the application:</h3>
+<p>https://adobe-analytics-classification-manager.onrender.com/</p>
+<p>I organized the application into a guided workflow rather than exposing a collection of independent API operations.</p>
+<p>Here is how it works.</p>
+<p>The first step is connecting to Adobe using an Adobe Developer Console Server-to-Server credential.</p>
+<p>You can either enter credentials manually or import your config_aa.json configuration file.</p>
+<p>The configuration includes:</p>
+<ul><li>Organization ID.</li><li>API Key / Client ID.</li><li>Client Secret.</li><li>Scopes.</li></ul>
+<p>The configuration file is parsed locally in the browser. The credentials are sent to the backend for authentication, and the resulting OAuth access token remains on the backend.</p>
+<p>There is no separate application username and password.</p>
+<figure><img src="../../../assets/images/articles/classification-manager-source-01.png" alt="Classification Manager connection screen" width="1115" height="1500" loading="lazy"><figcaption>Classification Manager connection screen</figcaption></figure>
+<figure><img src="../../../assets/images/articles/classification-manager-source-02.png" alt="Generate Access Token" width="744" height="197" loading="lazy"><figcaption>Generate Access Token</figcaption></figure>
+<p>After successful authentication, the application retrieves the available Global Company IDs using Adobe&#x27;s Discovery API.</p>
+<p>Once you select the appropriate company, the application retrieves the associated report suites.</p>
+<p>You can select a report suite from the available list or manually enter an RSID.</p>
+<p>This makes it easier to work across different Adobe Analytics environments and identify the correct destination before preparing a classification import.</p>
+<figure><img src="../../../assets/images/articles/classification-manager-source-03.png" alt="Global Company ID selection" width="1212" height="1000" loading="lazy"><figcaption>Global Company ID selection</figcaption></figure>
+<figure><img src="../../../assets/images/articles/classification-manager-source-04.png" alt="Global Company Retrieved" width="944" height="1000" loading="lazy"><figcaption>Global Company Retrieved</figcaption></figure>
+<figure><img src="../../../assets/images/articles/classification-manager-source-05.png" alt="Report Suite Selected" width="744" height="263" loading="lazy"><figcaption>Report Suite Selected</figcaption></figure>
+<p>This is one of the important parts of the workflow.</p>
+<p>Rather than asking users to manually locate and maintain dataset identifiers, the application calls Adobe&#x27;s Classifications API to retrieve the available datasets associated with the selected report suite.</p>
+<p>It uses the compatibility metrics endpoint to discover the datasets and combines associated dimensions where a dataset ID is shared.</p>
+<p>The resulting inventory becomes available throughout the application.</p>
+<p>You can use these dataset IDs when inspecting templates, validating imports, and retrieving job history.</p>
+<figure><img src="../../../assets/images/articles/classification-manager-source-06.png" alt="Retrieved classification dataset IDs" width="744" height="267" loading="lazy"><figcaption>Retrieved classification dataset IDs</figcaption></figure>
+<p>One of the easiest ways to introduce errors into a classification migration is to prepare a file using an outdated or incorrect column structure.</p>
+<p>A file can look perfectly reasonable in Excel and still fail when submitted to Adobe.</p>
+<p>To avoid that, the application retrieves dataset metadata and official classification templates directly from Adobe.</p>
+<p>You can:</p>
+<ul><li>Inspect dataset metadata and columns.</li><li>Preview the template.</li><li>Download the official CSV or TSV template.</li><li>Generate a JSON import template based on the retrieved Adobe structure.</li></ul>
+<p>The important principle is that the destination dataset, rather than a manually maintained spreadsheet, determines the expected structure.</p>
+<p>This is especially important when mapping historical classification records into the new destination structure.</p>
+<h3 id="section-6">Do not assume that the legacy classification structure and the destination Classification Set schema are identical.</h3>
+<figure><img src="../../../assets/images/articles/classification-manager-source-07.png" alt="Templates" width="744" height="194" loading="lazy"><figcaption>Templates</figcaption></figure>
+<figure><img src="../../../assets/images/articles/classification-manager-source-08.png" alt="Dataset inspection" width="744" height="235" loading="lazy"><figcaption>Dataset inspection</figcaption></figure>
+<p>This is where I wanted to introduce a stronger control into the workflow.</p>
+<p>Before submitting a classification file, the application validates it against the selected dataset&#x27;s current Adobe template and definition.</p>
+<p>It supports:</p>
+<ul><li>CSV.</li><li>TSV.</li><li>JSON.</li></ul>
+<p>The application checks whether the uploaded file follows the expected structure and whether the data is compatible with the selected dataset.</p>
+<p>For JSON imports, it checks the expected key and classification data structure.</p>
+<p>If there are missing columns, unexpected columns, or other structural issues, the application identifies them before an import can proceed.</p>
+<p>This becomes particularly valuable when recovering a historical backlog.</p>
+<p>Imagine preparing a classification file containing months of campaign, product, or tracking-code metadata. Discovering a schema mismatch after submission is not a situation anyone wants.</p>
+<p>I wanted validation to be a mandatory gate, not an optional step.</p>
+<figure><img src="../../../assets/images/articles/classification-manager-source-09.png" alt="Import Classification" width="744" height="312" loading="lazy"><figcaption>Import Classification</figcaption></figure>
+<figure><img src="../../../assets/images/articles/classification-manager-source-10.png" alt="Classification file validation showing errors" width="744" height="396" loading="lazy"><figcaption>Classification file validation showing errors</figcaption></figure>
+<figure><img src="../../../assets/images/articles/classification-manager-source-11.png" alt="Successful validation and ready-to-import status" width="744" height="287" loading="lazy"><figcaption>Successful validation and ready-to-import status</figcaption></figure>
+<p>Once validation succeeds, the application allows you to submit the classification data.</p>
+<p>The workflow separates file submission from the import commit.</p>
+<p>This is an important distinction.</p>
+<p>Submitting a file does not automatically mean that classification data has been fully imported and processed.</p>
+<p>The application provides an explicit confirmation step before committing the import.</p>
+<p>This gives the user an opportunity to review the selected dataset and validated file before proceeding.</p>
+<p>For larger historical recovery exercises, this additional control is especially useful.</p>
+<figure><img src="../../../assets/images/articles/classification-manager-source-12.png" alt="Import submission and commit confirmation" width="744" height="393" loading="lazy"><figcaption>Import submission and commit confirmation</figcaption></figure>
+<p>One thing I wanted to avoid was the classic situation where someone uploads a classification file, sees a successful API response, and assumes the migration is complete.</p>
+<p>A successful submission and successful classification processing are not necessarily the same thing.</p>
+<p>The application includes job monitoring to retrieve Adobe&#x27;s classification job history.</p>
+<ul><li>Retrieve job history for a selected dataset.</li><li>Review individual job details.</li><li>Monitor Adobe-reported job states.</li><li>Refresh job counts.</li><li>Review completed and failed jobs.</li></ul>
+<p>The application also follows Adobe&#x27;s pagination metadata when retrieving job history rather than simply displaying the first page of results.</p>
+<p>This is particularly important when recovering historical data involving multiple files and batches.</p>
+<p>You need to understand what was submitted, what completed, and what requires further investigation.</p>
+<figure><img src="../../../assets/images/articles/classification-manager-source-13.png" alt="Import job status and monitoring" width="649" height="400" loading="lazy"><figcaption>Import job status and monitoring</figcaption></figure>
+<figure><img src="../../../assets/images/articles/classification-manager-source-14.png" alt="Classification workspace" width="633" height="400" loading="lazy"><figcaption>Classification workspace</figcaption></figure>
+<figure><img src="../../../assets/images/articles/classification-manager-source-15.png" alt="Adobe Analytics - Classification Sets" width="744" height="136" loading="lazy"><figcaption>Adobe Analytics - Classification Sets</figcaption></figure>
+<figure><img src="../../../assets/images/articles/classification-manager-source-16.png" alt="Data Uploaded" width="770" height="774" loading="lazy"><figcaption>Data Uploaded</figcaption></figure>
+<figure><img src="../../../assets/images/articles/classification-manager-source-17.png" alt="Processing Results: Adobe Analytics Workspace - Upload Successful" width="744" height="310" loading="lazy"><figcaption>Processing Results: Adobe Analytics Workspace - Upload Successful</figcaption></figure>
+<p>For organizations that previously relied on legacy FTP classification imports, I would approach the migration in three phases.</p>
+<p>The first step is understanding how much classification data was missed.</p>
+<h3 id="section-7">Step 1 — Establish the last successful synchronization point</h3>
+<p>Identify the last successfully processed FTP classification file.</p>
+<p>Use the source system&#x27;s delivery logs, historical files, and Adobe import records to establish the cutoff.</p>
+<h3 id="section-8">Step 2 — Identify the synchronization gap</h3>
+<p>Determine which classification records were generated after that point but were not successfully imported into Adobe Analytics.</p>
+<p>Do not assume every generated file was missed. Reconcile source delivery records against successfully processed imports.</p>
+<h3 id="section-9">Step 3 — Extract historical classification data</h3>
+<p>Retrieve the outstanding classification mappings from the source system.</p>
+<p>Where necessary, include existing historical mappings required to populate the destination structure.</p>
+<h3 id="section-10">Step 4 — Establish the destination Classification Sets</h3>
+<p>Create the required Classification Sets, schemas, and subscriptions in Adobe Analytics.</p>
+<p>Map the legacy report-suite and dimension relationships to the appropriate destination structures.</p>
+<h3 id="section-11">Step 5 — Prepare and validate the historical files</h3>
+<p>Use Adobe Analytics Classification Manager to discover the destination datasets and retrieve their current templates.</p>
+<p>Prepare the historical classification files according to the destination schema.</p>
+<p>Validate every file before submission.</p>
+<h3 id="section-12">Step 6 — Load the historical data in manageable batches</h3>
+<p>For larger migrations, split the historical data into manageable files.</p>
+<p>The application enforces a 50 MB upload limit, consistent with Adobe&#x27;s documented browser and API upload maximum.</p>
+<p>Maintain a migration tracker containing:</p>
+<ul><li>Source report suite and dimension.</li><li>Destination Classification Set.</li><li>Destination dataset ID.</li><li>File name.</li><li>Record count.</li><li>Submission date and time.</li><li>Adobe job ID.</li><li>Processing status.</li></ul>
+<h3 id="section-13">Step 7 — Reconcile the historical recovery</h3>
+<p>Review Adobe job history and compare the submitted records with Adobe&#x27;s reported processing results.</p>
+<p>Inspect the resulting classification data and spot-check known keys and values.</p>
+<p>Do not consider the historical recovery complete simply because the upload request succeeded.</p>
+<p>This is the phase that ensures the problem does not happen again.</p>
+<p>Once the historical backlog has been recovered, establish the new recurring classification delivery process using Adobe&#x27;s native Classification Sets automation.</p>
+<p>The recurring workflow can look like this:</p>
+<ol><li>The source system generates new classification records.</li><li>The incremental process identifies new or updated classification mappings.</li><li>The records are formatted according to the destination Classification Set schema.</li><li>The file is placed in the configured cloud storage location.</li><li>Adobe&#x27;s cloud ingestion process detects and imports the file.</li><li>The resulting job status is reviewed.</li><li>Classification values are validated in Adobe Analytics.</li></ol>
+<p>This replaces the legacy FTP-based delivery mechanism with a supported cloud-based process.</p>
+<p>Unlike the old FTP workflow, cloud imports do not require a .fin marker file.</p>
+<p>One important operational consideration: Adobe does not automatically delete files after importing them from cloud storage. A cleanup or file rotation policy should therefore be part of the implementation to prevent unintended reprocessing.</p>
+<p>The final phase is making sure the historical recovery and new incremental process work together.</p>
+<p>There is a potential timing issue during migration.</p>
+<p>While historical records are being extracted and loaded, new classification records may continue to be generated.</p>
+<p>I would therefore establish a controlled cutover:</p>
+<ul><li>Agree on a historical recovery cutoff.</li><li>Record the source-system extraction watermark.</li><li>Start or maintain incremental capture during the historical load.</li><li>Identify any overlapping keys or records.</li><li>Complete the historical backfill.</li><li>Process the incremental records generated during the migration.</li><li>Reconcile the final source and destination state.</li><li>Continue the recurring process without interruption.</li></ul>
+<p>This is important because the objective is not simply to get the historical records into Adobe Analytics.</p>
+<h3 id="section-14">The objective is to ensure there is no second classification synchronization gap while recovering the first one.</h3>
+<p>There are some details worth keeping in mind when planning this transition.</p>
+<h3 id="section-15">1. Identify the actual last successful FTP import</h3>
+<p>Do not use the FTP deprecation date as the automatic start of the recovery period. Some organizations may have stopped importing earlier, while others may have had successfully processed files close to the retirement date.</p>
+<p>Use actual processing history.</p>
+<h3 id="section-16">2. Recover from the source of truth</h3>
+<p>Adobe Analytics does not automatically reconstruct classification metadata that was never imported. The historical mappings need to be retrieved from the system that maintains them.</p>
+<h3 id="section-17">3. Understand the destination schema</h3>
+<p>Do not assume the legacy classification structure and the new Classification Set schema are identical.</p>
+<h3 id="section-18">4. Respect the upload limit</h3>
+<p>Split large historical files into manageable batches within Adobe&#x27;s documented 50 MB limit.</p>
+<h3 id="section-19">5. Understand overwrite behavior</h3>
+<p>Adobe&#x27;s Classification Sets import process enables overwrite on conflicts. Understand how overlapping historical and incremental records should be handled before submitting them.</p>
+<h3 id="section-20">6. Do not confuse submission success with processing success</h3>
+<p>Review Adobe job history and processing results.</p>
+<h3 id="section-21">7. Maintain a migration audit trail</h3>
+<p>Keep a record of source files, destination datasets, record counts, submission timestamps, and job IDs.</p>
+<h3 id="section-22">8. Plan for incremental continuity</h3>
+<p>The new recurring process should be tested and operational before declaring the migration complete.</p>
+<h3 id="section-23">9. Review rule migration separately</h3>
+<p>The legacy Classification Rule Builder has a separate retirement milestone. Review existing rules, migrate them into the new Rules experience where appropriate, and test their behavior before activation.</p>
+<p>This project started with a practical question:</p>
+<p>How can we recover classification data that was no longer being synchronized through legacy FTP, migrate it into the new Classification Sets architecture, and establish a process that continues to work going forward?</p>
+<p>It turned into an application that brings several important Adobe Analytics API capabilities together in one place.</p>
+<p>I also wanted it to be reusable beyond a single migration scenario.</p>
+<p>For organizations that have relied on legacy SAINT/FTP classification imports, the transition is not simply about learning a new interface.</p>
+<p>It is about understanding the synchronization gap, recovering outstanding classification records, validating the migration, and establishing a sustainable incremental process.</p>
+<p>The classification technology has evolved.</p>
+<p>The responsibility of maintaining accurate, consistent, and usable classification data hasn&#x27;t.</p>
+<p>And perhaps that is the most important lesson from this exercise:</p>
+<p>I&#x27;ve made the application available here:</p>
+<h3 id="section-24">Adobe Analytics Classification Manager</h3>
+<p>If your organization previously relied on legacy FTP classification imports, I&#x27;d be interested in hearing how you are approaching this transition.</p>
+<p>Have you already recovered the classification backlog? Have you moved to Classification Sets cloud automation? Or are you still working through the historical migration?</p>
+<p>Let&#x27;s share what works.</p>
+<ul><li>Adobe Analytics Classification Sets Overview</li><li>Adobe Analytics Classifications API</li><li>Adobe: Legacy FTP Classification Import</li><li>Adobe: Configure Cloud Import Locations</li><li>Adobe: Classification Sets Rules</li><li>Adobe: Classification Jobs Manager</li></ul>
+<p>The Adobe Analytics Classification Manager is an API-driven utility for classification import workflows. Destination Classification Sets must be configured separately. Historical extraction, transformation, schema mapping, and migration reconciliation remain implementation responsibilities.</p>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fclassification-manager%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fclassification-manager%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html"><span>Previous article</span><strong>How to govern third-party scripts when a trusted platform becomes the attack vector</strong></a><a href="../marketo-lead-uploader/index.html"><span>Next article</span><strong>When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../demystifying-complex-fields-in-adobe-experience-platform-query-service/index.html">Demystifying Complex Fields in Adobe Experience Platform Query Service →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/index.html">Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/index.html">Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/index.html">Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html">From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer →</a></p>
+<p><a class="text-link" href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html">How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ →</a></p>
+<p><a class="text-link" href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html">Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/index.html">Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-data-feed/index.html">Adobe Analytics - Data Feed! →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">What happens to the classification data that was supposed to be synchronized while the legacy FTP import process was no longer available?</a>
+<a class="h3" href="#section-2">The challenge isn't just moving the existing classification structure. It is recovering the classification updates that were missed during the transition.</a>
+<a class="h3" href="#section-3">Recover the historical gap + establish ongoing incremental synchronization.</a>
+<a class="h3" href="#section-4">A classification migration should never be a blind upload exercise.</a>
+<a class="h3" href="#section-5">Explore the application:</a>
+<a class="h3" href="#section-6">Do not assume that the legacy classification structure and the destination Classification Set schema are identical.</a>
+<a class="h3" href="#section-7">Step 1 — Establish the last successful synchronization point</a>
+<a class="h3" href="#section-8">Step 2 — Identify the synchronization gap</a>
+<a class="h3" href="#section-9">Step 3 — Extract historical classification data</a>
+<a class="h3" href="#section-10">Step 4 — Establish the destination Classification Sets</a>
+<a class="h3" href="#section-11">Step 5 — Prepare and validate the historical files</a>
+<a class="h3" href="#section-12">Step 6 — Load the historical data in manageable batches</a>
+<a class="h3" href="#section-13">Step 7 — Reconcile the historical recovery</a>
+<a class="h3" href="#section-14">The objective is to ensure there is no second classification synchronization gap while recovering the first one.</a>
+<a class="h3" href="#section-15">1. Identify the actual last successful FTP import</a>
+<a class="h3" href="#section-16">2. Recover from the source of truth</a>
+<a class="h3" href="#section-17">3. Understand the destination schema</a>
+<a class="h3" href="#section-18">4. Respect the upload limit</a>
+<a class="h3" href="#section-19">5. Understand overwrite behavior</a>
+<a class="h3" href="#section-20">6. Do not confuse submission success with processing success</a>
+<a class="h3" href="#section-21">7. Maintain a migration audit trail</a>
+<a class="h3" href="#section-22">8. Plan for incremental continuity</a>
+<a class="h3" href="#section-23">9. Review rule migration separately</a>
+<a class="h3" href="#section-24">Adobe Analytics Classification Manager</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

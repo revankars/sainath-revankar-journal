@@ -40,9 +40,12 @@ const dateLabel = date => new Intl.DateTimeFormat("en-US", {
 }).format(new Date(`${date}T00:00:00Z`));
 const articleLink = (article, prefix) => `${prefix}${article.slug}/index.html`;
 const card = (article, prefix, featured = false) => {
-  const link = article.linked ? escape(article.source) : articleLink(article, prefix);
-  const externalAttributes = article.linked ? ' target="_blank" rel="noopener noreferrer"' : "";
-  const linkText = article.linked ? `Read on ${escape(article.sourceLabel || "LinkedIn")} ↗` : "Read on this website →";
+  const onsiteLink = articleLink(article, prefix);
+  const externalLink = escape(article.source);
+  const externalLabel = article.source.includes("www.linkedin.com")
+    ? "Original LinkedIn article ↗"
+    : `Read on ${escape(article.sourceLabel || "original source")} ↗`;
+  const onsiteLabel = "Read on this website →";
   const imagePrefix = featured ? "" : "../";
   const visual = article.cover
     ? `<div class="${featured ? "feature-visual" : "visual"} cover-visual${article.coverFit === "contain" ? " cover-contain" : ""}" aria-hidden="true"><img src="${imagePrefix}assets/images/covers/${escape(article.cover)}" alt="" width="1280" height="719" loading="lazy"></div>`
@@ -52,8 +55,10 @@ const card = (article, prefix, featured = false) => {
   return `<article class="${featured ? "feature-card" : "article-card"}"${featured ? "" : ` data-category="${escape(article.filters.join(" "))}"`}>
 ${visual}
 <div class="card-body"><div class="meta">${escape(article.category)} · ${date}</div>
-<h${featured ? 3 : 2}><a href="${link}"${externalAttributes}>${escape(article.title)}</a></h${featured ? 3 : 2}>
-<p>${escape(article.description)}</p>${credit}<a class="text-link" href="${link}"${externalAttributes}>${linkText}</a></div></article>`;
+<h${featured ? 3 : 2}><a href="${onsiteLink}">${escape(article.title)}</a></h${featured ? 3 : 2}>
+<p>${escape(article.description)}</p>${credit}
+<a class="text-link" href="${onsiteLink}">${onsiteLabel}</a><br>
+<a class="text-link" href="${externalLink}" target="_blank" rel="noopener noreferrer">${externalLabel}</a></div></article>`;
 };
 const pageOutputs = [];
 for (const article of linkedArticles) {
@@ -73,13 +78,15 @@ for (const [index, article] of articles.entries()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(article.date)) throw new Error(`Missing date: ${article.slug}`);
   let body = await read(`data/articles/${article.slug}.html`);
   const articleImages = images.filter(image => (image.article || "understanding-merchandising-evars") === article.slug);
-  for (const image of [...articleImages].reverse()) {
-    const buffer = await readFile(new URL(`assets/images/articles/${image.name}.png`, root));
-    const width = buffer.readUInt32BE(16);
-    const height = buffer.readUInt32BE(20);
-    const anchor = `<p>${image.after}</p>`;
-    if (body.split(anchor).length !== 2) throw new Error(`Expected one image anchor: ${image.name}`);
-    body = body.replace(anchor, `${anchor}\n<figure><img src="../../../assets/images/articles/${image.name}.png" alt="${escape(image.caption)}" width="${width}" height="${height}" loading="lazy"><figcaption>${escape(image.caption)}</figcaption></figure>`);
+  if (!body.includes("<figure>")) {
+    for (const image of [...articleImages].reverse()) {
+      const buffer = await readFile(new URL(`assets/images/articles/${image.name}.png`, root));
+      const width = buffer.readUInt32BE(16);
+      const height = buffer.readUInt32BE(20);
+      const anchor = `<p>${image.after}</p>`;
+      if (body.split(anchor).length !== 2) throw new Error(`Expected one image anchor: ${image.name}`);
+      body = body.replace(anchor, `${anchor}\n<figure><img src="../../../assets/images/articles/${image.name}.png" alt="${escape(image.caption)}" width="${width}" height="${height}" loading="lazy"><figcaption>${escape(image.caption)}</figcaption></figure>`);
+    }
   }
   const headings = [];
   body = body.replace(/<(h2|h3)>(.*?)<\/\1>/g, (_, level, title) => {
@@ -119,7 +126,7 @@ ${nested(header)}
 <a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">${escape(article.category)}</div>
 <h1>${escape(article.title)}</h1><p>${escape(article.description)}</p>
 <div class="article-byline">By Sainath Revankar · <time datetime="${article.date}">${dateLabel(article.date)}</time> · <span data-reading-time>${minutes} min read</span></div>
-<p class="editorial-note">Originally published on <a class="text-link" href="${article.source}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+<p class="editorial-note">Originally published on <a class="text-link" href="${article.source}" target="_blank" rel="noopener noreferrer">${escape(article.sourceLabel || "LinkedIn")} ↗</a>. Read the article here, with illustrations hosted locally.</p>
 </div></section>
 <section class="section section-white"><div class="container article-layout"><div>
 <article class="article-content">${body}</article>

@@ -1,0 +1,62 @@
+<p><em>An introduction to Adobe Analytics Data Feed and working with raw clickstream data.</em></p>
+<p>The powerful feature known as Adobe Analytics Data Feed enables you to take raw data from Adobe Analytics and use it on platforms not owned by Adobe. This raw data can be utilized for a number of things, including storing or ingesting it into a database for additional analysis. In this blog post, we&#x27;ll examine the main features of Adobe Analytics Data Feed and offer some tips for using it. The Analytics Data Feed is a crucial tool for developing truly in-depth, customer-level analytics, which go beyond aggregate-level reporting data on your clients. The blog will go over a few tips for setting up the feed as well as how to create an analytics data feed from within Adobe Analytics. explains data preparation and filtering, and finally calculates common metrics using raw clickstream data.</p>
+<h3>Preamble</h3>
+<p>Adobe Analytics Data Feed is a tool that enables users to obtain raw data from Adobe Analytics and use it on other platforms. You can take raw data from Adobe Analytics Data Feed and utilize it for a range of tasks. Businesses are free to utilize their data in ways that are not restricted by the Adobe ecosystem. Granular data can be accessed through it and used for in-depth analysis.</p>
+<h3>Use Cases</h3>
+<p>Adobe Analytics Data Feed has several applications.</p>
+<p>• Storing raw data in a database for later analysis is one typical example.</p>
+<p>• Importing data onto external platforms for sophisticated analyses.</p>
+<p>• Gaining knowledge from detailed facts to make informed choices.</p>
+<h3>Workflow</h3>
+<p>The approach for getting data feeds consists of the following steps:</p>
+<ul><li>The first step is to create a data feed, which entails configuring it and defining the appropriate parameters.</li><li>Managing data feeds: Data feeds can be monitored, including keeping track of their status and making any necessary modifications, once they have been created.</li></ul>
+<p>Comprehending the compressed file&#x27;s contents: The compressed file contains the raw data that may be taken out and analyzed.</p>
+<h3>Best Practices</h3>
+<p>Consider the following best practices to guarantee efficient use of Adobe Analytics Data Feed:</p>
+<ul><li>Keep a watch on and adjust your data feeds frequently to make sure they are correct and current.</li><li>Verify your data&#x27;s accuracy by cross-referencing it with data from other sources.</li><li>Monitor any alterations or additions to the requirements for the data feed.</li></ul>
+<h3>Data Column Definitions</h3>
+<p>The data stream includes a number of columns that give specific details about the extracted data. Typical columns include:</p>
+<ul><li>Timestamp: Identifies the date and time the event took place.</li><li>Page URL: Indicates the page&#x27;s URL where the incident occurred.</li><li>Visitor ID: Identifies unique visitors.</li><li>Event Type: Specifies the kind of event, such as a click or a page view.</li></ul>
+<p>For a comprehensive list of all available columns, refer to the official documentation .</p>
+<h3>Data Feed Configuration and FTP Setup:</h3>
+<ul><li>Setup: Once you are in Adobe Analytics, select “Data Feed” under Admin</li></ul>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-01.png" alt="Data Feeds" width="247" height="421" loading="lazy"><figcaption>Data Feeds</figcaption></figure>
+<ul><li>Job Creation: Select add to create the job which will open a form in which the following highlighted fields of the job need to be selected.</li></ul>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-02.png" alt="Feed Job" width="242" height="214" loading="lazy"><figcaption>Feed Job</figcaption></figure>
+<p>a. Feed interval: Hourly feeds contain a single hour&#x27;s worth of data. Daily feeds contain a full day&#x27;s worth of data.</p>
+<p>b. Start &amp; end dates: The start date indicates the first date you want a data feed. Set this date in the past to immediately begin processing data feeds for historical data. Feeds continue processing until they reach the end date.</p>
+<p>c. Continuous feed: This checkbox removes the end date, allowing a feed to run indefinitely. When a feed finishes processing historical data, a feed waits for data to finish collecting for a given hour or day. Once the current hour or day concludes, processing begins after the specified delay.</p>
+<p>Destination Setup: The destination setup depends on the selection of the delivery method. When compared to the legacy delivery methods a couple of years ago, the drop-down menu&#x27;s delivery options are expanded. Even though traditional FTP and SFTP are still available, Adobe recommends using cloud accounts. To learn more read the online documentation.</p>
+<p>The configuring setting, I selected in this blog is to choose S3 as the preferred destination type, refer to the screenshot to see the fields that you’ll need to fill.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-03.png" alt="Destination config" width="687" height="464" loading="lazy"><figcaption>Destination config</figcaption></figure>
+<p>Data Preprocessing: Data is sent either in daily batches at the end of each day or in hourly batches at the end of each hour. A notification email is sent after the automated processes know that Adobe’s job is finished transferring the data files to the delivery location(S3). This completes the data delivery process and the landing folder snapshot after the data feed is delivered in the S3 bucket.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-04.png" alt="S3 bucket" width="947" height="326" loading="lazy"><figcaption>S3 bucket</figcaption></figure>
+<p>To create a bucket in AWS, follow these steps.</p>
+<p>i. Sign into an organization’s AWS console. After you log in, click the search bar and type S3.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-05.png" alt="S3 Service" width="809" height="299" loading="lazy"><figcaption>S3 Service</figcaption></figure>
+<p>ii. Create or select an existing bucket. To create a bucket, click the blue ‘Create bucket’ button.</p>
+<p>iii. After clicking the create button, you’ll be presented with a screen asking for details. If you want to customize select more settings or just click the ‘Create’ button at the bottom left.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-06.png" alt="Create S3 Bucket" width="687" height="314" loading="lazy"><figcaption>Create S3 Bucket</figcaption></figure>
+<p>In Athena, create DDL statements to read data that sits in the S3 bucket. Create the table structure, based on the fields selected when the data feed job was created. Here is a sample of the DDLs for the hit data table which point to the S3 bucket.</p>
+<h3>Hit data:</h3>
+<h3>Note:</h3>
+<ul><li>The table structure for hit data varies as per the data feed setup.</li><li>Partition of the table helps to restrict the amount of data scanned by each query, thus improving performance, and reducing cost.</li></ul>
+<h3>Construction of basic metrics</h3>
+<p>The construction of basic metrics to be used by Adobe Analytics users are given below. These queries are built on certain criteria that meets the definition of the standard metrics.</p>
+<p>i. Page Views : Count the number of rows where a value is in post_pagename or post_page_url.</p>
+<p>ii. Visits: Concatenate post_visid_high , post_visid_low , visit_num , and visit_start_time_gmt. Count the unique number of values.</p>
+<p>Note: Internet irregularities, system irregularities, or the use of custom visitor IDs can rarely use the same visit_num values for different visits. Use visit_start_time_gmt when counting visits to make sure that these visits are counted.</p>
+<p>iii. Unique Visitors: Adobe identifies unique visitors as a value in post_visid_high and post_visid_low. The concatenation of these two columns can be used as the standard of identifying unique visitors.</p>
+<ul><li>Combine post_visid_high with post_visid_low. Count the unique number of combinations</li></ul>
+<p>Validation of the constructed metrics from raw data vs Adobe Workspace in AWS:</p>
+<p>a. Workspace report of Unique Visitor, Visits, and Page Views.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-07.png" alt="Adobe Analytics Workspace" width="1100" height="372" loading="lazy"><figcaption>Adobe Analytics Workspace</figcaption></figure>
+<p>b. Constructed count of Unique Visitor, Visits, and Page Views from the raw data.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-08.png" alt="Constructed Metrics" width="744" height="122" loading="lazy"><figcaption>Constructed Metrics</figcaption></figure>
+<h3>Real-World Examples</h3>
+<p>Here are a few actual world examples to demonstrate how Adobe Analytics Data Feed can be used:</p>
+<ul><li>To evaluate client behavior on their website and improve their marketing methods, a retail company employs data streams.</li><li>To discover trends in product sales and make knowledgeable inventory management decisions, an e-commerce platform uses data feeds.</li><li>To recommend users individual product recommendations according to their preference and site behavior. To learn more, read the blog post on how to use data feed to display product recommendations using Adobe Target Recommendations using Apriori Algorithm</li></ul>
+<p>These illustrations show how businesses can use Adobe Analytics Data Feed to gain insightful data and stimulate expansion.</p>
+<p>To sum up, Adobe Analytics Data Feed is an effective solution that enables businesses to pull raw data from Adobe Analytics and utilize it for a variety of applications outside of Adobe&#x27;s ecosystem. You may maximize the usage of this feature and make wise business decisions based on granular analytics by comprehending its description, use cases, workflow, best practices, and actual examples.</p>
+<h3>Reference:</h3>
+<p>Analytics Data Feed overview | Adobe Analytics - Experience League</p>

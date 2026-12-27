@@ -1,0 +1,89 @@
+<p><em>Turn a webinar attendee list into a personalized follow-up journey using Adobe Experience Platform and Journey Optimizer.</em></p>
+<p>While working with webinar follow-ups and one-off event data, I came across a simple but powerful use case that often gets overlooked. We frequently collect valuable attendee information in CSV files—names, emails, event details—but then struggle to activate that data quickly and meaningfully.</p>
+<p>Instead of waiting for complex ingestion pipelines or making unnecessary changes to Real-Time Customer Profile schemas, I wanted to document a more practical approach. I put this together to show how you can take a basic webinar attendee list, activate it in Adobe Experience Platform, and turn it into a personalized, orchestrated journey using Adobe Journey Optimizer. The goal is to help practitioners move faster, keep profiles clean, and still deliver highly relevant experiences at scale.</p>
+<p>Webinars, virtual events, and one-off campaigns have become core touchpoints in modern digital marketing. They generate high-intent engagement and rich contextual data—who attended, what they attended, and when. Marketers know this information is valuable, but too often it lives in spreadsheets, shared drives, or ad‑hoc exports that never make it into orchestrated customer experiences.</p>
+<p>What if you could take that simple event attendance file and immediately turn it into a personalized, contextual follow-up—without waiting for complex ingestion pipelines or altering your core customer profiles?</p>
+<p>This is exactly where Adobe Journey Optimizer (AJO), powered by Adobe Experience Platform (AEP), bridges the gap.</p>
+<p>You’ve just wrapped up a successful webinar. You have a CSV file full of valuable attendee data—names, email addresses, companies, webinar titles, and dates. Everyone expects a thoughtful follow-up: a thank-you email, a survey, maybe even a tailored nurture journey.</p>
+<p>But here’s the challenge: that data lives outside your real-time customer profiles in Adobe Experience Platform (AEP) . It’s not streaming in, it’s not part of your standard datasets, and you don’t want to wait for a full ingestion pipeline just to send a simple, personalized follow-up.</p>
+<p>This is where Adobe Journey Optimizer (AJO) shines. By importing CSV audiences into AEP and activating them in AJO, you can turn static lists into dynamic, personalized journeys—without polluting your core profile data.</p>
+<p>In this article, we’ll walk through how to:</p>
+<ul><li>Import CSV audiences into AEP</li><li>Use enrichment attributes for personalization and decisioning</li><li>Activate those audiences in an AJO journey</li><li>Deliver highly personalized follow-up communications (like a webinar survey)</li></ul>
+<ul><li>Think of this flow as a lightweight activation pipeline for high-intent, one-off data.</li><li>This approach gives marketers speed and flexibility—without waiting for real-time ingestion or complex data modeling.</li></ul>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-01.png" alt="DigitalFlowChart for email journey" width="1000" height="1500" loading="lazy"><figcaption>DigitalFlowChart for email journey</figcaption></figure>
+<p>Start in Audiences &gt; Audience Inventory in Adobe Experience Platform.</p>
+<p>From here, you can upload a CSV file using the Import Audience option. In a typical webinar use case, your file might include:</p>
+<ul><li>Email address</li><li>Phone number</li><li>First and last name</li><li>Company name</li><li>Webinar name</li><li>Webinar date and time</li></ul>
+<p>Once uploaded, AEP processes the file and creates an audience. You can immediately validate:</p>
+<ul><li>Number of records ingested</li><li>Successful ingestion status</li></ul>
+<p>At this stage, your webinar attendee list is now an active audience —ready to be used in Journey Optimizer.</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-02.png" alt="Import Audience" width="744" height="391" loading="lazy"><figcaption>Import Audience</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-03.png" alt="Review" width="740" height="400" loading="lazy"><figcaption>Review</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-04.png" alt="Import successful" width="743" height="400" loading="lazy"><figcaption>Import successful</figcaption></figure>
+<p>Every column in your CSV file becomes an enrichment attribute .</p>
+<p>A few important things to understand:</p>
+<ul><li>These attributes are not written directly to the Real-Time Customer Profile</li><li>They are linked to the profile for personalization and decisioning</li></ul>
+<p>They are available in:</p>
+<ul><li>Personalization editor</li><li>Condition activities</li><li>Journey logic</li></ul>
+<p>This design keeps your profile clean while still allowing rich, contextual personalization.</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-05.png" alt="Audience" width="1123" height="228" loading="lazy"><figcaption>Audience</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-06.png" alt="Audience Realization" width="744" height="321" loading="lazy"><figcaption>Audience Realization</figcaption></figure>
+<p>When importing the CSV, you must select:</p>
+<ul><li>The identity attribute (for example, email address)</li><li>The corresponding namespace (such as Email)</li></ul>
+<p>Here’s what happens behind the scenes:</p>
+<ul><li>If AEP finds a matching email, the enrichment attributes are attached to the existing profile</li><li>If no match is found, AEP creates a new profile fragment</li></ul>
+<p>These new fragments:</p>
+<ul><li>Contain your enrichment attributes</li><li>Do not automatically have standard execution addresses populated</li></ul>
+<p>This is why channel configuration becomes critical in the this step.</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-07.png" alt="Identity Selection" width="744" height="372" loading="lazy"><figcaption>Identity Selection</figcaption></figure>
+<p>To use enrichment attributes in personalization and conditions, you must expose them through a Field Group .</p>
+<ol><li>Navigate to Administration &gt; Configuration &gt; Data Sources</li><li>Select Experience Platform and create or edit a Field Group</li><li>In the schema selector, choose the schema named: Schema for audienceId:&lt;Audience ID&gt; (You can find the audience ID on the audience details screen)</li><li>Open the field selector and locate your enrichment attributes</li><li>Select the attributes you want to use</li><li>Save your changes</li></ol>
+<p>Once saved, these attributes become available across Journey Optimizer wherever personalization or conditions are supported</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-08.png" alt="Audience Schema" width="744" height="136" loading="lazy"><figcaption>Audience Schema</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-09.png" alt="ExperiencePlatform in Datasource" width="744" height="170" loading="lazy"><figcaption>ExperiencePlatform in Datasource</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-10.png" alt="Enrichment Fields" width="893" height="576" loading="lazy"><figcaption>Enrichment Fields</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-11.png" alt="Mapped Enrichment Fields to the Datasource" width="744" height="185" loading="lazy"><figcaption>Mapped Enrichment Fields to the Datasource</figcaption></figure>
+<p>Because CSV uploads may create new profile fragments without standard delivery addresses, AJO provides a solution.</p>
+<p>In your channel configuration (for example, Email):</p>
+<ul><li>Set the execution address to use the identity map</li><li>Map it to the same identity used during CSV upload (email, in this case)</li></ul>
+<p>This ensures that:</p>
+<ul><li>The email address from the CSV file is used directly for delivery</li><li>Both existing profiles and newly created fragments can be targeted</li></ul>
+<p>Make sure your journey uses specific channel configuration.</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-12.png" alt="Snapshot of ChannelConfig" width="731" height="773" loading="lazy"><figcaption>Snapshot of ChannelConfig</figcaption></figure>
+<p>Now comes the fun part—activation.</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-13.png" alt="Journey Overview" width="744" height="161" loading="lazy"><figcaption>Journey Overview</figcaption></figure>
+<p>1. Read Audience Activity Select your uploaded webinar attendee audience</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-14.png" alt="Step 1" width="744" height="174" loading="lazy"><figcaption>Step 1</figcaption></figure>
+<p>2. Condition Activity Use enrichment attributes to filter attendees</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-15.png" alt="Step 2" width="744" height="200" loading="lazy"><figcaption>Step 2</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-16.png" alt="Webinar Name equals Future of Digital marketing" width="744" height="274" loading="lazy"><figcaption>Webinar Name equals Future of Digital marketing</figcaption></figure>
+<p>3. Email Action: Select the channel configuration that uses the identity map</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-17.png" alt="Step 3" width="744" height="390" loading="lazy"><figcaption>Step 3</figcaption></figure>
+<p>Inside the email content editor, enrichment attributes are fully available for personalization.</p>
+<p>The attribute path follows this structure:</p>
+<ul><li>IMS Org Instance</li><li>Audience Enrichment</li><li>Audience Upload (CSV)</li><li>File Name</li><li>Attribute Name</li></ul>
+<p>Using this, you can personalize:</p>
+<ul><li>First name</li><li>Webinar name</li><li>Webinar date</li><li>Webinar time</li></ul>
+<p>Here’s what that personalization looks like in practice when driven entirely by CSV enrichment attributes:</p>
+<h3>“Hi Michael,”</h3>
+<h3>“Thank you for attending the Future of Digital Marketing webinar”</h3>
+<h3>“Held on January 10, 2026 at 10:00 AM”</h3>
+<p>Each of these values—first name, webinar title, date, and time—is pulled directly from the uploaded CSV file.</p>
+<p>All of this data comes directly from the CSV file—no additional datasets required</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-18.png" alt="Profile browser" width="744" height="104" loading="lazy"><figcaption>Profile browser</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-19.png" alt="Profile Attributes" width="744" height="214" loading="lazy"><figcaption>Profile Attributes</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-20.png" alt="Profile Audience Membership" width="744" height="111" loading="lazy"><figcaption>Profile Audience Membership</figcaption></figure>
+<p>The final output is a highly personalized follow-up email sent to webinar attendees, inviting them to complete a post-event survey.</p>
+<p>What started as a simple CSV file is now:</p>
+<ul><li>A fully activated audience</li><li>Driving personalized messaging</li><li>Powered by enrichment attributes</li><li>Orchestrated through Adobe Journey Optimizer</li></ul>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-21.png" alt="Log result" width="891" height="948" loading="lazy"><figcaption>Log result</figcaption></figure>
+<h3>One can’t help but notice that I would have done a better design on the email content.</h3>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-22.png" alt="Email content" width="612" height="542" loading="lazy"><figcaption>Email content</figcaption></figure>
+<p>Using CSV custom upload audiences in AJO allows you to:</p>
+<ul><li>Act quickly on offline or ad-hoc data</li><li>Keep your real-time profiles clean</li><li>Personalize at scale without complex ingestion pipelines</li><li>Extend AJO beyond real-time events into practical, everyday use cases</li></ul>
+<p>Whether it’s webinar follow-ups, event surveys, partner lists, or one-time campaigns, CSV audiences bridge the gap between static data and real-time journeys .</p>
+<p>And with Adobe Journey Optimizer, that gap disappears fast.</p>
+<p>As we’ve seen today, meaningful personalization doesn’t always require real-time streaming data or complex ingestion pipelines. Sometimes, the most valuable insights already exist in simple formats—like a CSV file of webinar attendees.</p>
+<p>By importing CSV audiences into Adobe Experience Platform and activating them in Adobe Journey Optimizer, you can quickly transform static lists into contextual, personalized journeys. Enrichment attributes allow you to personalize messages, apply decision logic, and maintain a clean Real-Time Customer Profile—all while acting fast on high-intent moments.</p>
+<p>Whether it’s a webinar follow-up, an event survey, or a one-time campaign, this approach empowers marketers and practitioners to move from data collection to engagement without friction.</p>
+<p>The key takeaway is simple: don’t let valuable event data sit idle . With Adobe Journey Optimizer, you can turn even the most lightweight datasets into meaningful customer experiences—at the right time, with the right message.</p>

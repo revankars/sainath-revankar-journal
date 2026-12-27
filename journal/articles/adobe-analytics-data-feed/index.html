@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe Analytics - Data Feed! | The Sainath Revankar Journal</title>
+<meta name="description" content="An introduction to Adobe Analytics Data Feed and working with raw clickstream data."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/adobe-analytics-data-feed/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/adobe-analytics-data-feed/">
+<meta property="og:type" content="article"><meta property="og:title" content="Adobe Analytics - Data Feed!">
+<meta property="og:description" content="An introduction to Adobe Analytics Data Feed and working with raw clickstream data."><meta property="article:published_time" content="2023-09-30">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Adobe Analytics - Data Feed!"><meta name="twitter:description" content="An introduction to Adobe Analytics Data Feed and working with raw clickstream data.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"Adobe Analytics - Data Feed!","description":"An introduction to Adobe Analytics Data Feed and working with raw clickstream data.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2023-09-30","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/adobe-analytics-data-feed/","isBasedOn":"https://www.linkedin.com/pulse/adobe-analytics-data-feed-sainath-revankar/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Adobe Analytics</div>
+<h1>Adobe Analytics - Data Feed!</h1><p>An introduction to Adobe Analytics Data Feed and working with raw clickstream data.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2023-09-30">September 30, 2023</time> · <span data-reading-time>6 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/adobe-analytics-data-feed-sainath-revankar/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>An introduction to Adobe Analytics Data Feed and working with raw clickstream data.</em></p>
+<p>The powerful feature known as Adobe Analytics Data Feed enables you to take raw data from Adobe Analytics and use it on platforms not owned by Adobe. This raw data can be utilized for a number of things, including storing or ingesting it into a database for additional analysis. In this blog post, we&#x27;ll examine the main features of Adobe Analytics Data Feed and offer some tips for using it. The Analytics Data Feed is a crucial tool for developing truly in-depth, customer-level analytics, which go beyond aggregate-level reporting data on your clients. The blog will go over a few tips for setting up the feed as well as how to create an analytics data feed from within Adobe Analytics. explains data preparation and filtering, and finally calculates common metrics using raw clickstream data.</p>
+<h3 id="section-1">Preamble</h3>
+<p>Adobe Analytics Data Feed is a tool that enables users to obtain raw data from Adobe Analytics and use it on other platforms. You can take raw data from Adobe Analytics Data Feed and utilize it for a range of tasks. Businesses are free to utilize their data in ways that are not restricted by the Adobe ecosystem. Granular data can be accessed through it and used for in-depth analysis.</p>
+<h3 id="section-2">Use Cases</h3>
+<p>Adobe Analytics Data Feed has several applications.</p>
+<p>• Storing raw data in a database for later analysis is one typical example.</p>
+<p>• Importing data onto external platforms for sophisticated analyses.</p>
+<p>• Gaining knowledge from detailed facts to make informed choices.</p>
+<h3 id="section-3">Workflow</h3>
+<p>The approach for getting data feeds consists of the following steps:</p>
+<ul><li>The first step is to create a data feed, which entails configuring it and defining the appropriate parameters.</li><li>Managing data feeds: Data feeds can be monitored, including keeping track of their status and making any necessary modifications, once they have been created.</li></ul>
+<p>Comprehending the compressed file&#x27;s contents: The compressed file contains the raw data that may be taken out and analyzed.</p>
+<h3 id="section-4">Best Practices</h3>
+<p>Consider the following best practices to guarantee efficient use of Adobe Analytics Data Feed:</p>
+<ul><li>Keep a watch on and adjust your data feeds frequently to make sure they are correct and current.</li><li>Verify your data&#x27;s accuracy by cross-referencing it with data from other sources.</li><li>Monitor any alterations or additions to the requirements for the data feed.</li></ul>
+<h3 id="section-5">Data Column Definitions</h3>
+<p>The data stream includes a number of columns that give specific details about the extracted data. Typical columns include:</p>
+<ul><li>Timestamp: Identifies the date and time the event took place.</li><li>Page URL: Indicates the page&#x27;s URL where the incident occurred.</li><li>Visitor ID: Identifies unique visitors.</li><li>Event Type: Specifies the kind of event, such as a click or a page view.</li></ul>
+<p>For a comprehensive list of all available columns, refer to the official documentation .</p>
+<h3 id="section-6">Data Feed Configuration and FTP Setup:</h3>
+<ul><li>Setup: Once you are in Adobe Analytics, select “Data Feed” under Admin</li></ul>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-01.png" alt="Data Feeds" width="247" height="421" loading="lazy"><figcaption>Data Feeds</figcaption></figure>
+<ul><li>Job Creation: Select add to create the job which will open a form in which the following highlighted fields of the job need to be selected.</li></ul>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-02.png" alt="Feed Job" width="242" height="214" loading="lazy"><figcaption>Feed Job</figcaption></figure>
+<p>a. Feed interval: Hourly feeds contain a single hour&#x27;s worth of data. Daily feeds contain a full day&#x27;s worth of data.</p>
+<p>b. Start &amp; end dates: The start date indicates the first date you want a data feed. Set this date in the past to immediately begin processing data feeds for historical data. Feeds continue processing until they reach the end date.</p>
+<p>c. Continuous feed: This checkbox removes the end date, allowing a feed to run indefinitely. When a feed finishes processing historical data, a feed waits for data to finish collecting for a given hour or day. Once the current hour or day concludes, processing begins after the specified delay.</p>
+<p>Destination Setup: The destination setup depends on the selection of the delivery method. When compared to the legacy delivery methods a couple of years ago, the drop-down menu&#x27;s delivery options are expanded. Even though traditional FTP and SFTP are still available, Adobe recommends using cloud accounts. To learn more read the online documentation.</p>
+<p>The configuring setting, I selected in this blog is to choose S3 as the preferred destination type, refer to the screenshot to see the fields that you’ll need to fill.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-03.png" alt="Destination config" width="687" height="464" loading="lazy"><figcaption>Destination config</figcaption></figure>
+<p>Data Preprocessing: Data is sent either in daily batches at the end of each day or in hourly batches at the end of each hour. A notification email is sent after the automated processes know that Adobe’s job is finished transferring the data files to the delivery location(S3). This completes the data delivery process and the landing folder snapshot after the data feed is delivered in the S3 bucket.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-04.png" alt="S3 bucket" width="947" height="326" loading="lazy"><figcaption>S3 bucket</figcaption></figure>
+<p>To create a bucket in AWS, follow these steps.</p>
+<p>i. Sign into an organization’s AWS console. After you log in, click the search bar and type S3.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-05.png" alt="S3 Service" width="809" height="299" loading="lazy"><figcaption>S3 Service</figcaption></figure>
+<p>ii. Create or select an existing bucket. To create a bucket, click the blue ‘Create bucket’ button.</p>
+<p>iii. After clicking the create button, you’ll be presented with a screen asking for details. If you want to customize select more settings or just click the ‘Create’ button at the bottom left.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-06.png" alt="Create S3 Bucket" width="687" height="314" loading="lazy"><figcaption>Create S3 Bucket</figcaption></figure>
+<p>In Athena, create DDL statements to read data that sits in the S3 bucket. Create the table structure, based on the fields selected when the data feed job was created. Here is a sample of the DDLs for the hit data table which point to the S3 bucket.</p>
+<h3 id="section-7">Hit data:</h3>
+<h3 id="section-8">Note:</h3>
+<ul><li>The table structure for hit data varies as per the data feed setup.</li><li>Partition of the table helps to restrict the amount of data scanned by each query, thus improving performance, and reducing cost.</li></ul>
+<h3 id="section-9">Construction of basic metrics</h3>
+<p>The construction of basic metrics to be used by Adobe Analytics users are given below. These queries are built on certain criteria that meets the definition of the standard metrics.</p>
+<p>i. Page Views : Count the number of rows where a value is in post_pagename or post_page_url.</p>
+<p>ii. Visits: Concatenate post_visid_high , post_visid_low , visit_num , and visit_start_time_gmt. Count the unique number of values.</p>
+<p>Note: Internet irregularities, system irregularities, or the use of custom visitor IDs can rarely use the same visit_num values for different visits. Use visit_start_time_gmt when counting visits to make sure that these visits are counted.</p>
+<p>iii. Unique Visitors: Adobe identifies unique visitors as a value in post_visid_high and post_visid_low. The concatenation of these two columns can be used as the standard of identifying unique visitors.</p>
+<ul><li>Combine post_visid_high with post_visid_low. Count the unique number of combinations</li></ul>
+<p>Validation of the constructed metrics from raw data vs Adobe Workspace in AWS:</p>
+<p>a. Workspace report of Unique Visitor, Visits, and Page Views.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-07.png" alt="Adobe Analytics Workspace" width="1100" height="372" loading="lazy"><figcaption>Adobe Analytics Workspace</figcaption></figure>
+<p>b. Constructed count of Unique Visitor, Visits, and Page Views from the raw data.</p>
+<figure><img src="../../../assets/images/articles/adobe-analytics-data-feed-source-08.png" alt="Constructed Metrics" width="744" height="122" loading="lazy"><figcaption>Constructed Metrics</figcaption></figure>
+<h3 id="section-10">Real-World Examples</h3>
+<p>Here are a few actual world examples to demonstrate how Adobe Analytics Data Feed can be used:</p>
+<ul><li>To evaluate client behavior on their website and improve their marketing methods, a retail company employs data streams.</li><li>To discover trends in product sales and make knowledgeable inventory management decisions, an e-commerce platform uses data feeds.</li><li>To recommend users individual product recommendations according to their preference and site behavior. To learn more, read the blog post on how to use data feed to display product recommendations using Adobe Target Recommendations using Apriori Algorithm</li></ul>
+<p>These illustrations show how businesses can use Adobe Analytics Data Feed to gain insightful data and stimulate expansion.</p>
+<p>To sum up, Adobe Analytics Data Feed is an effective solution that enables businesses to pull raw data from Adobe Analytics and utilize it for a variety of applications outside of Adobe&#x27;s ecosystem. You may maximize the usage of this feature and make wise business decisions based on granular analytics by comprehending its description, use cases, workflow, best practices, and actual examples.</p>
+<h3 id="section-11">Reference:</h3>
+<p>Analytics Data Feed overview | Adobe Analytics - Experience League</p>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fadobe-analytics-data-feed%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fadobe-analytics-data-feed%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../is-aep-a-cdp/index.html"><span>Previous article</span><strong>Is AEP a CDP?</strong></a><a href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html"><span>Next article</span><strong>Adobe Analytics Plugin On getTimeBetweenEvents</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../classification-manager/index.html">The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../demystifying-complex-fields-in-adobe-experience-platform-query-service/index.html">Demystifying Complex Fields in Adobe Experience Platform Query Service →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/index.html">Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/index.html">Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/index.html">Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html">From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer →</a></p>
+<p><a class="text-link" href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html">How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ →</a></p>
+<p><a class="text-link" href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html">Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/index.html">Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">Preamble</a>
+<a class="h3" href="#section-2">Use Cases</a>
+<a class="h3" href="#section-3">Workflow</a>
+<a class="h3" href="#section-4">Best Practices</a>
+<a class="h3" href="#section-5">Data Column Definitions</a>
+<a class="h3" href="#section-6">Data Feed Configuration and FTP Setup:</a>
+<a class="h3" href="#section-7">Hit data:</a>
+<a class="h3" href="#section-8">Note:</a>
+<a class="h3" href="#section-9">Construction of basic metrics</a>
+<a class="h3" href="#section-10">Real-World Examples</a>
+<a class="h3" href="#section-11">Reference:</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

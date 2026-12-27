@@ -1,0 +1,213 @@
+<p><em>A practical look at bringing externally defined audience metadata and membership into Real-Time CDP for segmentation and activation.</em></p>
+<p>Imagine your data science team has already built a powerful audience using a machine learning model.</p>
+<p>Maybe it identifies customers with a high likelihood to purchase , predicts churn risk , or identifies customers who are most likely to respond to a particular offer .</p>
+<p>The audience already exists.</p>
+<p>The logic has already been developed.</p>
+<p>The business trusts it.</p>
+<p>And the customers have already been identified.</p>
+<p>Then someone asks:</p>
+<h3>“Can we use this audience in Adobe Experience Platform?”</h3>
+<p>The obvious approach might be to recreate the audience logic in AEP.</p>
+<p>But why rebuild something that already works?</p>
+<p>This is where External Audiences in Real-Time CDP becomes interesting.</p>
+<p>Instead of bringing the logic that created the audience into AEP, you can bring the audience itself —its definition and, more importantly, its membership—and associate that membership with customer profiles in AEP.</p>
+<p>Once the audience is available in AEP, it can become part of your broader segmentation and activation strategy.</p>
+<p>You can combine it with other AEP data, build segments around it, and ultimately use those audiences to deliver more relevant experiences.</p>
+<p>The key idea is simple:</p>
+<h3>Your audience doesn&#x27;t have to originate in AEP for AEP to make it actionable.</h3>
+<p>But there is an important distinction to understand.</p>
+<p>Bringing an external audience into AEP isn&#x27;t simply a matter of importing a segment name.</p>
+<p>AEP needs to know:</p>
+<ol><li>What is this audience?</li><li>Which customer profiles belong to it?</li><li>How does that membership connect to an AEP identity?</li></ol>
+<p>That&#x27;s where the architecture gets interesting.</p>
+<p>Let&#x27;s walk through it.</p>
+<p>External Audiences allow organizations to use existing audience definitions from other applications or platforms to enrich customer profiles in Adobe Experience Platform.</p>
+<p>Those audiences could come from a data science model, an external data platform, or another application where segmentation logic already exists.</p>
+<p>The important point is that you don&#x27;t necessarily have to recreate that detailed audience logic inside AEP.</p>
+<p>Instead, you can bring the external audience definition and its membership into AEP, and then use that information to create actionable AEP segments.</p>
+<p>Think about it as separating audience creation from audience activation .</p>
+<p>Your external system may be responsible for answering:</p>
+<p>“Who should be in this audience?”</p>
+<p>AEP can then help answer:</p>
+<p>“What should we do with those customers?”</p>
+<p>Before jumping into the implementation, there are two concepts that are important to understand.</p>
+<p>This tells AEP:</p>
+<h3>“This audience exists.”</h3>
+<p>For example:</p>
+<h3>High Purchase Propensity</h3>
+<p>You may also have information such as:</p>
+<ul><li>Audience name</li><li>Description</li><li>Status</li><li>Version</li><li>External audience identifier</li></ul>
+<p>This is the definition or metadata of the external audience.</p>
+<h3>“These customer profiles belong to that audience.”</h3>
+<p>This distinction is critical.</p>
+<h3>Audience metadata tells AEP what the audience is.</h3>
+<h3>Audience membership tells AEP who belongs to it.</h3>
+<p>Once you understand those two pieces, the implementation becomes much easier to follow.</p>
+<p>At a high level, the flow looks like this:</p>
+<p>There are three major steps:</p>
+<h3>Step 1 — Import the external audience metadata</h3>
+<h3>Step 2 — Assign the external audience membership to customer profiles</h3>
+<h3>Step 3 — Create an AEP segment using that external audience</h3>
+<p>Let&#x27;s look at each one.</p>
+<p>The first question AEP needs answered is:</p>
+<h3>“What is this external audience?”</h3>
+<p>To accomplish this, the source material uses a schema based on the Segment definition class.</p>
+<p>The external audience metadata is stored in AEP and requires an identity namespace.</p>
+<p>An important detail here is the External Audiences identity namespace .</p>
+<p>The namespace code is:</p>
+<p>This namespace is intended to identify segments , rather than individual customer profiles.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-01.png" alt="namespace" width="744" height="136" loading="lazy"><figcaption>namespace</figcaption></figure>
+<p>That distinction is worth pausing on.</p>
+<p>Normally, when we talk about identities in AEP, we&#x27;re thinking about things such as:</p>
+<p>Here, the identity represents something different.</p>
+<p>It represents the external audience itself .</p>
+<p>The schema is created using the Segment definition class.</p>
+<p>The _id field is configured as an identity and primary identity using the External Audiences namespace.</p>
+<p>The schema is also enabled for Real-Time Customer Profile.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-02.png" alt="Audience Metadata" width="744" height="284" loading="lazy"><figcaption>Audience Metadata</figcaption></figure>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-03.png" alt="Audience Metadat Schema" width="1339" height="1000" loading="lazy"><figcaption>Audience Metadat Schema</figcaption></figure>
+<p>Figure 1 — External audience metadata schema configured in Adobe Experience Platform.</p>
+<p>When adding this screenshot, highlight the identity configuration.</p>
+<p>The important takeaway for readers is:</p>
+<h3>This identity represents the audience, not the customer.</h3>
+<p>That small detail becomes important later when we connect audience membership to individual customer profiles.</p>
+<p>Once the schema is created, the next step is to create a dataset based on that schema.</p>
+<p>The dataset is also enabled for Real-Time Customer Profile.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-04.png" alt="Metadata dataset" width="744" height="273" loading="lazy"><figcaption>Metadata dataset</figcaption></figure>
+<p>Figure 2 — Dataset created from the external audience metadata schema and enabled for Profile.</p>
+<p>At this point, we have created the structure AEP needs to understand an externally defined audience.</p>
+<p>But we haven&#x27;t actually brought the audience into AEP yet.</p>
+<p>So now we need to ingest the metadata.</p>
+<p>For this example, an HTTP API Source connection is used.</p>
+<p>The source is configured as XDM compatible and points to the existing audience metadata dataset.</p>
+<p>Because the incoming payload is already XDM compliant, no additional mapping is required.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-05.png" alt="Source Metadata Streaming" width="744" height="163" loading="lazy"><figcaption>Source Metadata Streaming</figcaption></figure>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-06.png" alt="Postman API for Metadata" width="1262" height="1000" loading="lazy"><figcaption>Postman API for Metadata</figcaption></figure>
+<p>Figure 3 — HTTP API Source configured to ingest XDM-compatible external audience metadata.</p>
+<p>The payload can then contain information such as the audience identifier, name, status, description, and version.</p>
+<p>The important part isn&#x27;t the specific audience name.</p>
+<p>It&#x27;s the pattern.</p>
+<p>We&#x27;re telling AEP:</p>
+<h3>“Here is an audience that was created somewhere else. This is its identity, name, status, and version.”</h3>
+<p>At this point, don&#x27;t assume that because the API returned successfully, everything is working.</p>
+<p>Validate the data in AEP using Query Service.</p>
+<p>The metadata dataset should contain the external audience record you just ingested.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-07.png" alt="Query on Metadata_dataset" width="744" height="118" loading="lazy"><figcaption>Query on Metadata_dataset</figcaption></figure>
+<p>Figure 4 — Validating that the external audience metadata has been ingested into AEP.</p>
+<p>This is an important implementation habit:</p>
+<h3>Validate each stage of the data flow before moving to the next stage.</h3>
+<p>A successful ingestion request doesn&#x27;t automatically mean the audience will appear where you expect it to in Profile or Segmentation.</p>
+<p>Now AEP knows that the audience exists.</p>
+<p>But there is still a much more important question:</p>
+<h3>Which customer profiles belong to this audience?</h3>
+<p>This is where the second half of the implementation begins.</p>
+<p>Knowing that an audience called High Purchase Propensity exists isn&#x27;t particularly useful by itself.</p>
+<p>AEP needs to know whether:</p>
+<p>That relationship is the audience membership .</p>
+<p>Now we move from:</p>
+<h3>“What is the audience?”</h3>
+<p>to:</p>
+<h3>“Who belongs to the audience?”</h3>
+<p>For this part, the implementation uses an XDM Individual Profile schema.</p>
+<p>The schema includes the appropriate Profile-related field groups, including:</p>
+<ul><li>Profile Core</li><li>Segment Membership Details</li></ul>
+<p>The customer&#x27;s CRM ID is configured as the identity and primary identity using the CRMID namespace, and the schema is enabled for Profile.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-08.png" alt="Audience membership" width="744" height="284" loading="lazy"><figcaption>Audience membership</figcaption></figure>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-09.png" alt="Audience Membership schema" width="1048" height="1000" loading="lazy"><figcaption>Audience Membership schema</figcaption></figure>
+<p>Figure 5 — Customer profile schema configured with the CRM ID identity and segment membership details.</p>
+<p>This is where the architecture starts connecting.</p>
+<p>We now have two different identity concepts:</p>
+<p>Those two identities allow us to establish the relationship between the audience and the customer .</p>
+<p>The next step is to create a dataset from the customer profile schema and enable it for Real-Time Customer Profile.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-10.png" alt="Audience Membership Dataset" width="744" height="273" loading="lazy"><figcaption>Audience Membership Dataset</figcaption></figure>
+<p>Figure 6 — Dataset used to ingest external audience membership into customer profiles.</p>
+<p>Now we have a place to store the relationship between customers and the external audience.</p>
+<p>Once again, an HTTP API Source connection can be used.</p>
+<p>The source is configured to use the existing membership dataset, and because the payload is XDM compatible, mapping isn&#x27;t required.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-11.png" alt="Source Audience Membership Streaming" width="744" height="163" loading="lazy"><figcaption>Source Audience Membership Streaming</figcaption></figure>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-12.png" alt="Postman API for Membership dataset" width="1168" height="1000" loading="lazy"><figcaption>Postman API for Membership dataset</figcaption></figure>
+<p>Figure 7 — HTTP API Source configured for external audience membership.</p>
+<p>The membership payload is where things become particularly interesting.</p>
+<p>Look at what this payload is doing.</p>
+<p>It connects:</p>
+<p>That is the critical relationship we&#x27;re establishing.</p>
+<p>Again, validate the data before moving forward.</p>
+<p>Use Query Service to verify that the membership record has been successfully ingested.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-13.png" alt="Audience Membership Query" width="744" height="149" loading="lazy"><figcaption>Audience Membership Query</figcaption></figure>
+<p>Figure 8 — Validating that the external audience membership has been ingested.</p>
+<p>At this stage, you should be able to answer two questions confidently:</p>
+<h3>Does AEP know the audience exists?</h3>
+<p>And:</p>
+<h3>Does AEP know which customer belongs to it?</h3>
+<p>If the answer to both is yes, we&#x27;re ready for the final step.</p>
+<p>Now comes the payoff.</p>
+<p>We have:</p>
+<ul><li>The external audience definition</li><li>The audience identity</li><li>Customer identities</li><li>Audience membership</li><li>Profile data</li></ul>
+<p>So what can we do with it?</p>
+<p>We can create an AEP segment based on the external audience.</p>
+<p>In the Segments interface, select External Audiences , select the appropriate external audience, and add it to the segment definition.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-14.png" alt="Audience Builder" width="744" height="106" loading="lazy"><figcaption>Audience Builder</figcaption></figure>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-15.png" alt="Audience Definition" width="744" height="377" loading="lazy"><figcaption>Audience Definition</figcaption></figure>
+<p>Figure 9 — Creating an AEP segment using an external audience.</p>
+<p>This is where the externally created audience becomes part of your AEP segmentation strategy.</p>
+<p>You haven&#x27;t recreated the machine learning model.</p>
+<p>You haven&#x27;t rebuilt the external segmentation rules.</p>
+<p>You&#x27;ve simply made the resulting audience available to AEP.</p>
+<p>And now it can participate in your broader AEP ecosystem.</p>
+<p>One of the best ways to validate the entire implementation is to look at the customer profile.</p>
+<p>Search for the customer using the configured CRM ID.</p>
+<p>The external audience should appear under the customer&#x27;s segment membership.</p>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-16.png" alt="Profile Browser" width="1382" height="1000" loading="lazy"><figcaption>Profile Browser</figcaption></figure>
+<figure><img src="../../../assets/images/articles/what-if-your-best-audience-already-exists-outside-adobe-experience-platform-source-17.png" alt="Audience membership" width="744" height="128" loading="lazy"><figcaption>Audience membership</figcaption></figure>
+<p>Figure 10 — Customer Profile showing membership in the external audience.</p>
+<p>This is the moment where the entire architecture comes together.</p>
+<p>The audience originated somewhere else.</p>
+<p>The audience logic stayed outside AEP.</p>
+<p>But AEP now understands:</p>
+<p>This approach becomes especially useful in organizations where audience creation and customer activation happen across different platforms.</p>
+<p>A data science team may create:</p>
+<p>Another platform may maintain:</p>
+<p>A marketing system may already maintain:</p>
+<p>Instead of forcing every system to recreate the same audience logic, AEP can act as the place where those audiences become connected to customer profiles and broader activation strategies.</p>
+<p>There is an important architectural lesson here.</p>
+<h3>Audience creation and audience activation don&#x27;t have to happen in the same platform.</h3>
+<p>An external system can specialize in determining who should qualify .</p>
+<p>Adobe Experience Platform can provide the foundation for understanding who that customer is , connecting the audience to the customer profile, combining it with other data, and making it available for downstream activation.</p>
+<p>Think of the pattern this way:</p>
+<p>If you&#x27;re implementing this pattern, there are a few concepts worth paying particular attention to.</p>
+<p>The audience and the customer are two different things.</p>
+<p>The externalaudiences namespace identifies the external audience.</p>
+<p>Your customer identity—such as CRM ID—identifies the individual profile.</p>
+<p>Don&#x27;t mix those concepts.</p>
+<p>The entire membership relationship depends on getting that distinction right.</p>
+<p>This is probably the most important takeaway from the implementation.</p>
+<p>You can successfully ingest:</p>
+<p>and still not have any customers associated with it.</p>
+<p>The metadata tells AEP:</p>
+<p>The membership tells AEP:</p>
+<h3>“These customers belong to it.”</h3>
+<p>You need both.</p>
+<p>Don&#x27;t stop at:</p>
+<p>“The API returned 200.”</p>
+<p>Validate:</p>
+<p>The goal isn&#x27;t simply successful ingestion.</p>
+<p>The goal is successful profile enrichment and segmentation .</p>
+<p>If a sophisticated model already exists outside AEP, you don&#x27;t necessarily need to recreate that model simply because the downstream activation happens in AEP.</p>
+<p>Instead, consider where each capability belongs.</p>
+<p>This can reduce unnecessary duplication and allow each platform to do what it does best.</p>
+<p>Modern customer experience architectures rarely have all of their data and intelligence in one system.</p>
+<p>A customer might have:</p>
+<ul><li>Behavioral data in a web analytics platform</li><li>Transactional data in a CRM</li><li>Predictive scores in a data science platform</li><li>Loyalty information in another system</li><li>Marketing engagement data somewhere else</li></ul>
+<p>The challenge isn&#x27;t always:</p>
+<h3>“How do I build another audience?”</h3>
+<p>Sometimes the better question is:</p>
+<h3>“How do I make the audiences I already have useful across my customer experience ecosystem?”</h3>
+<p>That&#x27;s where External Audiences can fit into an AEP architecture.</p>
+<p>External Audiences provide an interesting pattern for organizations that already have valuable audience definitions outside Adobe Experience Platform.</p>
+<p>The implementation can be thought of in three simple steps:</p>
+<ol><li>Define the audience - Tell AEP what the external audience is.</li><li>Associate the audience with customer profiles - Tell AEP which customers belong to that audience using the appropriate identity relationship.</li><li>Make it actionable - Use the external audience to create an AEP segment and make it available for downstream activation.</li></ol>
+<p>The most important architectural takeaway is this:</p>
+<p>AEP doesn&#x27;t necessarily need to know how your audience was created. It needs to know what the audience is, who belongs to it, and how that membership connects to a customer profile.</p>
+<p>Once you start thinking about audiences this way, AEP becomes less about rebuilding every segmentation rule and more about connecting customer intelligence across your ecosystem .</p>
+<p>And that can be a much more powerful architecture.</p>
+<h3>Happy architecting!</h3>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer | The Sainath Revankar Journal</title>
+<meta name="description" content="Turn a webinar attendee list into a personalized follow-up journey using Adobe Experience Platform and Journey Optimizer."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/">
+<meta property="og:type" content="article"><meta property="og:title" content="From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer">
+<meta property="og:description" content="Turn a webinar attendee list into a personalized follow-up journey using Adobe Experience Platform and Journey Optimizer."><meta property="article:published_time" content="2026-01-21">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer"><meta name="twitter:description" content="Turn a webinar attendee list into a personalized follow-up journey using Adobe Experience Platform and Journey Optimizer.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer","description":"Turn a webinar attendee list into a personalized follow-up journey using Adobe Experience Platform and Journey Optimizer.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2026-01-21","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/","isBasedOn":"https://www.linkedin.com/pulse/from-spreadsheet-story-turning-webinar-attendees-adobe-revankar-uo7pf/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Adobe Journey Optimizer</div>
+<h1>From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer</h1><p>Turn a webinar attendee list into a personalized follow-up journey using Adobe Experience Platform and Journey Optimizer.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2026-01-21">January 21, 2026</time> · <span data-reading-time>6 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/from-spreadsheet-story-turning-webinar-attendees-adobe-revankar-uo7pf/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>Turn a webinar attendee list into a personalized follow-up journey using Adobe Experience Platform and Journey Optimizer.</em></p>
+<p>While working with webinar follow-ups and one-off event data, I came across a simple but powerful use case that often gets overlooked. We frequently collect valuable attendee information in CSV files—names, emails, event details—but then struggle to activate that data quickly and meaningfully.</p>
+<p>Instead of waiting for complex ingestion pipelines or making unnecessary changes to Real-Time Customer Profile schemas, I wanted to document a more practical approach. I put this together to show how you can take a basic webinar attendee list, activate it in Adobe Experience Platform, and turn it into a personalized, orchestrated journey using Adobe Journey Optimizer. The goal is to help practitioners move faster, keep profiles clean, and still deliver highly relevant experiences at scale.</p>
+<p>Webinars, virtual events, and one-off campaigns have become core touchpoints in modern digital marketing. They generate high-intent engagement and rich contextual data—who attended, what they attended, and when. Marketers know this information is valuable, but too often it lives in spreadsheets, shared drives, or ad‑hoc exports that never make it into orchestrated customer experiences.</p>
+<p>What if you could take that simple event attendance file and immediately turn it into a personalized, contextual follow-up—without waiting for complex ingestion pipelines or altering your core customer profiles?</p>
+<p>This is exactly where Adobe Journey Optimizer (AJO), powered by Adobe Experience Platform (AEP), bridges the gap.</p>
+<p>You’ve just wrapped up a successful webinar. You have a CSV file full of valuable attendee data—names, email addresses, companies, webinar titles, and dates. Everyone expects a thoughtful follow-up: a thank-you email, a survey, maybe even a tailored nurture journey.</p>
+<p>But here’s the challenge: that data lives outside your real-time customer profiles in Adobe Experience Platform (AEP) . It’s not streaming in, it’s not part of your standard datasets, and you don’t want to wait for a full ingestion pipeline just to send a simple, personalized follow-up.</p>
+<p>This is where Adobe Journey Optimizer (AJO) shines. By importing CSV audiences into AEP and activating them in AJO, you can turn static lists into dynamic, personalized journeys—without polluting your core profile data.</p>
+<p>In this article, we’ll walk through how to:</p>
+<ul><li>Import CSV audiences into AEP</li><li>Use enrichment attributes for personalization and decisioning</li><li>Activate those audiences in an AJO journey</li><li>Deliver highly personalized follow-up communications (like a webinar survey)</li></ul>
+<ul><li>Think of this flow as a lightweight activation pipeline for high-intent, one-off data.</li><li>This approach gives marketers speed and flexibility—without waiting for real-time ingestion or complex data modeling.</li></ul>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-01.png" alt="DigitalFlowChart for email journey" width="1000" height="1500" loading="lazy"><figcaption>DigitalFlowChart for email journey</figcaption></figure>
+<p>Start in Audiences &gt; Audience Inventory in Adobe Experience Platform.</p>
+<p>From here, you can upload a CSV file using the Import Audience option. In a typical webinar use case, your file might include:</p>
+<ul><li>Email address</li><li>Phone number</li><li>First and last name</li><li>Company name</li><li>Webinar name</li><li>Webinar date and time</li></ul>
+<p>Once uploaded, AEP processes the file and creates an audience. You can immediately validate:</p>
+<ul><li>Number of records ingested</li><li>Successful ingestion status</li></ul>
+<p>At this stage, your webinar attendee list is now an active audience —ready to be used in Journey Optimizer.</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-02.png" alt="Import Audience" width="744" height="391" loading="lazy"><figcaption>Import Audience</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-03.png" alt="Review" width="740" height="400" loading="lazy"><figcaption>Review</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-04.png" alt="Import successful" width="743" height="400" loading="lazy"><figcaption>Import successful</figcaption></figure>
+<p>Every column in your CSV file becomes an enrichment attribute .</p>
+<p>A few important things to understand:</p>
+<ul><li>These attributes are not written directly to the Real-Time Customer Profile</li><li>They are linked to the profile for personalization and decisioning</li></ul>
+<p>They are available in:</p>
+<ul><li>Personalization editor</li><li>Condition activities</li><li>Journey logic</li></ul>
+<p>This design keeps your profile clean while still allowing rich, contextual personalization.</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-05.png" alt="Audience" width="1123" height="228" loading="lazy"><figcaption>Audience</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-06.png" alt="Audience Realization" width="744" height="321" loading="lazy"><figcaption>Audience Realization</figcaption></figure>
+<p>When importing the CSV, you must select:</p>
+<ul><li>The identity attribute (for example, email address)</li><li>The corresponding namespace (such as Email)</li></ul>
+<p>Here’s what happens behind the scenes:</p>
+<ul><li>If AEP finds a matching email, the enrichment attributes are attached to the existing profile</li><li>If no match is found, AEP creates a new profile fragment</li></ul>
+<p>These new fragments:</p>
+<ul><li>Contain your enrichment attributes</li><li>Do not automatically have standard execution addresses populated</li></ul>
+<p>This is why channel configuration becomes critical in the this step.</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-07.png" alt="Identity Selection" width="744" height="372" loading="lazy"><figcaption>Identity Selection</figcaption></figure>
+<p>To use enrichment attributes in personalization and conditions, you must expose them through a Field Group .</p>
+<ol><li>Navigate to Administration &gt; Configuration &gt; Data Sources</li><li>Select Experience Platform and create or edit a Field Group</li><li>In the schema selector, choose the schema named: Schema for audienceId:&lt;Audience ID&gt; (You can find the audience ID on the audience details screen)</li><li>Open the field selector and locate your enrichment attributes</li><li>Select the attributes you want to use</li><li>Save your changes</li></ol>
+<p>Once saved, these attributes become available across Journey Optimizer wherever personalization or conditions are supported</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-08.png" alt="Audience Schema" width="744" height="136" loading="lazy"><figcaption>Audience Schema</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-09.png" alt="ExperiencePlatform in Datasource" width="744" height="170" loading="lazy"><figcaption>ExperiencePlatform in Datasource</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-10.png" alt="Enrichment Fields" width="893" height="576" loading="lazy"><figcaption>Enrichment Fields</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-11.png" alt="Mapped Enrichment Fields to the Datasource" width="744" height="185" loading="lazy"><figcaption>Mapped Enrichment Fields to the Datasource</figcaption></figure>
+<p>Because CSV uploads may create new profile fragments without standard delivery addresses, AJO provides a solution.</p>
+<p>In your channel configuration (for example, Email):</p>
+<ul><li>Set the execution address to use the identity map</li><li>Map it to the same identity used during CSV upload (email, in this case)</li></ul>
+<p>This ensures that:</p>
+<ul><li>The email address from the CSV file is used directly for delivery</li><li>Both existing profiles and newly created fragments can be targeted</li></ul>
+<p>Make sure your journey uses specific channel configuration.</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-12.png" alt="Snapshot of ChannelConfig" width="731" height="773" loading="lazy"><figcaption>Snapshot of ChannelConfig</figcaption></figure>
+<p>Now comes the fun part—activation.</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-13.png" alt="Journey Overview" width="744" height="161" loading="lazy"><figcaption>Journey Overview</figcaption></figure>
+<p>1. Read Audience Activity Select your uploaded webinar attendee audience</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-14.png" alt="Step 1" width="744" height="174" loading="lazy"><figcaption>Step 1</figcaption></figure>
+<p>2. Condition Activity Use enrichment attributes to filter attendees</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-15.png" alt="Step 2" width="744" height="200" loading="lazy"><figcaption>Step 2</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-16.png" alt="Webinar Name equals Future of Digital marketing" width="744" height="274" loading="lazy"><figcaption>Webinar Name equals Future of Digital marketing</figcaption></figure>
+<p>3. Email Action: Select the channel configuration that uses the identity map</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-17.png" alt="Step 3" width="744" height="390" loading="lazy"><figcaption>Step 3</figcaption></figure>
+<p>Inside the email content editor, enrichment attributes are fully available for personalization.</p>
+<p>The attribute path follows this structure:</p>
+<ul><li>IMS Org Instance</li><li>Audience Enrichment</li><li>Audience Upload (CSV)</li><li>File Name</li><li>Attribute Name</li></ul>
+<p>Using this, you can personalize:</p>
+<ul><li>First name</li><li>Webinar name</li><li>Webinar date</li><li>Webinar time</li></ul>
+<p>Here’s what that personalization looks like in practice when driven entirely by CSV enrichment attributes:</p>
+<h3 id="section-1">“Hi Michael,”</h3>
+<h3 id="section-2">“Thank you for attending the Future of Digital Marketing webinar”</h3>
+<h3 id="section-3">“Held on January 10, 2026 at 10:00 AM”</h3>
+<p>Each of these values—first name, webinar title, date, and time—is pulled directly from the uploaded CSV file.</p>
+<p>All of this data comes directly from the CSV file—no additional datasets required</p>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-18.png" alt="Profile browser" width="744" height="104" loading="lazy"><figcaption>Profile browser</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-19.png" alt="Profile Attributes" width="744" height="214" loading="lazy"><figcaption>Profile Attributes</figcaption></figure>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-20.png" alt="Profile Audience Membership" width="744" height="111" loading="lazy"><figcaption>Profile Audience Membership</figcaption></figure>
+<p>The final output is a highly personalized follow-up email sent to webinar attendees, inviting them to complete a post-event survey.</p>
+<p>What started as a simple CSV file is now:</p>
+<ul><li>A fully activated audience</li><li>Driving personalized messaging</li><li>Powered by enrichment attributes</li><li>Orchestrated through Adobe Journey Optimizer</li></ul>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-21.png" alt="Log result" width="891" height="948" loading="lazy"><figcaption>Log result</figcaption></figure>
+<h3 id="section-4">One can’t help but notice that I would have done a better design on the email content.</h3>
+<figure><img src="../../../assets/images/articles/from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op-source-22.png" alt="Email content" width="612" height="542" loading="lazy"><figcaption>Email content</figcaption></figure>
+<p>Using CSV custom upload audiences in AJO allows you to:</p>
+<ul><li>Act quickly on offline or ad-hoc data</li><li>Keep your real-time profiles clean</li><li>Personalize at scale without complex ingestion pipelines</li><li>Extend AJO beyond real-time events into practical, everyday use cases</li></ul>
+<p>Whether it’s webinar follow-ups, event surveys, partner lists, or one-time campaigns, CSV audiences bridge the gap between static data and real-time journeys .</p>
+<p>And with Adobe Journey Optimizer, that gap disappears fast.</p>
+<p>As we’ve seen today, meaningful personalization doesn’t always require real-time streaming data or complex ingestion pipelines. Sometimes, the most valuable insights already exist in simple formats—like a CSV file of webinar attendees.</p>
+<p>By importing CSV audiences into Adobe Experience Platform and activating them in Adobe Journey Optimizer, you can quickly transform static lists into contextual, personalized journeys. Enrichment attributes allow you to personalize messages, apply decision logic, and maintain a clean Real-Time Customer Profile—all while acting fast on high-intent moments.</p>
+<p>Whether it’s a webinar follow-up, an event survey, or a one-time campaign, this approach empowers marketers and practitioners to move from data collection to engagement without friction.</p>
+<p>The key takeaway is simple: don’t let valuable event data sit idle . With Adobe Journey Optimizer, you can turn even the most lightweight datasets into meaningful customer experiences—at the right time, with the right message.</p>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Ffrom-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Ffrom-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html"><span>Previous article</span><strong>Driving Smarter Personalization in AJO with Ranking-Based Decisioning</strong></a><a href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html"><span>Next article</span><strong>How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../classification-manager/index.html">The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../demystifying-complex-fields-in-adobe-experience-platform-query-service/index.html">Demystifying Complex Fields in Adobe Experience Platform Query Service →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/index.html">Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/index.html">Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/index.html">Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html">How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ →</a></p>
+<p><a class="text-link" href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html">Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/index.html">Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-data-feed/index.html">Adobe Analytics - Data Feed! →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">“Hi Michael,”</a>
+<a class="h3" href="#section-2">“Thank you for attending the Future of Digital Marketing webinar”</a>
+<a class="h3" href="#section-3">“Held on January 10, 2026 at 10:00 AM”</a>
+<a class="h3" href="#section-4">One can’t help but notice that I would have done a better design on the email content.</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

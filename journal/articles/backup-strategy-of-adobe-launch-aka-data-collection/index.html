@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup Strategy of Adobe Launch (aka Data Collection) | The Sainath Revankar Journal</title>
+<meta name="description" content="A backup strategy for Adobe Launch properties and data collection resources."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/backup-strategy-of-adobe-launch-aka-data-collection/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/backup-strategy-of-adobe-launch-aka-data-collection/">
+<meta property="og:type" content="article"><meta property="og:title" content="Backup Strategy of Adobe Launch (aka Data Collection)">
+<meta property="og:description" content="A backup strategy for Adobe Launch properties and data collection resources."><meta property="article:published_time" content="2022-03-17">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Backup Strategy of Adobe Launch (aka Data Collection)"><meta name="twitter:description" content="A backup strategy for Adobe Launch properties and data collection resources.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"Backup Strategy of Adobe Launch (aka Data Collection)","description":"A backup strategy for Adobe Launch properties and data collection resources.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2022-03-17","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/backup-strategy-of-adobe-launch-aka-data-collection/","isBasedOn":"https://www.linkedin.com/pulse/backup-strategy-adobe-launch-aka-data-collection-sainath-revankar/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Adobe Data Collection</div>
+<h1>Backup Strategy of Adobe Launch (aka Data Collection)</h1><p>A backup strategy for Adobe Launch properties and data collection resources.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2022-03-17">March 17, 2022</time> · <span data-reading-time>5 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/backup-strategy-adobe-launch-aka-data-collection-sainath-revankar/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>A backup strategy for Adobe Launch properties and data collection resources.</em></p>
+<p>There are some things we don’t have any control of “bad fortune”, but a good backup strategy plan gives you the confidence to face adversity.</p>
+<p>This article comprises a plan of action essential for an organization using the Adobe Experience Platform Launch (aka Data Collection) the primary Tag Management System (TMS). The strategy outlined in the article protects the development and the marketing team in case of an inadvertent accident, like deletion which may take place in the user interface of Adobe Launch. A system admin or any user on the account who has “Manage Properties” permission on the product profile can perform a delete action.</p>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-01.png" alt="CAUTION message in Adobe Launch" width="932" height="590" loading="lazy"><figcaption>CAUTION message in Adobe Launch</figcaption></figure>
+<p>Adobe Customer Care does not currently support a recovery option once a resource is deleted , as it’s beyond the scope of client care. A resource can be data elements, rules, extensions, hosts, environments, and properties.</p>
+<p>The result of a delete action is as follows:</p>
+<ul><li>All the resources complied to the development or staging library are gone with no way to retrieve them.</li><li>There is no effective way to modify the existing production Launch script governing the extensions like Adobe Analytics and additional third-party pixels.</li></ul>
+<p>The only choice left with the developer is to reconstruct a new property in Adobe Launch using the embedded library/script running on the production website. The script will have reference to all the resources compiled to the production library. The process of recovery won’t be an easy plug-and-play as the library is large and difficult to read due to code minification.</p>
+<p>The library/script is hosted on Akamai but managed by Adobe. The library will continue to host indefinitely but Adobe cannot guarantee that the files will live on Akamai forever. This is a strong indication the time is ticking, and the development team needs to accelerate the process of rebuilding the launching with all that is left after the property is deleted.</p>
+<p>The three ways to back up the Adobe Launch (a.k.a Data Collection) properties are:</p>
+<p>In Adobe Launch, initiate a copy of the property by checking the box of the property you want to copy and then select “Copy” in the actions menu, refer to screenshot (A).</p>
+<ul><li>Screenshot (A)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-02.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="744" height="103" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<p>A duplicate copy of the property is generated with a new creation date as highlighted in screenshot (B).</p>
+<ul><li>Screenshot (B)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-03.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="744" height="136" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<p>In addition, a success status dialog is generated upon clicking the “Copy Completed” button which provides an explanation of all the resources copied from the original property, refer to screenshot (C)</p>
+<ul><li>Screenshot (C)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-04.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="304" height="640" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<h3 id="section-1">Pros</h3>
+<ul><li>A full backup of the original launch property.</li><li>All the resources are backed up with a click of the “Copy” action</li><li>The time to restore the launch property is less than 1 hour.</li><li>The code is not minified.</li></ul>
+<h3 id="section-2">Cons</h3>
+<ul><li>The “Delete” action is activated when the selected property is selected.</li></ul>
+<p>The archive is a collection of all resources after each successful build of the environment. The archive includes all the build files which are delivered as a zip file. In the zip file there is the main library file which is a copy of all the resources in a normal javascript format, refer to screenshot (A)</p>
+<ul><li>Screenshot (A)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-05.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="744" height="202" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<p>The content of the file includes the same lines of code from the custom code of the rule in Launch, refer to screenshot (B).</p>
+<ul><li>Screenshot (B)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-06.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="744" height="256" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<p>To activate the “download latest archive” option, refer to screenshot (C), we need to enable the “create archive” toggle switch, refer to screenshot (D), which can be found by clicking the selected environment on the toggle switch on the selected environment.</p>
+<ul><li>Screenshot (C)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-07.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="1115" height="1000" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<ul><li>Screenshot (D)</li></ul>
+<figure><img src="../../../assets/images/articles/backup-strategy-of-adobe-launch-aka-data-collection-source-08.png" alt="Illustration for Backup Strategy of Adobe Launch (aka Data Collection)" width="683" height="400" loading="lazy"><figcaption>Illustration for Backup Strategy of Adobe Launch (aka Data Collection)</figcaption></figure>
+<h3 id="section-3">Pros:</h3>
+<ul><li>A full backup of the original launch property.</li><li>The time to restore the launch property is less than 10 to 12 hours, again this depends on the number of resources available in the launch property.</li><li>The “Delete” action is not activated in the process.</li><li>The code is not minified.</li></ul>
+<h3 id="section-4">Cons:</h3>
+<ul><li>There’s no process in Launch to import the main javascript file which will create all the resources in Adobe Launch.</li><li>The developer must manually create each resource using the main javascript file as the reference.</li></ul>
+<p>The above two processes are semi-automated, as both the processes require the involvement of an authorized user of the account to take necessary actions like downloading or copying during the backup process.</p>
+<p>The last option is an automated process to use Adobe’s API service of Adobe Launch.</p>
+<p>A system admin or any user with “developers” permission has to create a new project with “Experience Platform Launch API” as the service. The service will require configuration. The official online documentation has detailed instructions on how to configure the service. The user needs to use the service in a script to take a backup of all the resources related to the Launch property.</p>
+<ul><li>A full backup of the original launch property.</li><li>The time to restore the launch property is less than 10 to 12 hours, again this depends on the number of resources available in the launch property.</li><li>The “Delete” action is not activated in the process.</li><li>The code is not minified.</li></ul>
+<ul><li>There’s no process in Launch to import the main javascript file which will create all the resources in Adobe Launch.</li><li>The developer must manually create each resource using the main javascript file as the reference.</li></ul>
+<p>The developer needs to be cautious when using the API service and avoid referencing or using the “delete” method in the script, as there is a potential risk to delete all the resources without any dialog message or notification to verify the action taken on the Adobe Launch property using the API service.</p>
+<h3 id="section-5">Conclusion</h3>
+<p>Adobe Launch is a good tag management solution but its important Adobe Launch resources should be backed up at least once a week, but preferably once every 24-48 hours , when the Adobe Launch property undergoes a large revision. These backups can be performed by using one of the above three processes.</p>
+<h3 id="section-6">References</h3>
+<ul><li>Delete-resources</li><li>Launch-environments</li></ul>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fbackup-strategy-of-adobe-launch-aka-data-collection%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fbackup-strategy-of-adobe-launch-aka-data-collection%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html"><span>Previous article</span><strong>Custom (a.k.a SAINT) Classification in Adobe Analytics</strong></a><a href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html"><span>Next article</span><strong>The Next Best Action with Adobe&#39;s Journey Orchestration</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../classification-manager/index.html">The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../demystifying-complex-fields-in-adobe-experience-platform-query-service/index.html">Demystifying Complex Fields in Adobe Experience Platform Query Service →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/index.html">Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/index.html">Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/index.html">Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html">From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer →</a></p>
+<p><a class="text-link" href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html">How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ →</a></p>
+<p><a class="text-link" href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html">Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/index.html">Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-data-feed/index.html">Adobe Analytics - Data Feed! →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">Pros</a>
+<a class="h3" href="#section-2">Cons</a>
+<a class="h3" href="#section-3">Pros:</a>
+<a class="h3" href="#section-4">Cons:</a>
+<a class="h3" href="#section-5">Conclusion</a>
+<a class="h3" href="#section-6">References</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting | The Sainath Revankar Journal</title>
+<meta name="description" content="Approaches to combining Search Ads 360 data with Adobe Analytics, including data source mapping, validation and reporting considerations."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/">
+<meta property="og:type" content="article"><meta property="og:title" content="Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting">
+<meta property="og:description" content="Approaches to combining Search Ads 360 data with Adobe Analytics, including data source mapping, validation and reporting considerations."><meta property="article:published_time" content="2026-07-09">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting"><meta name="twitter:description" content="Approaches to combining Search Ads 360 data with Adobe Analytics, including data source mapping, validation and reporting considerations.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting","description":"Approaches to combining Search Ads 360 data with Adobe Analytics, including data source mapping, validation and reporting considerations.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2026-07-09","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/","isBasedOn":"https://www.linkedin.com/pulse/integrating-sa360-data-adobe-analytics-using-sources-sainath-revankar-yuujc/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Adobe Analytics</div>
+<h1>Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting</h1><p>Approaches to combining Search Ads 360 data with Adobe Analytics, including data source mapping, validation and reporting considerations.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2026-07-09">July 9, 2026</time> · <span data-reading-time>10 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/integrating-sa360-data-adobe-analytics-using-sources-sainath-revankar-yuujc/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>Approaches to combining Search Ads 360 data with Adobe Analytics, including data source mapping, validation and reporting considerations.</em></p>
+<p>You&#x27;re in a strategy meeting with your team. Someone asks: &quot;How much did our search campaigns actually cost us per conversion last month?&quot;</p>
+<p>You know the answer should be simple. You know the clicks and impressions from SA360. You know the conversions from Adobe Analytics. But they&#x27;re in different systems, and connecting the dots requires manual work, spreadsheets, and way too much time.</p>
+<p>You&#x27;re not alone. This is the moment every performance marketer hits when they&#x27;re managing paid search through SA360 but running analytics in Adobe Analytics. You invest heavily in search, your data lives in two places, and getting a complete picture feels harder than it should be.</p>
+<p>Here&#x27;s the good news: it doesn&#x27;t have to be this complicated. SA360 data can flow directly into Adobe Analytics. We&#x27;ve tested this approach end-to-end with real data, and it works. Better yet, we&#x27;ve documented exactly how to set it up—including the constraints you&#x27;ll encounter and how to handle them.</p>
+<p>This article walks you through two viable paths to integrate SA360 data into Adobe Analytics, plus the specific technical requirements and constraints you&#x27;ll encounter.</p>
+<p>Search Ads 360 (SA360) is Google&#x27;s powerful platform for managing paid search campaigns across multiple channels. Adobe Analytics is a best-in-class analytics solution for understanding customer behavior across all digital touchpoints. When you combine these two platforms using Adobe Analytics&#x27; Data Sources feature, you unlock a complete view of your paid search performance alongside organic site behavior—enabling smarter attribution modeling, budget optimization, and performance analysis.</p>
+<p>Before diving into technical details, understand that there are two distinct approaches. Choose based on your current setup and reporting needs.</p>
+<p>Use if: Your primary paid search is in Google Ads or Microsoft Advertising</p>
+<p>With Advertising Analytics, Adobe Analytics has a native connector that automatically pulls search data:</p>
+<ul><li>No manual file uploads or custom mapping</li><li>Automatic daily data refresh</li><li>Pre-built Paid Search Performance template in Analysis Workspace</li><li>Fewer technical requirements</li></ul>
+<h3 id="section-1">Setup:</h3>
+<ol><li>Enable Advertising Analytics in Adobe Analytics Admin</li><li>Add your search account credentials</li><li>Start reporting within hours</li></ol>
+<p>Limitation: Primarily supports Google Ads and Microsoft Advertising. If you&#x27;re using SA360 as a multi-channel management layer on top of these platforms, Advertising Analytics may handle your needs directly.</p>
+<p>Use if: Your search data comes from SA360 or other non-native sources, or you need granular control over data mapping</p>
+<p>This is the approach we&#x27;ll focus on in this guide, as it&#x27;s the most flexible for SA360 environments. It requires manual exports and file uploads, but gives you complete control over what data flows into Adobe Analytics.</p>
+<ol><li>Export data from SA360</li><li>Format the file according to Adobe specifications</li><li>Map dimensions and metrics in Adobe Analytics</li><li>Upload the file</li><li>Automate the process over time</li></ol>
+<p>I conducted a live test importing SA360 data into Adobe Analytics using Path 2 (Data Sources). Here&#x27;s what we discovered:</p>
+<ul><li>SA360 data successfully imports into Adobe Analytics via Data Sources</li><li>Files process and appear in reports within 4-8 hours</li><li>Data validates accurately against source records</li><li>The approach is repeatable and automatable</li></ul>
+<ol><li>Date-Time Format is Strict Your export file must include dates in this exact format: MM/DD/YYYY/HH/mm/SS - Any deviation causes processing errors. Plan your export script to format dates correctly.</li><li>Dimension Limit: Maximum 4 Dimensions Adobe Analytics Data Sources allows you to map a maximum of 4 dimensions per data source file.</li></ol>
+<p>If your SA360 export includes more dimensions, you&#x27;ll need to either:</p>
+<ul><li>Choose your top 4 most important dimensions for reporting</li><li>Create multiple data sources (one per set of dimensions)</li><li>Aggregate less critical dimensions into a single field</li></ul>
+<p>This is a hard constraint. Dimension selection is your biggest planning decision. We recommend prioritizing:</p>
+<ol><li>Campaign (highest impact for optimization)</li><li>Search Engine or Network (compare performance across channels)</li><li>Keyword or Ad Group (granular reporting)</li><li>Match Type or Device (performance insights)</li><li>Metrics Are Flexible You can include 5+ metrics without limitation, so focus your constraint-solving on the dimension side.</li></ol>
+<h3 id="section-2">Example metrics to import:</h3>
+<ul><li>Impressions</li><li>Clicks</li><li>Cost</li><li>Average CPC</li><li>Quality Score</li></ul>
+<p>Adobe Analytics Data Sources is a feature that allows you to import offline data and third-party data directly into Adobe Analytics reporting suites. Rather than relying solely on the Adobe Analytics JavaScript tracking code deployed on your website, Data Sources lets you upload supplementary data that fills gaps in your measurement strategy.</p>
+<p>Data Sources can include:</p>
+<ul><li>Cost data from search engines and ad platforms</li><li>Offline conversion data</li><li>Email engagement metrics</li><li>Call center performance</li><li>Inventory or product data</li><li>Any other offline or external system data</li></ul>
+<p>Once imported, this data combines with your on-site analytics data, giving you a holistic view of customer interactions and campaign performance.</p>
+<p>Without SA360 data in Adobe Analytics, you&#x27;re missing critical context about how paid search campaigns drive traffic. Data Sources lets you see exactly which search keywords, campaigns, and ad groups generated conversions, giving you the foundation for accurate multi-touch attribution.</p>
+<p>Instead of switching between SA360 and Adobe Analytics, you can build consolidated reports that show paid search metrics alongside website engagement metrics—bounce rates, time on site, page views, and custom events. This unified view reveals which search campaigns not only drive clicks but also create engaged, valuable visitors.</p>
+<p>Once SA360 data is in Adobe Analytics, you can segment and analyze it using all of Adobe Analytics&#x27; segmentation capabilities. Create segments for high-intent keywords, compare performance across search engines, and drill into detailed behavioral patterns for your paid search traffic.</p>
+<p>By combining search cost data with on-site outcomes (registrations, purchases, downloads), you can calculate true cost-per-conversion metrics, return on ad spend (ROAS), and cost-per-engagement. This goes beyond basic click metrics to show real business impact.</p>
+<p>With comprehensive performance data, you can make data-driven decisions about where to allocate your search budget. Identify which campaigns, keywords, and channels deliver the highest-value conversions, not just the most clicks.</p>
+<p>The first step is extracting the data you need from SA360. You can export:</p>
+<ul><li>Campaign and keyword performance metrics</li><li>Cost and spend data</li><li>Click data</li><li>Impression data</li><li>Quality Score information</li><li>Custom SA360 columns</li></ul>
+<h3 id="section-3">Export methods:</h3>
+<ul><li>SA360 Reports : Build custom reports in SA360 and export to CSV</li><li>SA360 API : Use the SA360 API to programmatically pull data into your data warehouse</li><li>Scheduled Exports : Set up automated report schedules from SA360 to your email or FTP</li></ul>
+<p>Consider exporting data at the campaign, ad group, or keyword level, depending on your reporting needs and Adobe Analytics variable capacity.</p>
+<p>Adobe Analytics Data Sources requires data in a specific format. You&#x27;ll need:</p>
+<h3 id="section-4">Required Columns:</h3>
+<ul><li>Date : Transaction date (YYYY-MM-DD format)</li><li>Tracking Code/Dimension : A value that matches a dimension in your Adobe Analytics implementation (e.g., campaign name, keyword ID)</li><li>Metrics : The values you want to import (impressions, clicks, cost, etc.)</li></ul>
+<h3 id="section-5">Example format:</h3>
+<p>Ensure your data is clean, properly formatted, and free of duplicates before import.</p>
+<p>Once you&#x27;ve formatted your data, you need to map it to Adobe Analytics variables. This typically involves:</p>
+<h3 id="section-6">Mapping Dimensions:</h3>
+<ul><li>SA360 campaign names → Adobe Analytics campaign dimension or eVar</li><li>Keywords → Custom eVar for keyword tracking</li><li>Ad groups → Custom eVar or classification</li></ul>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-01.png" alt="Dimension" width="744" height="309" loading="lazy"><figcaption>Dimension</figcaption></figure>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-02.png" alt="Map dimension" width="744" height="224" loading="lazy"><figcaption>Map dimension</figcaption></figure>
+<h3 id="section-7">Mapping Metrics:</h3>
+<ul><li>SA360 clicks → Custom success event</li><li>SA360 impressions → Custom success event</li><li>SA360 cost → Revenue metric (if using revenue variable)</li></ul>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-03.png" alt="Metric" width="925" height="542" loading="lazy"><figcaption>Metric</figcaption></figure>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-04.png" alt="Map Metric" width="744" height="308" loading="lazy"><figcaption>Map Metric</figcaption></figure>
+<p>Decide whether to use existing dimensions or set up custom eVars and events. Many organizations dedicate specific variables to search data.</p>
+<p>In Adobe Analytics, navigate to Admin &gt; Data Sources and follow the steps:</p>
+<p>1. Create a new data source</p>
+<ul><li>Select Category and Type that is relevant to the data being imported.</li><li>Select the report suite</li><li>Name your data source (e.g., &quot;SA360 Paid Search&quot;)</li></ul>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-05.png" alt="Activate New Data Source" width="1129" height="409" loading="lazy"><figcaption>Activate New Data Source</figcaption></figure>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-06.png" alt="Data Source Name" width="744" height="394" loading="lazy"><figcaption>Data Source Name</figcaption></figure>
+<p>2. Map columns</p>
+<ul><li>Map your CSV columns to Adobe Analytics dimensions and metrics</li><li>Specify your date column</li></ul>
+<p>3. Upload your file</p>
+<ul><li>FTP upload for recurring files</li><li>Direct upload via UI for one-time imports</li></ul>
+<p>4. Verify the import</p>
+<ul><li>Check that data processed correctly</li><li>Look for any warnings or errors</li><li>Validate row counts match your source</li></ul>
+<p>For ongoing reporting, set up automated data imports:</p>
+<ul><li>Option A: FTP Automation Configure automated SA360 exports to an FTP location that Adobe Analytics monitors for new files.</li><li>Option B: Third-Party ETL Tools Tools like Zapier, Stitch, or custom Python scripts can automate data extraction from SA360 and delivery to Adobe Analytics via API.</li></ul>
+<p>Most organizations process SA360 data daily, though frequency depends on reporting needs and data volume.</p>
+<p>Once SA360 data flows into Adobe Analytics, you can build powerful reports:</p>
+<p>Create a dashboard showing:</p>
+<ul><li>Impressions, clicks, and cost from SA360</li><li>Visits and visitors from on-site tracking</li><li>Conversion rate comparison</li><li>Cost per conversion</li><li>ROAS by campaign</li></ul>
+<p>Drill into individual keywords to see:</p>
+<ul><li>Which keywords drive the most engaged traffic</li><li>Conversion patterns by keyword</li><li>Revenue impact of specific search terms</li><li>Quality score correlation with conversion rate</li></ul>
+<p>Use Adobe Analytics&#x27; attribution models to show:</p>
+<ul><li>Multi-touch attribution credit for paid search</li><li>First-click vs. last-click attribution</li><li>Customer journey from search to conversion</li></ul>
+<p>Compare performance between:</p>
+<ul><li>Paid search traffic (SA360)</li><li>Organic search traffic (on-site tracking)</li><li>Other traffic channels</li></ul>
+<figure><img src="../../../assets/images/articles/integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting-source-07.png" alt="Adobe Workspace" width="744" height="268" loading="lazy"><figcaption>Adobe Workspace</figcaption></figure>
+<p>Ensure your SA360 export data matches your on-site tracking. Use the same date ranges, time zones, and dimension definitions. Discrepancies can create confusion in reporting.</p>
+<p>Supplement your SA360 data with classification files that add context:</p>
+<ul><li>Campaign type (branded vs. non-branded)</li><li>Bid strategy (manual vs. automated)</li><li>Product line or business unit</li><li>Geography or market</li></ul>
+<p>Keep detailed documentation of which SA360 metrics and dimensions map to which Adobe Analytics variables. This is essential for team collaboration and troubleshooting.</p>
+<p>Set up alerts and regular data audits to catch:</p>
+<ul><li>Missing data or zero values</li><li>Duplicate entries</li><li>Misaligned dates or timezone issues</li><li>Unexpected cost or click spikes</li></ul>
+<p>Use Adobe Analytics segments to separate SA360 data from other traffic sources when needed. This makes reporting cleaner and prevents accidentally mixing data types.</p>
+<p>Keep exports of your SA360 data archived for audit trails and historical analysis. This protects against accidental data loss and supports compliance requirements.</p>
+<p>Start with a limited data set or single campaign to test your mapping and processes. Validate results match SA360 before scaling to all campaigns.</p>
+<p>Solution: Adobe Analytics has row limits for Data Sources. If you&#x27;re hitting limits, consider aggregating data at a higher level (campaign instead of keyword) or using the API for higher volumes.</p>
+<p>Solution: SA360 and Adobe Analytics may process data at different times. Build in buffer time (usually 48 hours) before assuming data is complete.</p>
+<p>Solution: If you track search in multiple ways (SA360 tag, URL parameters, manual tagging), deduplicate to avoid inflated metrics.</p>
+<p>Solution: Decide upfront how to handle shared costs (e.g., agency fees or platform costs). Document your cost allocation methodology.</p>
+<p>After integrating SA360 data, you should be able to answer:</p>
+<ul><li>How many conversions does each campaign generate (not just clicks)?</li><li>What&#x27;s the actual cost per conversion?</li><li>Which keywords drive the highest-value customers?</li><li>How does paid search performance compare to organic?</li><li>What&#x27;s the contribution of paid search to overall revenue?</li></ul>
+<p>If your reporting can&#x27;t answer these questions, revisit your data mapping and variable setup.</p>
+<p>Integrating SA360 data into Adobe Analytics via Data Sources transforms paid search from an isolated channel metric into a fully integrated part of your analytics picture. You gain the ability to see how search campaigns influence overall site behavior, connect costs to outcomes, and make smarter optimization decisions.</p>
+<p>The setup requires some initial configuration and ongoing maintenance, but the investment pays dividends through better attribution, clearer performance insights, and more confident budget decisions. Start with a pilot implementation, validate your process, and scale as your comfort with the integration grows.</p>
+<p>With SA360 and Adobe Analytics working in concert, you&#x27;ll have the comprehensive view of paid search performance your organization needs to compete effectively in today&#x27;s data-driven marketing landscape.</p>
+<ul><li>How to link an advertiser to Adobe Analytics in Google SA360</li><li>Advertising Analytics</li><li>Frequently Asked Questions for advertising analytics</li><li>Configure Advertising Analytics</li><li>Workflow overview</li><li>Import Paid Search metrics</li></ul>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fintegrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fintegrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html"><span>Previous article</span><strong>Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK</strong></a><a href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html"><span>Next article</span><strong>Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../classification-manager/index.html">The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../demystifying-complex-fields-in-adobe-experience-platform-query-service/index.html">Demystifying Complex Fields in Adobe Experience Platform Query Service →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/index.html">Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/index.html">Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html">From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer →</a></p>
+<p><a class="text-link" href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html">How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ →</a></p>
+<p><a class="text-link" href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html">Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/index.html">Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-data-feed/index.html">Adobe Analytics - Data Feed! →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">Setup:</a>
+<a class="h3" href="#section-2">Example metrics to import:</a>
+<a class="h3" href="#section-3">Export methods:</a>
+<a class="h3" href="#section-4">Required Columns:</a>
+<a class="h3" href="#section-5">Example format:</a>
+<a class="h3" href="#section-6">Mapping Dimensions:</a>
+<a class="h3" href="#section-7">Mapping Metrics:</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

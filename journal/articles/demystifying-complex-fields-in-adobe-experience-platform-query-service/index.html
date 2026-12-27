@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demystifying Complex Fields in Adobe Experience Platform Query Service | The Sainath Revankar Journal</title>
+<meta name="description" content="Navigate nested structs, arrays and maps in Query Service by understanding the underlying schema and following field paths."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/demystifying-complex-fields-in-adobe-experience-platform-query-service/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/demystifying-complex-fields-in-adobe-experience-platform-query-service/">
+<meta property="og:type" content="article"><meta property="og:title" content="Demystifying Complex Fields in Adobe Experience Platform Query Service">
+<meta property="og:description" content="Navigate nested structs, arrays and maps in Query Service by understanding the underlying schema and following field paths."><meta property="article:published_time" content="2026-08-13">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Demystifying Complex Fields in Adobe Experience Platform Query Service"><meta name="twitter:description" content="Navigate nested structs, arrays and maps in Query Service by understanding the underlying schema and following field paths.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"Demystifying Complex Fields in Adobe Experience Platform Query Service","description":"Navigate nested structs, arrays and maps in Query Service by understanding the underlying schema and following field paths.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2026-08-13","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/demystifying-complex-fields-in-adobe-experience-platform-query-service/","isBasedOn":"https://www.linkedin.com/pulse/demystifying-complex-fields-adobe-experience-platform-revankar-qbtzc/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Adobe Experience Platform</div>
+<h1>Demystifying Complex Fields in Adobe Experience Platform Query Service</h1><p>Navigate nested structs, arrays and maps in Query Service by understanding the underlying schema and following field paths.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2026-08-13">August 13, 2026</time> · <span data-reading-time>7 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/demystifying-complex-fields-adobe-experience-platform-revankar-qbtzc/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>Navigate nested structs, arrays and maps in Query Service by understanding the underlying schema and following field paths.</em></p>
+<p>For AEP users, Query lovers, Query learners—and everyone who has ever looked at a Query Service result and thought: “What am I even looking at?”</p>
+<p>If you&#x27;ve worked with event data in Adobe Experience Platform (AEP), you&#x27;ve probably encountered fields that look perfectly normal in the schema but become surprisingly difficult to interpret when you query them.</p>
+<p>You might expect something simple like:</p>
+<p>or:</p>
+<p>Instead, you get something that looks like:</p>
+<p>And your first reaction might be:</p>
+<h3 id="section-1">“What is this?”</h3>
+<p>I&#x27;ve been there.</p>
+<p>I initially tried to understand the output as if it were one giant string. I also tried different combinations of dot notation, brackets, arrays, and nested fields.</p>
+<p>Some queries failed.</p>
+<p>Some returned the entire complex object.</p>
+<p>And some simply didn&#x27;t behave the way I expected.</p>
+<p>The breakthrough came when I stopped trying to interpret the entire output at once and instead started asking:</p>
+<h3 id="section-2">What is the structure of this data, and how do I walk through it one level at a time?</h3>
+<p>That&#x27;s the lesson I want to share in this article.</p>
+<p>Let&#x27;s focus on the part that initially looks the strangest:</p>
+<p>The curly braces are easy to misinterpret.</p>
+<p>You might look at this and think:</p>
+<p>Is this a string?</p>
+<p>Is this an array?</p>
+<p>Is this a JSON object?</p>
+<p>Do I need to parse the {}?</p>
+<h3 id="section-3">Not necessarily.</h3>
+<p>What you&#x27;re seeing is a representation of a complex data structure returned by Query Service.</p>
+<p>The important distinction is:</p>
+<h3 id="section-4">Don&#x27;t query the data based solely on how Query Service displays it. Understand the underlying structure and schema first.</h3>
+<p>The outer {} represents the collection/complex representation, while the entries inside are represented as tuples:</p>
+<p>Conceptually, you can think of each entry as containing:</p>
+<p>So:</p>
+<p>contains information associated with the entry property, while:</p>
+<p>contains information associated with the display property.</p>
+<p>In the data examined for this example, both entry and display were NULL.</p>
+<h3 id="section-5">Don&#x27;t try to parse this serialized representation as a string.</h3>
+<p>Instead, determine how the underlying complex field can be navigated.</p>
+<p>That&#x27;s where things start to get interesting.</p>
+<p>When working with complex AEP fields, three concepts appear again and again:</p>
+<p>Think:</p>
+<p>You typically navigate a struct using:</p>
+<p>You access an array element using:</p>
+<p>The [0] means:</p>
+<p>Give me the first element.</p>
+<p>A key can be accessed using bracket notation:</p>
+<p>The key lesson is that complex AEP fields can contain combinations of these structures .</p>
+<p>For example:</p>
+<p>contains:</p>
+<p>The key idea is that complex AEP fields can contain combinations of these structures .</p>
+<p>And this is where things get interesting.</p>
+<p>Before we jump into a real AEP field such as:</p>
+<p>let&#x27;s create some simple examples.</p>
+<p>Once you understand these examples, a complex AEP expression becomes much easier to read.</p>
+<p>Let&#x27;s create a simple struct:</p>
+<p>Conceptually, Query Service is representing the result as something like:</p>
+<p>Now let&#x27;s retrieve the name field:</p>
+<p>Result:</p>
+<p>We can access the other fields in exactly the same way:</p>
+<p>Access:</p>
+<p>Now let&#x27;s create an array:</p>
+<p>Conceptually:</p>
+<p>To retrieve the first element:</p>
+<p>The second element:</p>
+<p>And the third:</p>
+<p>This is where the concepts become really useful for AEP.</p>
+<p>Complex AEP fields rarely contain only one type.</p>
+<p>You may encounter:</p>
+<p>Let&#x27;s look at a few examples.</p>
+<p>Let&#x27;s create an array containing two people:</p>
+<p>Now retrieve John&#x27;s name:</p>
+<p>Notice the path:</p>
+<p>We are doing two things:</p>
+<p>.name → select a field from the STRUCT</p>
+<p>This is a pattern you&#x27;ll see frequently in AEP.</p>
+<p>Now let&#x27;s create a map containing an array:</p>
+<p>To retrieve the array:</p>
+<p>But if we want the actual value, we continue navigating:</p>
+<p>The path is:</p>
+<p>This should start looking familiar when you work with AEP&#x27;s identityMap.</p>
+<p>Now let&#x27;s create something even closer to a real AEP structure.</p>
+<p>Now retrieve the identity ID:</p>
+<p>Read the path from left to right:</p>
+<p>So an expression such as:</p>
+<p>isn&#x27;t really complicated.</p>
+<p>It&#x27;s simply:</p>
+<p>The combination can also go the other way.</p>
+<p>Let&#x27;s create a struct containing a map:</p>
+<p>Now retrieve the department:</p>
+<p>Let&#x27;s look at the field that caused the confusion:</p>
+<p>When we query it directly:</p>
+<p>the result is a complex object rather than a simple value.</p>
+<p>Conceptually, we can visualize the hierarchy as:</p>
+<p>This gives us our first important rule:</p>
+<h3 id="section-6">Before writing a query against a complex field, understand the hierarchy of the object.</h3>
+<p>Look at:</p>
+<p>The [0] tells us we&#x27;re accessing the first element of the collection.</p>
+<p>Therefore:</p>
+<p>means:</p>
+<p>Give me the first proposition.</p>
+<p>Once we have that proposition, we can go deeper:</p>
+<p>which means:</p>
+<p>Give me the scopeDetails associated with the first proposition.</p>
+<p>Now we get to the interesting part.</p>
+<p>Querying:</p>
+<p>produces something like:</p>
+<p>At first, this is confusing.</p>
+<p>But notice something important.</p>
+<p>We can see names such as:</p>
+<p>inside the structure.</p>
+<p>The temptation is to write:</p>
+<p>But that doesn&#x27;t work in this example.</p>
+<p>This is where I initially went down the wrong path.</p>
+<p>The output was telling me what was inside the structure , but it wasn&#x27;t necessarily telling me to use dot notation to access those values.</p>
+<p>The breakthrough was testing:</p>
+<p>This returned:</p>
+<p>Now we had something useful.</p>
+<p>Instead of getting the entire complex object:</p>
+<p>we were able to retrieve a specific value.</p>
+<p>This demonstrated that, for the data examined, scopeDetails could be navigated using key-based bracket notation .</p>
+<p>And that&#x27;s a much more useful way to think about the problem.</p>
+<p>This is probably the biggest lesson from this exercise.</p>
+<p>When Query Service shows:</p>
+<p>don&#x27;t assume:</p>
+<p>“This is definitely a map, therefore I know exactly how to query it.”</p>
+<p>Instead: The braces are telling you that you&#x27;re looking at a complex representation. The schema and successful field access tell you how to navigate it.</p>
+<p>That&#x27;s an important distinction.</p>
+<p>The display format helps you understand what you&#x27;re looking at.</p>
+<p>But the underlying data structure determines the appropriate query syntax .</p>
+<p>So don&#x27;t query based on appearance alone.</p>
+<h3 id="section-7">Understand the structure first.</h3>
+<p>Consider this:</p>
+<p>Don&#x27;t look at it as one giant SQL expression.</p>
+<p>Read it from left to right:</p>
+<p>In plain English:</p>
+<p>Suddenly, the query isn&#x27;t intimidating anymore.</p>
+<p>It&#x27;s just a path.</p>
+<p>Once we understand the path, we can stop selecting the entire complex object.</p>
+<p>Instead of getting the serialized complex object, we get a clean analytical value:</p>
+<p>That&#x27;s much easier to use for analysis, validation, reporting, or downstream processing.</p>
+<p>The original output becomes much less mysterious when you break it into pieces.</p>
+<p>You might see something conceptually similar to:</p>
+<p>We can identify different pieces:</p>
+<p>This represents the Target scope/activity identifier in the data examined.</p>
+<p>This indicates Adobe Target as the decision provider.</p>
+<p>This represents the experience/variant.</p>
+<p>This contains additional proposition identification information.</p>
+<p>This contains additional details associated with the scope.</p>
+<p>You may also see values such as:</p>
+<p>These are additional decisioning-related tokens.</p>
+<p>The important point is that what initially looked like one giant string is actually a representation of multiple pieces of structured information .</p>
+<p>When I encounter a complex AEP field now, I visualize it like this:</p>
+<p>And for our proposition example:</p>
+<p>The goal isn&#x27;t to memorize this particular path.</p>
+<p>The goal is to learn how to walk the structure .</p>
+<p>Putting everything together:</p>
+<p>This combines two powerful AEP patterns:</p>
+<p>for an array inside a map , and:</p>
+<p>for an array containing a complex object with a map-like nested field .</p>
+<p>There&#x27;s something funny about Query Service.</p>
+<p>At first, complex fields can make you hate SQL.</p>
+<p>You see:</p>
+<p>and think:</p>
+<h3 id="section-8">“I&#x27;m never going to figure this out.”</h3>
+<p>Then you understand the structure.</p>
+<p>You discover [0].</p>
+<p>You discover [&#x27;key&#x27;].</p>
+<p>You learn to separate the display representation from the underlying data structure.</p>
+<p>And suddenly, the same query that looked impossible becomes straightforward.</p>
+<p>That&#x27;s the real skill.</p>
+<p>You don&#x27;t need to memorize every complex AEP field.</p>
+<p>You need to learn how to walk the schema one layer at a time .</p>
+<p>So the next time AEP Query Service gives you something that looks like:</p>
+<p>don&#x27;t fight the complex field.</p>
+<h3 id="section-9">Walk through it.</h3>
+<p>You don&#x27;t need to memorize all of this anymore. AI can help you write queries, explain errors, and navigate complex structures. But having a basic understanding of how arrays, structs, maps, and nested fields work can make a big difference. It helps you ask better questions, provide the right context, recognize when an AI-generated query doesn&#x27;t quite look right, and validate the answer before putting it into production.</p>
+<h3 id="section-10">You don&#x27;t need to know everything. Just understand enough to ask the right questions.</h3>
+<p>Happy querying! 🚀</p>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fdemystifying-complex-fields-in-adobe-experience-platform-query-service%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fdemystifying-complex-fields-in-adobe-experience-platform-query-service%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html"><span>Previous article</span><strong>What If Your Best Audience Already Exists Outside Adobe Experience Platform</strong></a><a href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html"><span>Next article</span><strong>Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../classification-manager/index.html">The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/index.html">Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/index.html">Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/index.html">Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html">From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer →</a></p>
+<p><a class="text-link" href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html">How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ →</a></p>
+<p><a class="text-link" href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html">Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/index.html">Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-data-feed/index.html">Adobe Analytics - Data Feed! →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">“What is this?”</a>
+<a class="h3" href="#section-2">What is the structure of this data, and how do I walk through it one level at a time?</a>
+<a class="h3" href="#section-3">Not necessarily.</a>
+<a class="h3" href="#section-4">Don't query the data based solely on how Query Service displays it. Understand the underlying structure and schema first.</a>
+<a class="h3" href="#section-5">Don't try to parse this serialized representation as a string.</a>
+<a class="h3" href="#section-6">Before writing a query against a complex field, understand the hierarchy of the object.</a>
+<a class="h3" href="#section-7">Understand the structure first.</a>
+<a class="h3" href="#section-8">“I'm never going to figure this out.”</a>
+<a class="h3" href="#section-9">Walk through it.</a>
+<a class="h3" href="#section-10">You don't need to know everything. Just understand enough to ask the right questions.</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

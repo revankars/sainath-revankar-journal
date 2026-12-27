@@ -1,0 +1,175 @@
+<p><em>Navigate nested structs, arrays and maps in Query Service by understanding the underlying schema and following field paths.</em></p>
+<p>For AEP users, Query lovers, Query learners—and everyone who has ever looked at a Query Service result and thought: “What am I even looking at?”</p>
+<p>If you&#x27;ve worked with event data in Adobe Experience Platform (AEP), you&#x27;ve probably encountered fields that look perfectly normal in the schema but become surprisingly difficult to interpret when you query them.</p>
+<p>You might expect something simple like:</p>
+<p>or:</p>
+<p>Instead, you get something that looks like:</p>
+<p>And your first reaction might be:</p>
+<h3>“What is this?”</h3>
+<p>I&#x27;ve been there.</p>
+<p>I initially tried to understand the output as if it were one giant string. I also tried different combinations of dot notation, brackets, arrays, and nested fields.</p>
+<p>Some queries failed.</p>
+<p>Some returned the entire complex object.</p>
+<p>And some simply didn&#x27;t behave the way I expected.</p>
+<p>The breakthrough came when I stopped trying to interpret the entire output at once and instead started asking:</p>
+<h3>What is the structure of this data, and how do I walk through it one level at a time?</h3>
+<p>That&#x27;s the lesson I want to share in this article.</p>
+<p>Let&#x27;s focus on the part that initially looks the strangest:</p>
+<p>The curly braces are easy to misinterpret.</p>
+<p>You might look at this and think:</p>
+<p>Is this a string?</p>
+<p>Is this an array?</p>
+<p>Is this a JSON object?</p>
+<p>Do I need to parse the {}?</p>
+<h3>Not necessarily.</h3>
+<p>What you&#x27;re seeing is a representation of a complex data structure returned by Query Service.</p>
+<p>The important distinction is:</p>
+<h3>Don&#x27;t query the data based solely on how Query Service displays it. Understand the underlying structure and schema first.</h3>
+<p>The outer {} represents the collection/complex representation, while the entries inside are represented as tuples:</p>
+<p>Conceptually, you can think of each entry as containing:</p>
+<p>So:</p>
+<p>contains information associated with the entry property, while:</p>
+<p>contains information associated with the display property.</p>
+<p>In the data examined for this example, both entry and display were NULL.</p>
+<h3>Don&#x27;t try to parse this serialized representation as a string.</h3>
+<p>Instead, determine how the underlying complex field can be navigated.</p>
+<p>That&#x27;s where things start to get interesting.</p>
+<p>When working with complex AEP fields, three concepts appear again and again:</p>
+<p>Think:</p>
+<p>You typically navigate a struct using:</p>
+<p>You access an array element using:</p>
+<p>The [0] means:</p>
+<p>Give me the first element.</p>
+<p>A key can be accessed using bracket notation:</p>
+<p>The key lesson is that complex AEP fields can contain combinations of these structures .</p>
+<p>For example:</p>
+<p>contains:</p>
+<p>The key idea is that complex AEP fields can contain combinations of these structures .</p>
+<p>And this is where things get interesting.</p>
+<p>Before we jump into a real AEP field such as:</p>
+<p>let&#x27;s create some simple examples.</p>
+<p>Once you understand these examples, a complex AEP expression becomes much easier to read.</p>
+<p>Let&#x27;s create a simple struct:</p>
+<p>Conceptually, Query Service is representing the result as something like:</p>
+<p>Now let&#x27;s retrieve the name field:</p>
+<p>Result:</p>
+<p>We can access the other fields in exactly the same way:</p>
+<p>Access:</p>
+<p>Now let&#x27;s create an array:</p>
+<p>Conceptually:</p>
+<p>To retrieve the first element:</p>
+<p>The second element:</p>
+<p>And the third:</p>
+<p>This is where the concepts become really useful for AEP.</p>
+<p>Complex AEP fields rarely contain only one type.</p>
+<p>You may encounter:</p>
+<p>Let&#x27;s look at a few examples.</p>
+<p>Let&#x27;s create an array containing two people:</p>
+<p>Now retrieve John&#x27;s name:</p>
+<p>Notice the path:</p>
+<p>We are doing two things:</p>
+<p>.name → select a field from the STRUCT</p>
+<p>This is a pattern you&#x27;ll see frequently in AEP.</p>
+<p>Now let&#x27;s create a map containing an array:</p>
+<p>To retrieve the array:</p>
+<p>But if we want the actual value, we continue navigating:</p>
+<p>The path is:</p>
+<p>This should start looking familiar when you work with AEP&#x27;s identityMap.</p>
+<p>Now let&#x27;s create something even closer to a real AEP structure.</p>
+<p>Now retrieve the identity ID:</p>
+<p>Read the path from left to right:</p>
+<p>So an expression such as:</p>
+<p>isn&#x27;t really complicated.</p>
+<p>It&#x27;s simply:</p>
+<p>The combination can also go the other way.</p>
+<p>Let&#x27;s create a struct containing a map:</p>
+<p>Now retrieve the department:</p>
+<p>Let&#x27;s look at the field that caused the confusion:</p>
+<p>When we query it directly:</p>
+<p>the result is a complex object rather than a simple value.</p>
+<p>Conceptually, we can visualize the hierarchy as:</p>
+<p>This gives us our first important rule:</p>
+<h3>Before writing a query against a complex field, understand the hierarchy of the object.</h3>
+<p>Look at:</p>
+<p>The [0] tells us we&#x27;re accessing the first element of the collection.</p>
+<p>Therefore:</p>
+<p>means:</p>
+<p>Give me the first proposition.</p>
+<p>Once we have that proposition, we can go deeper:</p>
+<p>which means:</p>
+<p>Give me the scopeDetails associated with the first proposition.</p>
+<p>Now we get to the interesting part.</p>
+<p>Querying:</p>
+<p>produces something like:</p>
+<p>At first, this is confusing.</p>
+<p>But notice something important.</p>
+<p>We can see names such as:</p>
+<p>inside the structure.</p>
+<p>The temptation is to write:</p>
+<p>But that doesn&#x27;t work in this example.</p>
+<p>This is where I initially went down the wrong path.</p>
+<p>The output was telling me what was inside the structure , but it wasn&#x27;t necessarily telling me to use dot notation to access those values.</p>
+<p>The breakthrough was testing:</p>
+<p>This returned:</p>
+<p>Now we had something useful.</p>
+<p>Instead of getting the entire complex object:</p>
+<p>we were able to retrieve a specific value.</p>
+<p>This demonstrated that, for the data examined, scopeDetails could be navigated using key-based bracket notation .</p>
+<p>And that&#x27;s a much more useful way to think about the problem.</p>
+<p>This is probably the biggest lesson from this exercise.</p>
+<p>When Query Service shows:</p>
+<p>don&#x27;t assume:</p>
+<p>“This is definitely a map, therefore I know exactly how to query it.”</p>
+<p>Instead: The braces are telling you that you&#x27;re looking at a complex representation. The schema and successful field access tell you how to navigate it.</p>
+<p>That&#x27;s an important distinction.</p>
+<p>The display format helps you understand what you&#x27;re looking at.</p>
+<p>But the underlying data structure determines the appropriate query syntax .</p>
+<p>So don&#x27;t query based on appearance alone.</p>
+<h3>Understand the structure first.</h3>
+<p>Consider this:</p>
+<p>Don&#x27;t look at it as one giant SQL expression.</p>
+<p>Read it from left to right:</p>
+<p>In plain English:</p>
+<p>Suddenly, the query isn&#x27;t intimidating anymore.</p>
+<p>It&#x27;s just a path.</p>
+<p>Once we understand the path, we can stop selecting the entire complex object.</p>
+<p>Instead of getting the serialized complex object, we get a clean analytical value:</p>
+<p>That&#x27;s much easier to use for analysis, validation, reporting, or downstream processing.</p>
+<p>The original output becomes much less mysterious when you break it into pieces.</p>
+<p>You might see something conceptually similar to:</p>
+<p>We can identify different pieces:</p>
+<p>This represents the Target scope/activity identifier in the data examined.</p>
+<p>This indicates Adobe Target as the decision provider.</p>
+<p>This represents the experience/variant.</p>
+<p>This contains additional proposition identification information.</p>
+<p>This contains additional details associated with the scope.</p>
+<p>You may also see values such as:</p>
+<p>These are additional decisioning-related tokens.</p>
+<p>The important point is that what initially looked like one giant string is actually a representation of multiple pieces of structured information .</p>
+<p>When I encounter a complex AEP field now, I visualize it like this:</p>
+<p>And for our proposition example:</p>
+<p>The goal isn&#x27;t to memorize this particular path.</p>
+<p>The goal is to learn how to walk the structure .</p>
+<p>Putting everything together:</p>
+<p>This combines two powerful AEP patterns:</p>
+<p>for an array inside a map , and:</p>
+<p>for an array containing a complex object with a map-like nested field .</p>
+<p>There&#x27;s something funny about Query Service.</p>
+<p>At first, complex fields can make you hate SQL.</p>
+<p>You see:</p>
+<p>and think:</p>
+<h3>“I&#x27;m never going to figure this out.”</h3>
+<p>Then you understand the structure.</p>
+<p>You discover [0].</p>
+<p>You discover [&#x27;key&#x27;].</p>
+<p>You learn to separate the display representation from the underlying data structure.</p>
+<p>And suddenly, the same query that looked impossible becomes straightforward.</p>
+<p>That&#x27;s the real skill.</p>
+<p>You don&#x27;t need to memorize every complex AEP field.</p>
+<p>You need to learn how to walk the schema one layer at a time .</p>
+<p>So the next time AEP Query Service gives you something that looks like:</p>
+<p>don&#x27;t fight the complex field.</p>
+<h3>Walk through it.</h3>
+<p>You don&#x27;t need to memorize all of this anymore. AI can help you write queries, explain errors, and navigate complex structures. But having a basic understanding of how arrays, structs, maps, and nested fields work can make a big difference. It helps you ask better questions, provide the right context, recognize when an AI-generated query doesn&#x27;t quite look right, and validate the answer before putting it into production.</p>
+<h3>You don&#x27;t need to know everything. Just understand enough to ask the right questions.</h3>
+<p>Happy querying! 🚀</p>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles | The Sainath Revankar Journal</title>
+<meta name="description" content="Integrate Demandbase API data across parent and child Tealium iQ profiles."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/">
+<meta property="og:type" content="article"><meta property="og:title" content="Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles">
+<meta property="og:description" content="Integrate Demandbase API data across parent and child Tealium iQ profiles."><meta property="article:published_time" content="2024-09-13">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles"><meta name="twitter:description" content="Integrate Demandbase API data across parent and child Tealium iQ profiles.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles","description":"Integrate Demandbase API data across parent and child Tealium iQ profiles.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2024-09-13","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/","isBasedOn":"https://www.linkedin.com/pulse/deploying-demandbase-tealium-iq-comprehensive-guide-api-revankar-lwxgc/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Tealium &amp; Demandbase</div>
+<h1>Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles</h1><p>Integrate Demandbase API data across parent and child Tealium iQ profiles.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2024-09-13">September 13, 2024</time> · <span data-reading-time>9 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/deploying-demandbase-tealium-iq-comprehensive-guide-api-revankar-lwxgc/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>Integrate Demandbase API data across parent and child Tealium iQ profiles.</em></p>
+<p>In the evolving landscape of digital marketing, personalization and targeted marketing have become essential components for businesses to engage their audiences effectively. Demandbase offers a powerful API that allows businesses to identify and engage with high-value target accounts. By integrating Demandbase with Tealium IQ, you can enrich your customer data with firmographic insights before passing it to analytics platforms like Adobe Analytics.</p>
+<p>This article will guide you through the process of deploying Demandbase using Tealium IQ. We will focus on a structured approach that leverages a parent-child profile setup in Tealium IQ, where the parent profile manages a single code base deployed across three child profiles for US, CAN, and UK websites.</p>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-01.png" alt="Parent-Child Profile Structure for Demandbase and Adobe Analytics Integration in Tealium IQ" width="754" height="604" loading="lazy"><figcaption>Parent-Child Profile Structure for Demandbase and Adobe Analytics Integration in Tealium IQ</figcaption></figure>
+<h3 id="section-1">1. Understanding the Tealium IQ Profile Structure</h3>
+<p>In Tealium IQ Tag Management, profiles are a way to manage different configurations for the tags and settings applied to your digital properties. This feature is particularly useful when you need to handle different versions of your site, different geographic regions, or distinct user experiences.</p>
+<h3 id="section-2">Overview of Profile Management in Tealium IQ</h3>
+<p>Profiles in Tealium IQ allow you to create and manage multiple sets of tag configurations within the same account. This is useful for scenarios where different parts of your site or app require different tag implementations or settings. For example, you might use profiles to handle:</p>
+<ul><li>Different Versions of a Website: Manage configurations for a staging site versus a production site.</li><li>Geographic Variations: Apply different tags or settings based on user location.</li><li>User Segments: Customize tags based on user behavior or other attributes.</li></ul>
+<h3 id="section-3">Managing Profiles</h3>
+<p>To manage profiles, you typically interact with the following features:</p>
+<ul><li>Creating and Configuring Profiles: You can create a new profile within Tealium IQ, specifying a name and purpose. Each profile can be configured independently with its own set of tags, extensions, and data mappings.</li><li>Switching Profiles: The active profile determines which set of configurations is currently in use. You can switch between profiles to test different configurations or deploy changes to specific environments.</li><li>Testing and Validation: Before making a profile live, use the preview mode to test the profile’s configuration. This allows you to verify that tags fire correctly and data is collected as expected.</li><li>Versioning and History: Tealium IQ allows for version control and history tracking, providing insights into configuration updates and enabling rollback if necessary.</li><li>Permissions and Access: Manage user permissions to ensure only authorized users can view or edit profiles.</li></ul>
+<p>In this screenshot, you can see how a single parent profile is configured to deploy common tags, extensions, and mappings, which are then inherited by the child profiles for the US, CAN, and UK websites. This structure ensures consistency across regions while allowing for localized customizations if needed. Below is a visual representation of the Tealium IQ interface that demonstrates this hierarchy.</p>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-02.png" alt="Inheritance of Properties in Child Profiles from Parent Profile" width="874" height="384" loading="lazy"><figcaption>Inheritance of Properties in Child Profiles from Parent Profile</figcaption></figure>
+<h3 id="section-4">2. Setting Up the Demandbase API in Tealium IQ</h3>
+<p>Integrating Demandbase with Adobe Analytics allows clients to gain deeper insights into customer behavior on their websites. By amplifying customer identification on key landing pages, this integration significantly improves the ability to recognize high-value visitors, ultimately leading to better optimization of media spend and more targeted marketing efforts.</p>
+<h3 id="section-5">Mapping Demandbase Data to Adobe Analytics</h3>
+<p>When integrating Demandbase with Adobe Analytics, it&#x27;s essential to ensure that the correct attributes are mapped to provide valuable insights. Some recommended attributes for integration include the following, though additional attributes can be found on Demandbase&#x27;s firmographic attribute reference page :</p>
+<ul><li>db_sid_ID(eVar100): Demandbase ID</li><li>db_company (eVar101): Grouping company attributes delimited by a colon (:) company_name industry sub_industry employee_range revenue_range</li><li>db_audience (v102): Grouping audience attributes delimited by a colon (:) audience audience_segment marketing_alias web_site</li></ul>
+<p>To ensure a smooth implementation, map these variables in Tealium IQ to appropriate Adobe Analytics variables (eVars). For example, company attributes could be grouped and mapped to an eVar in Adobe Analytics to track and report company-related insights.</p>
+<p>To deploy Demandbase using Tealium IQ, follow these steps:</p>
+<h3 id="section-6">a. Create a New JavaScript Extension in the Parent Profile</h3>
+<ul><li>Navigate to the Tealium IQ interface and select the parent profile.</li><li>Go to the &quot;Tag&quot; tab and create a new &quot;Tealium Custom Container&quot; extension.</li></ul>
+<p>Alternatively, you can navigate to the &quot;Extensions&quot; tab and create a new &quot;JavaScript Code&quot; extension. However, for this article, I will demonstrate how to implement it using the &quot;Tag&quot; approach.</p>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-03.png" alt="DemandBase as a Tag" width="944" height="256" loading="lazy"><figcaption>DemandBase as a Tag</figcaption></figure>
+<ul><li>Name the Tag &quot;Demandbase | All Pages &quot; for clarity.</li><li>Insert the two Demandbase scripts provided by Demandbase into the code editor. This script will typically include a call to Demandbase&#x27;s IP lookup service, which returns firmographic data.</li></ul>
+<h3 id="section-7">// Your Tag UID and API Key will be provided to you by Demandbase team during the implementation.</h3>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-04.png" alt="DemandBase Code -" width="1355" height="1000" loading="lazy"><figcaption>DemandBase Code -</figcaption></figure>
+<ul><li>Wait for Demandbase Tag to complete , which is represented as “Wait Until Exists” in the diagram. Navigate to the &quot;Extensions&quot; tab and create a new &quot;JavaScript or Advanced Code&quot; extension</li></ul>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-05.png" alt="Wait Until Exists" width="1022" height="1000" loading="lazy"><figcaption>Wait Until Exists</figcaption></figure>
+<p>The code sets up a mechanism to monitor the session storage for a specific ID (db_sid_ID) and trigger Adobe Analytics when the ID is detected.</p>
+<p>I. Initial Check : If db_sid_ID is not found in the session storage and the interval counter hasn&#x27;t been set (db_interval_counter), it starts an interval loop.</p>
+<p>II. Data Layer Copy : The b object (Tealium data layer) is copied into data_layer_copy for later use.</p>
+<p>III. Loop Setup : A loop runs every 250 milliseconds to check if db_sid_ID has been set in session storage or if the loop has executed 10 times.</p>
+<p>Note : Adjust the milliseconds and loops to optimize load time and view the results in Adobe Analytics eVars accordingly.</p>
+<p>IV. Condition Handling :</p>
+<p>a. If db_sid_ID is found or the loop runs 10 times, the interval is cleared.</p>
+<p>b. Depending on the value of the ut.profile in the data layer, the corresponding Adobe Analytics tag (with a specific UID) is retriggered using utag.view().</p>
+<p>c. UIDs (Unique Identifier) can be found by visiting the corresponding profiles in Tealium IQ, see below screenshot for your reference.</p>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-06.png" alt="USA Tealium profile" width="818" height="206" loading="lazy"><figcaption>USA Tealium profile</figcaption></figure>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-07.png" alt="UK Tealium profile" width="826" height="208" loading="lazy"><figcaption>UK Tealium profile</figcaption></figure>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-08.png" alt="CAN Tealium profile" width="822" height="208" loading="lazy"><figcaption>CAN Tealium profile</figcaption></figure>
+<p>V. Loop Counter : After each iteration, the loop counter (db_interval_counter) is incremented.</p>
+<p>VI. Return : If no ID is found within the loop, the Adobe tag is killed, and the function exits</p>
+<h3 id="section-8">b. Mapping Demandbase Data to Adobe Analytics</h3>
+<p>1. In the parent profile , go to the &quot;Tags&quot; tab and select your Adobe Analytics tag.</p>
+<p>2. Map the Demandbase variables (e.g., db_company, db_industry, db_revenue) to corresponding eVars, props, or events in Adobe Analytics.</p>
+<p>if (window.sessionStorage.getItem(&quot;db_sid_ID&quot;) !== null) {</p>
+<p>s.eVar100 = window.sessionStorage.getItem(&quot;db_sid_ID&quot;);</p>
+<p>s.eVar101 = window.sessionStorage.getItem(&quot;db_company&quot;);</p>
+<p>s.eVar102 = window.sessionStorage.getItem(&quot;db_audience&quot;);</p>
+<p>}</p>
+<p>3. Save and publish the tag on parent profile to production environment. Since, tag was published on parent profile this tag will now prompted to all the child profiles (US, CAN, UK)</p>
+<p>4. Visit each child profiles to then publish the libraries to the respective environment.</p>
+<p>5. Test the setup by ensuring the Demandbase data appears in Adobe Analytics reports.</p>
+<h3 id="section-9">c. Implementing in Child Profiles</h3>
+<p>Because the child profiles inherit configurations from the parent, the Demandbase API integration will automatically apply to the US, CAN, and UK websites. If needed, you can customize the implementation further within each child profile, but the core logic remains centrally managed.</p>
+<h3 id="section-10">3. Testing and Validation</h3>
+<p>After deploying the integration, it&#x27;s essential to test it thoroughly:</p>
+<ul><li>Lookup the Live Events by using Tealium&#x27;s Trace feature.</li></ul>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-09.png" alt="Live Events" width="744" height="208" loading="lazy"><figcaption>Live Events</figcaption></figure>
+<ul><li>Use browser developer tools to monitor network requests and ensure that the Demandbase API call is being made correctly.</li></ul>
+<p>Tip: Open an incognito browser, navigate to the website, and access the developer tools&#x27; network tab. The first Adobe Analytics beacon should capture Demandbase values, which represent the user&#x27;s first visit to the site and values are stored in session storage.</p>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-10.png" alt="Adobe Analytics Beacon" width="498" height="428" loading="lazy"><figcaption>Adobe Analytics Beacon</figcaption></figure>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-11.png" alt="Session Storage" width="682" height="262" loading="lazy"><figcaption>Session Storage</figcaption></figure>
+<ul><li>Check the Tealium data layer to verify that the Demandbase data is being captured.</li><li>Validate data in Adobe Analytics by running reports to ensure the data is flowing through as expected.</li></ul>
+<p>After deploying the integration, it&#x27;s essential to test and validate the health of the Demandbase deployment, particularly in how the data is captured and reported within Adobe Analytics.</p>
+<h3 id="section-11">Quantifying Data Coverage in Adobe Analytics</h3>
+<p>To measure the effectiveness of the Demandbase integration, one of the key metrics to monitor is the &quot;Unspecified&quot; value in the eVar100 or eVar101 or eVar102, Report for page views. The &quot;Unspecified&quot; row represents the percentage of page views where Demandbase data was not captured due to factors such as:</p>
+<ul><li>Slow network connections</li><li>Demandbase scripts not being present on certain pages</li><li>Ad blockers or bots</li><li>JavaScript racing conditions</li></ul>
+<p>If the &quot;Unspecified&quot; row falls within 10-30% of page views , it is generally considered an acceptable range. However, if the percentage is higher, it may indicate potential issues that need to be addressed, such as improving script deployment or optimizing page load times.</p>
+<p>For additional information and deeper insights into how to measure data coverage in Adobe Analytics, refer to Demandbase&#x27;s Quantifying Data Coverage article .</p>
+<h3 id="section-12">Tip: Configuring the Tealium Customer Container Tag for Different Events</h3>
+<h3 id="section-13">By default, the Tealium Customer Container tag is set to fire on page views with the configuration:</h3>
+<p>· u.ev = {view: 1};</p>
+<h3 id="section-14">To make the tag fire on click events as well, you need to update the u.ev configuration to:</h3>
+<p>· u.ev = {view: 1, link: 1};</p>
+<h3 id="section-15">Explanation:</h3>
+<ul><li>u.ev Object: This object specifies which events the tag should respond to. view: 1 indicates that the tag should fire on page views. link: 1 adds the capability for the tag to fire on click events (or other link-related events).</li><li>How It Works: The u.ev object is checked at the start of the u.send function. By updating u.ev, you adjust the tag’s response to different event types, ensuring it fires under the conditions you need.</li></ul>
+<p>Example Use Case: If you want the tag to handle not only page views but also user interactions like clicks, update the u.ev configuration to include both events.</p>
+<h3 id="section-16">Conclusion</h3>
+<p>Deploying Demandbase using Tealium IQ in a parent-child profile structure allows for streamlined management and consistent data collection across multiple web properties. By implementing the Demandbase API before passing data to Adobe Analytics, you can enhance your customer insights and improve the targeting capabilities of your marketing efforts. Integrating Demandbase with Adobe Analytics allows clients to gain deeper insights into customer behavior on their websites. By amplifying customer identification on key landing pages, this integration significantly improves the ability to recognize high-value visitors, ultimately leading to better optimization of media spend and more targeted marketing efforts. Additionally, understanding and managing profiles in Tealium IQ is crucial to ensure that the right configurations are applied across different environments, regions, or user segments, thus maximizing the effectiveness of your digital strategy.</p>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fdeploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fdeploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html"><span>Previous article</span><strong>Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis</strong></a><a href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html"><span>Next article</span><strong>Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../classification-manager/index.html">The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../demystifying-complex-fields-in-adobe-experience-platform-query-service/index.html">Demystifying Complex Fields in Adobe Experience Platform Query Service →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/index.html">Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/index.html">Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/index.html">Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html">From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer →</a></p>
+<p><a class="text-link" href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html">How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ →</a></p>
+<p><a class="text-link" href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html">Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-data-feed/index.html">Adobe Analytics - Data Feed! →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">1. Understanding the Tealium IQ Profile Structure</a>
+<a class="h3" href="#section-2">Overview of Profile Management in Tealium IQ</a>
+<a class="h3" href="#section-3">Managing Profiles</a>
+<a class="h3" href="#section-4">2. Setting Up the Demandbase API in Tealium IQ</a>
+<a class="h3" href="#section-5">Mapping Demandbase Data to Adobe Analytics</a>
+<a class="h3" href="#section-6">a. Create a New JavaScript Extension in the Parent Profile</a>
+<a class="h3" href="#section-7">// Your Tag UID and API Key will be provided to you by Demandbase team during the implementation.</a>
+<a class="h3" href="#section-8">b. Mapping Demandbase Data to Adobe Analytics</a>
+<a class="h3" href="#section-9">c. Implementing in Child Profiles</a>
+<a class="h3" href="#section-10">3. Testing and Validation</a>
+<a class="h3" href="#section-11">Quantifying Data Coverage in Adobe Analytics</a>
+<a class="h3" href="#section-12">Tip: Configuring the Tealium Customer Container Tag for Different Events</a>
+<a class="h3" href="#section-13">By default, the Tealium Customer Container tag is set to fire on page views with the configuration:</a>
+<a class="h3" href="#section-14">To make the tag fire on click events as well, you need to update the u.ev configuration to:</a>
+<a class="h3" href="#section-15">Explanation:</a>
+<a class="h3" href="#section-16">Conclusion</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

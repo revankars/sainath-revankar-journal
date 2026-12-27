@@ -1,0 +1,104 @@
+<p><em>Explore known-user personalization and upsell scenarios using Adobe Experience Platform and Adobe Target.</em></p>
+<p>In my recent blogs— Driving Smarter Personalization in AJO with Ranking-Based Decisioning and Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer —I focused on how personalization has evolved beyond static rules and simple token replacements.</p>
+<p>Personalization today is no longer defined by what content you show—it’s defined by how intelligently you decide when , where , and to whom that content is shown.</p>
+<p>Modern customers interact across multiple touchpoints—websites, mobile apps, support channels, and marketing campaigns. Each interaction generates valuable signals. The real challenge is not data collection, but turning that data into meaningful decisions in real time .</p>
+<p>This is where many organizations pause.</p>
+<p>The Reality Many Teams Face - In conversations with clients, I often hear a familiar story: “We know Adobe Journey Optimizer is the long-term goal—but we’re not there yet.”</p>
+<p>There are several reasons for this:</p>
+<ul><li>Budget constraints that require prioritizing foundational capabilities first</li><li>Phased Adobe rollouts , where AEP and RTCDP come before orchestration</li><li>Internal readiness challenges , such as operating model changes or content maturity</li></ul>
+<p>And this is completely normal.</p>
+<p>However, a common misconception follows:</p>
+<p>“Without AJO, we can’t really do personalization.”</p>
+<p>That assumption couldn’t be further from the truth.</p>
+<p>Known-user personalization happens when you can confidently identify a user and link their behavior with their profile and purchase history.</p>
+<p>This typically means:</p>
+<ul><li>The user has logged in</li><li>Or you have a deterministic identifier (email, customer ID, loyalty ID)</li></ul>
+<p>Once identified, you can:</p>
+<ul><li>Tailor content</li><li>Recommend relevant products</li><li>Highlight loyalty benefits</li><li>Drive upsell and cross-sell</li></ul>
+<p>All without orchestrating a full journey .</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-01.png" alt="Tailored Experience" width="744" height="313" loading="lazy"><figcaption>Tailored Experience</figcaption></figure>
+<p>With stitched profile data, teams commonly implement:</p>
+<p>1. Content Personalization - Display tailored content based on profile attributes. Example: Show a personalized homepage hero based on the user’s past purchases or browsing category.</p>
+<p>2. Upsell and Cross-Sell - Use purchase history to recommend complementary or higher-value products. Example: If a user previously booked a hiking trip, recommend premium gear or guided adventure add-ons.</p>
+<p>3. Loyalty Program Personalization - Surface benefits dynamically based on customer value. Example: Gold-tier users see exclusive offers or early-access banners, while standard users see upgrade incentives.</p>
+<p>Let’s assume the WKND brand has user data spread across multiple systems. This is a very realistic enterprise setup.</p>
+<p>User data falls into two broad categories:</p>
+<ul><li>Behavioral Data - Captures real-time interactions like Page views, clicks, navigation, login status.</li><li>Transactional Data - Captures completed business records like Purchases, order history, profile attributes.</li></ul>
+<p>Today’s digital experiences are powered by multiple systems, each designed for a specific role. Adobe Experience Manager (AEM) serves as the content hub—managing adventure listings, bookings, and user logins while capturing behavioral data such as page views, navigation patterns, and basic user identifiers.</p>
+<p>Alongside AEM, other backend systems act as systems of record for customers. These platforms store richer, transactional data, including full customer profiles, contact details, purchase history, and personal preferences.</p>
+<p>Individually, each system delivers value. But when they operate in isolation, critical context is lost.</p>
+<p>That’s where Adobe Experience Platform comes in—connecting these data sources to create a unified, actionable view of the customer.</p>
+<p>AEP acts as the unification layer , allowing you to:</p>
+<ul><li>Collect data from multiple systems</li><li>Standardize it using XDM</li><li>Resolve identities</li><li>Build real-time profiles</li><li>Activate audiences downstream</li></ul>
+<p>Once profiles are stitched, Adobe Target becomes the execution engine for personalization.</p>
+<p>The flow looks like this:</p>
+<ol><li>User Login Capture - Adobe Experience Manager (AEM) enhances the WKND site login by storing the authenticated user ID in the browser’s session storage.</li><li>Data Ingestion - Transactional systems send customer profile and purchase data into Adobe Experience Platform (AEP).</li><li>Identity Stitching - AEP resolves identities across data sources and stitches them into a unified Real-Time Customer Profile.</li><li>Audience Creation - Audiences are built and managed within AEP and Real-Time CDP based on behavioral and transactional signals.</li><li>Audience Activation - Defined audiences are activated and shared with Adobe Target.</li><li>Personalized Experience Delivery - Adobe Target uses these audiences to deliver personalized content and experiences on web pages.</li></ol>
+<h3>Step 1: Configure Adobe Experience Platform</h3>
+<h3>a. Create an Identity Namespace</h3>
+<ul><li>Create a custom namespace for the WKND user ID</li><li>Example: wkndUserId</li></ul>
+<p>This becomes the key for identity stitching.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-02.png" alt="Namespace" width="1111" height="240" loading="lazy"><figcaption>Namespace</figcaption></figure>
+<h3>b. Create XDM Schemas</h3>
+<p>Create two schemas:</p>
+<ul><li>Behavioral Schema - Web interactions, Login events, Page views, etc...</li><li>Transactional Schema - Purchase history, Order value, Loyalty tier, Preferences, etc</li></ul>
+<p>Using separate schemas keeps ingestion clean and scalable.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-03.png" alt="Schema" width="1215" height="270" loading="lazy"><figcaption>Schema</figcaption></figure>
+<h3>c. Create Datasets</h3>
+<ul><li>One dataset for behavioral events</li><li>One dataset for transactional data</li></ul>
+<p>Both datasets must be enabled for Profile .</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-04.png" alt="Datasets" width="744" height="173" loading="lazy"><figcaption>Datasets</figcaption></figure>
+<h3>d. Configure a Datastream</h3>
+<p>The datastream connects:</p>
+<ul><li>AEM (via Web SDK)</li><li>Adobe Target</li><li>Adobe Experience Platform</li></ul>
+<p>This ensures real-time data collection and activation</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-05.png" alt="DataStream" width="860" height="411" loading="lazy"><figcaption>DataStream</figcaption></figure>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-06.png" alt="AEP service" width="951" height="635" loading="lazy"><figcaption>AEP service</figcaption></figure>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-07.png" alt="AT service" width="823" height="428" loading="lazy"><figcaption>AT service</figcaption></figure>
+<h3>e. Configure Tags</h3>
+<p>Use Adobe Tags to:</p>
+<ul><li>Deploy Web SDK</li><li>Capture login events</li><li>Pass the wkndUserId into AEP</li></ul>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-08.png" alt="Dataelement" width="1167" height="589" loading="lazy"><figcaption>Dataelement</figcaption></figure>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-09.png" alt="Update Variable" width="744" height="279" loading="lazy"><figcaption>Update Variable</figcaption></figure>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-10.png" alt="Rule" width="1177" height="618" loading="lazy"><figcaption>Rule</figcaption></figure>
+<h3>f. Set Up Merge Policy</h3>
+<p>Define how profiles are stitched:</p>
+<ul><li>Prioritize authenticated user identifiers</li><li>Ensure transactional data enriches behavioral profiles</li></ul>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-11.png" alt="Merge policy" width="494" height="479" loading="lazy"><figcaption>Merge policy</figcaption></figure>
+<h3>g. Configure Adobe Target (V2) Destination</h3>
+<p>Enable the Adobe Target Destination to allow audience sharing.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-12.png" alt="Destination" width="744" height="118" loading="lazy"><figcaption>Destination</figcaption></figure>
+<h3>a. Verify Behavioral Data</h3>
+<p>Ensure:</p>
+<ul><li>Events are flowing into AEP</li><li>Profiles are being created</li></ul>
+<h3>b. Ingest Transactional Data</h3>
+<ul><li>Bring in purchase history and profile attributes from backend systems.</li></ul>
+<h3>c. Verify Identity Stitching</h3>
+<p>Confirm:</p>
+<ul><li>Behavioral and transactional data appear on the same profile</li><li>wkndUserId is resolving correctly</li></ul>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-13.png" alt="Profile" width="736" height="400" loading="lazy"><figcaption>Profile</figcaption></figure>
+<p>d. Create Audiences - This includes users who have purchased an product containing ski events. The audience is filtered to those with at least one event where the Login Status = authenticated , and the event occurred within the last 10 minutes .</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-14.png" alt="Audience" width="744" height="382" loading="lazy"><figcaption>Audience</figcaption></figure>
+<h3>e. Activate Audiences to Adobe Target</h3>
+<p>Push these audiences to Target for real-time decisioning.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-15.png" alt="Destination" width="614" height="342" loading="lazy"><figcaption>Destination</figcaption></figure>
+<h3>Step 3: Personalize with Adobe Target</h3>
+<h3>a. Verify Audiences and Offers</h3>
+<p>Ensure audiences are visible in Target and mapped correctly.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-16.png" alt="Audience in AT" width="867" height="327" loading="lazy"><figcaption>Audience in AT</figcaption></figure>
+<h3>b. Create Target Activities</h3>
+<p>Use:</p>
+<ul><li>A/B or Experience Targeting (XT)</li><li>Offers mapped to specific audiences</li></ul>
+<p>Example: Show an upsell banner only to users who previously booked a basic adventure package.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-17.png" alt="Activity in AT" width="744" height="368" loading="lazy"><figcaption>Activity in AT</figcaption></figure>
+<h3>Step 4: Validate on the Website</h3>
+<ul><li>Log in as a known user</li><li>Confirm personalized content loads</li></ul>
+<p>Verify experience changes based on purchase history</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-18.png" alt="Experience is rendered" width="744" height="386" loading="lazy"><figcaption>Experience is rendered</figcaption></figure>
+<p>This setup allows you to:</p>
+<ul><li>Deliver real-time personalization</li><li>Use first-party data</li><li>Support upsell and cross-sell</li><li>Scale across web experiences</li></ul>
+<p>All without orchestrated journeys .</p>
+<p>When the organization is ready, Adobe Journey Optimizer can be layered on top —using the same profiles, schemas, and audiences.</p>
+<p>Personalization doesn’t start with journeys—it starts with trusted data and smart decisions .</p>
+<p>With Adobe Experience Platform, RTCDP, and Adobe Target , teams can:</p>
+<ul><li>Personalize for known users</li><li>Drive revenue through upsell and cross-sell</li><li>Prove value early</li><li>Build a strong foundation for future AJO adoption</li></ul>
+<p>If you’re waiting on AJO approval, this architecture ensures you’re not waiting to personalize .</p>

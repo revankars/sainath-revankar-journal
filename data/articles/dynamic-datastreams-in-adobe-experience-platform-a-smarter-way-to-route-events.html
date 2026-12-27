@@ -1,0 +1,39 @@
+<p><em>An overview of rule-based datastream routing and how it differs from datastream overrides.</em></p>
+<p>As Adobe Experience Platform deployments scale, customers quickly realize that not all events are equal —and not all data should be treated the same way. Some events are critical for personalization and real-time decisioning, while others are useful only for reporting. Yet traditionally, datastreams processed all events uniformly, creating unnecessary cost, complexity, and noise.</p>
+<p>Dynamic Datastreams were introduced to solve this problem by enabling intelligent, rule-based routing of events at ingestion time—without increasing the number of datastreams or adding SDK-side complexity.</p>
+<p>This isn’t an incremental improvement. It’s an architectural correction.</p>
+<p>At the time of writing, Dynamic Datastreams in Adobe Experience Platform (AEP) are in beta .</p>
+<figure><img src="../../../assets/images/articles/dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events-source-01.png" alt="Dynamic Datastreams" width="600" height="400" loading="lazy"><figcaption>Dynamic Datastreams</figcaption></figure>
+<p>Adobe Experience Platform offers two ways to control data routing:</p>
+<ul><li>Dynamic Datastream Configurations</li><li>Datastream Configuration Overrides</li></ul>
+<p>While both influence data flow, they serve very different purposes .</p>
+<h3>Key Difference</h3>
+<ul><li>Dynamic Datastreams : Server-side, rule-based routing within a single datastream , based on event attributes.</li><li>Datastream Overrides : Client-side logic used to switch entire datastreams at runtime.</li></ul>
+<p>These two features are mutually exclusive :</p>
+<ul><li>You must choose one approach</li><li>If both are enabled, datastream overrides take precedence</li><li>Dynamic Datastream rules are ignored when overrides are active</li></ul>
+<p>Datastream overrides remain useful for multi-region or multi-business-unit architectures, but Dynamic Datastreams are the preferred solution for event-level routing, filtering, and optimization .</p>
+<p>Limitation 1: Events Sent Everywhere - AEP Data Collection was designed to send each event to all configured services—whether or not the event was needed.</p>
+<p>Limitation 2: Datastream Sprawl - To compensate, customers created many datastreams to handle:</p>
+<ul><li>Profile vs non-profile data</li><li>Bots vs humans</li><li>Consent vs no consent</li><li>Different TTLs and destinations</li></ul>
+<p>This resulted in high operational complexity and difficult-to-maintain implementations.</p>
+<p>Dynamic Datastreams simplify data collection by enabling:</p>
+<ul><li>Conditional routing of events based on request attributes</li><li>Selective ingestion into profile-enabled or non-profile datasets</li><li>Filtering and suppression of unwanted events</li><li>Selective activation of Adobe DX services</li><li>Reduced implementation effort for Web SDK, Mobile SDK, and Server API</li></ul>
+<p>Routing decisions are evaluated in real time and applied per service , without modifying the event payload</p>
+<figure><img src="../../../assets/images/articles/dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events-source-02.png" alt="Static vs Dynamic Datastream" width="600" height="400" loading="lazy"><figcaption>Static vs Dynamic Datastream</figcaption></figure>
+<h3>Key Use Cases Enabled by Dynamic Datastreams</h3>
+<h3>Separating High-Value and Low-Value Events</h3>
+<ul><li>Purchases → profile-enabled datasets</li><li>Page views → non-profile datasets Benefit: Reduced profile overages and improved segmentation performance</li></ul>
+<h3>Reducing SDK Complexity</h3>
+<ul><li>Remove SDK-side overrides and branching logic</li><li>Centralize routing decisions in the datastream Benefit: Cleaner, easier-to-maintain implementations</li></ul>
+<h3>Suppressing Personalization Fetch Events</h3>
+<ul><li>Route fetchProposition events to non-profile datasets</li><li>Exclude them from CJA and RTCDP Benefit: Cleaner analytics and leaner profiles</li></ul>
+<h3>Filtering Out Bot Traffic</h3>
+<ul><li>Detect bots using request attributes</li><li>Route bot events to non-profile datasets or discard Benefit: Higher data quality and lower ingestion costs</li></ul>
+<h3>Selective Routing to Adobe Solutions</h3>
+<ul><li>Override Analytics report suites</li><li>Override Target property tokens</li><li>Disable DX solutions for specific event types Benefit: Precise control over downstream processing</li></ul>
+<h3>Consent-Based Event Collection</h3>
+<ul><li>Evaluate consent attributes at ingestion</li><li>Route or discard events accordingly Benefit: Privacy-compliant data collection by design.</li></ul>
+<h3>Final Thoughts</h3>
+<p>Dynamic Datastreams represent a foundational shift in how data is collected and routed in Adobe Experience Platform. By moving from static, datastream-heavy designs to rule-based, event-level routing , organizations can scale personalization, analytics, and activation without scaling complexity.</p>
+<p>As the feature progresses from beta to General Availability, Dynamic Datastreams are positioned to become a core best practice for modern AEP implementations.</p>
+<p>Reference: https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure-dynamic-datastream#dynamic-versus-overrides</p>

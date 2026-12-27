@@ -1,0 +1,93 @@
+<p><em>Explore, test, and troubleshoot Adobe Target personalization and recommendations through a unified practitioner workspace.</em></p>
+<p>If you&#x27;ve worked extensively with Adobe Target recommendations, you&#x27;ll probably recognize this situation.</p>
+<p>Which activity is responsible for the recommendation? Which environment is being used? What parameters does the mbox actually receive? Is the product catalog up to date? And how can you verify what the recommendation request returns?</p>
+<p>Answering these questions often involves navigating multiple sections of Adobe Target, inspecting API responses, and switching between different tools.</p>
+<p>Target 360 is designed to simplify that investigation.</p>
+<p>It brings together key Adobe Target exploration, catalog inspection, recommendation simulation, and troubleshooting capabilities in one workspace, helping practitioners gain better visibility into their personalization workflows</p>
+<p>Target 360 provides an interface for connecting through Adobe OAuth Server-to-Server credentials, with options to enter credentials manually or upload a JSON configuration export.</p>
+<p>The connection interface is designed to bring the necessary configuration into one place without exposing credentials in the demonstration screenshots.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-01.png" alt="Figure 1. Adobe Target connection page" width="1194" height="1000" loading="lazy"><figcaption>Figure 1. Adobe Target connection page</figcaption></figure>
+<p>Once inside the workspace, the overview dashboard provides navigation and a consolidated view of key resources, including properties, activities, audiences, offers, hosts, mboxes, and profile attributes.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-02.png" alt="Figure 2. Target 360 overview dashboard" width="640" height="400" loading="lazy"><figcaption>Figure 2. Target 360 overview dashboard</figcaption></figure>
+<p>The objective is simple: reduce the effort involved in navigating different areas when investigating an Adobe Target implementation.</p>
+<p>Finding the right activity is often the first step in troubleshooting a recommendation.</p>
+<p>Target 360 includes an activity explorer that allows practitioners to filter activities by type and state, making it easier to identify recommendation activities without navigating through unrelated experiments.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-03.png" alt="Figure 3. Activities filtered by recommendation type" width="640" height="400" loading="lazy"><figcaption>Figure 3. Activities filtered by recommendation type</figcaption></figure>
+<p>You can inspect individual activities to review information such as:</p>
+<ul><li>Activity name and reference ID.</li><li>Activity type and state.</li><li>Associated workspace.</li><li>Available activity details.</li></ul>
+<figure><img src="../../../assets/images/articles/target-360-source-04.png" alt="Figure 4. Activity details in a detail dialog" width="640" height="400" loading="lazy"><figcaption>Figure 4. Activity details in a detail dialog</figcaption></figure>
+<p>This provides a convenient starting point when investigating which activity is responsible for a particular personalization experience.</p>
+<p>Understanding the audience and environment associated with an activity is equally important.</p>
+<p>The audience explorer provides search and filtering capabilities to locate audience configurations and inspect their associated information.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-05.png" alt="Figure 5. Audience search" width="640" height="400" loading="lazy"><figcaption>Figure 5. Audience search</figcaption></figure>
+<p>The environment explorer provides visibility into environments such as Development, Staging, and Production.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-06.png" alt="Figure 6. Environment list" width="640" height="400" loading="lazy"><figcaption>Figure 6. Environment list</figcaption></figure>
+<p>This distinction is particularly useful when investigating issues that appear in one environment but not another.</p>
+<p>Before executing tests or investigating recommendation behavior, confirming the intended environment is an important operational step.</p>
+<p>A recommendation request is only as meaningful as the context supplied to it.</p>
+<p>Two areas in Target 360 help investigate this:</p>
+<h3>Mbox explorer</h3>
+<p>The mbox explorer displays available parameters associated with a location. This helps practitioners understand the information that may be available to recommendation requests, including entity-related and profile-related parameters.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-07.png" alt="Figure 7. Mbox parameters" width="640" height="400" loading="lazy"><figcaption>Figure 7. Mbox parameters</figcaption></figure>
+<h3>Recommendation criteria explorer</h3>
+<p>The criteria explorer provides visibility into recommendation criteria returned to the application, including their names, reference IDs, and grouping.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-08.png" alt="Figure 8. Recommendation criteria list" width="640" height="400" loading="lazy"><figcaption>Figure 8. Recommendation criteria list</figcaption></figure>
+<p>Together, these views help practitioners investigate the relationship between activity configuration, recommendation criteria, and the context available to a recommendation request.</p>
+<p>When troubleshooting an integration, inspecting the actual request structure and response is often essential.</p>
+<p>Target 360 includes a dedicated Recommendations API interface that displays:</p>
+<ul><li>API endpoint information.</li><li>Request configuration.</li><li>Placeholder authentication headers.</li><li>Entity ID and environment inputs.</li><li>Request execution interface.</li><li>Response payload.</li></ul>
+<figure><img src="../../../assets/images/articles/target-360-source-09.png" alt="Figure 9. Recommendations API request and simulated response" width="640" height="400" loading="lazy"><figcaption>Figure 9. Recommendations API request and simulated response</figcaption></figure>
+<p>This provides a convenient place to understand how an entity lookup request is structured and what its response looks like.</p>
+<p>In the current demonstration, the HTTP 200 status and JSON response are simulated. They should not be interpreted as evidence of a successful live Adobe Target API request.</p>
+<p>Product catalog visibility is another important part of recommendation troubleshooting.</p>
+<p>Target 360 provides a catalog exploration interface where practitioners can retrieve a catalog index by environment and inspect individual entities.</p>
+<p>The interface also highlights an important consideration: a retrieved index may be stale, so an individual entity retrieval can be useful when validating the current record.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-10.png" alt="Figure 10. Demo product catalog index" width="640" height="400" loading="lazy"><figcaption>Figure 10. Demo product catalog index</figcaption></figure>
+<p>The application also includes a performance summary with illustrative metrics covering:</p>
+<ul><li>Total visitors.</li><li>Total conversions.</li><li>Overall conversion rate.</li><li>Revenue.</li><li>Top-performing experience.</li><li>Experience-level performance details.</li></ul>
+<figure><img src="../../../assets/images/articles/target-360-source-11.png" alt="Figure 11. Illustrative activity performance summary" width="640" height="400" loading="lazy"><figcaption>Figure 11. Illustrative activity performance summary</figcaption></figure>
+<p>Detailed results can also be exported as a CSV file.</p>
+<p>These capabilities demonstrate how catalog exploration and performance analysis can be brought into the same practitioner workflow. All metrics in the current demonstration are fictional.</p>
+<p>This is one of the most interesting capabilities of Target 360.</p>
+<p>Rather than stopping at activity inspection, the application introduces a structured recommendation simulation workflow.</p>
+<p>The process starts by verifying the association between a recommendation activity and its location.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-12.png" alt="Figure 12. Recommendation activity and location verification" width="640" height="400" loading="lazy"><figcaption>Figure 12. Recommendation activity and location verification</figcaption></figure>
+<p>Once verified, practitioners can configure a simulation using:</p>
+<ul><li>Test visitor.</li><li>Target environment.</li><li>Product-view location.</li><li>Content Similarity location.</li><li>Recently Viewed location.</li><li>Current product ID for similarity-based recommendations.</li></ul>
+<figure><img src="../../../assets/images/articles/target-360-source-13.png" alt="Figure 13. Simulation configuration controls" width="640" height="400" loading="lazy"><figcaption>Figure 13. Simulation configuration controls</figcaption></figure>
+<p>The application provides separate location configurations to support different recommendation scenarios.</p>
+<p>For example:</p>
+<h3>Item-Based Recommendations – Content Similarity</h3>
+<p>Investigate recommendations based on the current product or content item.</p>
+<h3>User-Based Recommendations – Recently Viewed</h3>
+<p>Explore recommendations based on a visitor&#x27;s recently viewed products.</p>
+<h3>Additional recommendation scenarios</h3>
+<p>The application provides a foundation for exploring different recommendation configurations and understanding the inputs used by the corresponding locations.</p>
+<p>The purpose is to make recommendation testing more structured and repeatable.</p>
+<p>The simulation workflow also supports preparing sample product views.</p>
+<p>Practitioners can insert sample product JSON, review the input, and explicitly acknowledge the implications before proceeding with the seeding operation.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-14.png" alt="Figure 14. Sample product JSON and seeding confirmation" width="640" height="400" loading="lazy"><figcaption>Figure 14. Sample product JSON and seeding confirmation</figcaption></figure>
+<p>After preparing the inputs, the application provides a recommendation retrieval workflow.</p>
+<p>The resulting HTML recommendation offer can be previewed in an isolated view, with scripts and links disabled, and compared against the underlying JSON response.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-15.png" alt="Figure 15. HTML recommendation offer preview (simulated)" width="640" height="400" loading="lazy"><figcaption>Figure 15. HTML recommendation offer preview (simulated)</figcaption></figure>
+<p>This side-by-side comparison is particularly useful when investigating the difference between the recommendation payload and the rendered experience.</p>
+<p>The application also provides a raw Recently Viewed JSON response view, allowing practitioners to inspect the returned structure.</p>
+<figure><img src="../../../assets/images/articles/target-360-source-16.png" alt="Figure 16. Raw Recently Viewed JSON response (synthetic)" width="640" height="400" loading="lazy"><figcaption>Figure 16. Raw Recently Viewed JSON response (synthetic)</figcaption></figure>
+<p>For developers troubleshooting recommendation integrations, being able to examine both the rendered offer and its underlying response can make investigations more straightforward.</p>
+<p>While Target 360 brings several useful exploration and testing workflows together, there are a few important considerations worth highlighting.</p>
+<h3>Activity and location verification is not criteria validation.</h3>
+<p>Confirming that an activity is associated with a location does not automatically establish that its recommendation criteria or eligibility conditions are correct.</p>
+<h3>Be careful when seeding data.</h3>
+<p>Seeding against a real Adobe Target connection can modify catalog entities, profiles, and reporting. Always use authorized test data and an appropriate environment.</p>
+<h3>A recommendation preview is not proof of which criterion executed.</h3>
+<p>The returned recommendation output shows what was received, but does not independently establish which recommendation criterion was responsible for that result.</p>
+<p>These distinctions are important when using any recommendation testing or troubleshooting utility.</p>
+<p>Personalization troubleshooting often requires looking beyond the activity itself. The environment, audience, mbox parameters, recommendation criteria, catalog entities, and API response can all influence what practitioners observe.</p>
+<p>Target 360 brings these investigation areas into one workspace, with the goal of making Adobe Target recommendation exploration and testing more accessible.</p>
+<p>If you work with Adobe Target as a marketer, developer, analytics professional, or personalization architect, I&#x27;d encourage you to explore the application.</p>
+<h3>Explore the application:</h3>
+<p>https://adobe-target-360.onrender.com/</p>
+<p>I&#x27;d particularly love to hear from Adobe Target practitioners:</p>
+<h3>Which part of your recommendation workflow takes the most time to investigate or troubleshoot today?</h3>
+<p>And what additional capabilities would make a workspace like this more useful in your day-to-day work?</p>
+<p>#AdobeTarget #Personalization #Experimentation #MarTech #CRO</p>

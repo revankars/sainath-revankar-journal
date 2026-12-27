@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile | The Sainath Revankar Journal</title>
+<meta name="description" content="A guide to XDM schema design, identities, relationships and governance for Real-Time Customer Profile."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/">
+<meta property="og:type" content="article"><meta property="og:title" content="Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile">
+<meta property="og:description" content="A guide to XDM schema design, identities, relationships and governance for Real-Time Customer Profile."><meta property="article:published_time" content="2026-05-08">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile"><meta name="twitter:description" content="A guide to XDM schema design, identities, relationships and governance for Real-Time Customer Profile.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile","description":"A guide to XDM schema design, identities, relationships and governance for Real-Time Customer Profile.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2026-05-08","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/","isBasedOn":"https://www.linkedin.com/pulse/building-xdm-adobe-experience-platform-from-design-profile-revankar-rxzdc/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Adobe Experience Platform</div>
+<h1>Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile</h1><p>A guide to XDM schema design, identities, relationships and governance for Real-Time Customer Profile.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2026-05-08">May 8, 2026</time> · <span data-reading-time>7 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/building-xdm-adobe-experience-platform-from-design-profile-revankar-rxzdc/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>A guide to XDM schema design, identities, relationships and governance for Real-Time Customer Profile.</em></p>
+<p>Modern customer experiences demand more than disconnected data points. They require a unified, trusted, and extensible way to understand individuals across channels, systems, and moments. This is exactly the problem Adobe Experience Platform (AEP) set out to solve with the Experience Data Model (XDM) .</p>
+<p>In this post, we’ll walk through how XDM works, why it matters, and how to design schemas, identities, and relationships that power Real-Time Customer Profile . We’ll then go deeper into advanced XDM concepts , including schema evolution and governance-related descriptors—areas that often become critical as implementations mature.</p>
+<p>Organizations collect customer signals everywhere—point of sale systems, CRMs, marketing automation tools, ERPs, web and mobile applications, and more. Each system records data differently, often with its own structure, naming conventions, and semantics.</p>
+<p>XDM was created to standardize and normalize cross‑channel data into a single, semantically consistent model. Rather than stitching together incompatible datasets downstream, XDM establishes a shared language for customer data at ingestion time.</p>
+<p>This semantic consistency unlocks several critical benefits:</p>
+<ul><li>A single, trusted representation of customer data across systems</li><li>Strong data governance and controlled data usage</li><li>Clean, predictable profile merging across sources</li><li>A foundation for analytics, activation, and AI‑driven experiences</li></ul>
+<p>At its core, XDM is not just a schema—it is the backbone of how customer data is understood and operationalized in Adobe Experience Platform.</p>
+<figure><img src="../../../assets/images/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile-source-01.png" alt="Schema Registry" width="699" height="400" loading="lazy"><figcaption>Schema Registry</figcaption></figure>
+<p>Before modeling XDM, it helps to understand where it lives in the broader Experience Platform architecture.</p>
+<p>Every Adobe Experience Cloud customer operates within an IMS Organization (IMS Org) , which is provisioned as part of the customer contract. Each IMS Org contains exactly one Experience Platform instance and supports multiple sandboxes for development, testing, and production.</p>
+<p>Within Experience Platform, key services include:</p>
+<ul><li>Schema Registry</li><li>Data Ingestion and Data Catalog</li><li>Real-Time Customer Profile</li><li>Native applications such as Real-Time CDP, Journey Optimizer, and Customer Journey Analytics</li></ul>
+<p>The Schema Registry is where XDM lives—and it has two important layers:</p>
+<ul><li>Global (Adobe-owned) objects, available across all organizations and sandboxes</li><li>Tenant (customer-owned) objects, scoped to your specific environment</li></ul>
+<p>This separation ensures that Adobe can evolve standard schemas safely while customers extend XDM without risking conflicts.</p>
+<p>Every XDM schema is built from the same foundational components:</p>
+<h3 id="section-1">1. Class</h3>
+<p>A schema must contain exactly one class , which defines the behavioral context of the data.</p>
+<p>Common classes include:</p>
+<ul><li>Individual Profile (record-based data)</li><li>Experience Event (time-series behavioral data)</li><li>B2B-specific classes</li><li>Custom or lookup classes</li></ul>
+<p>The class determines how data behaves in the Real-Time Customer Profile—for example, whether records are merged or appended over time.</p>
+<h3 id="section-2">2. Field Groups</h3>
+<p>Schemas include one or more field groups , which act like reusable Lego blocks. Field groups bundle related fields that describe a concept such as:</p>
+<ul><li>Demographic details</li><li>Personal contact information</li><li>Addresses</li><li>Reservations or transactions</li></ul>
+<p>Adding a field group instantly adds all of its associated fields to your schema with predefined data types and paths.</p>
+<p>Field groups are class-specific , meaning not all field groups apply to every class.</p>
+<h3 id="section-3">3. Data Types</h3>
+<p>Data types define reusable structures (such as an address) and are class‑agnostic . A single data type can be used across multiple field groups and schemas.</p>
+<h3 id="section-4">Key rule to remember:</h3>
+<p>Schemas = one class + one or more field groups</p>
+<p>Before moving into schema design in Adobe Experience Platform, many architects follow a foundational modeling approach commonly referred to as the LID methodology — Label, Identity, and Denormalization . This methodology is widely used to translate traditional relational data models into Experience Platform–ready XDM schemas before any schema creation begins in the AEP UI. It helps teams define meaningful business context, establish identity strategy, and reshape normalized source data into customer-centric structures optimized for Real-Time Customer Profile. I’ll be covering the LID methodology in much greater detail in my next blog post.</p>
+<p>Once you move into the Experience Platform UI, schema modeling becomes a visual, hierarchical experience:</p>
+<ul><li>The composition rail shows available classes and field groups</li><li>The structure view displays the schema hierarchy (JSON‑based)</li><li>The properties panel allows you to manage individual fields</li></ul>
+<p>Selecting a field exposes options such as:</p>
+<ul><li>Deprecating the field (hiding it without deleting it)</li><li>Adding relationships</li><li>Managing related fields in bulk</li></ul>
+<p>Most of what you see initially comes from out‑of‑the‑box (global) field groups owned by Adobe.</p>
+<p>Using Adobe’s standard XDM objects and field groups helps create scalable, consistent, and future-ready implementations.</p>
+<ul><li>Consistent semantics Standardized field meaning across systems Eliminates duplicate or conflicting definitions</li><li>Cleaner profile stitching Improves identity resolution across channels Prevents duplicate customer attributes</li><li>Reusable schema components Uses standardized field groups as building blocks Accelerates and standardizes implementation</li><li>Faster scalability Reduces schema design and maintenance effort Enables repeatable modeling instead of constant redesign</li><li>Better Adobe ecosystem alignment Aligns with Adobe’s out-of-the-box data model Simplifies integrations and reduces rework</li><li>Improved AI/ML readiness Standard fields are prioritized for insights and predictions Enhances model accuracy and usability</li><li>Future-proof architecture Supports upcoming Adobe capabilities and workflows Enables smoother adoption of future AI-driven features</li></ul>
+<p>Not every business requirement is covered by standard XDM. When custom data is needed, it is always created under your tenant namespace , which is derived from your Adobe contract and cannot be changed.</p>
+<p>This design prevents collisions between customer-defined fields and future Adobe enhancements. For example:</p>
+<ul><li>Adobe may introduce a standard plan object in the future</li><li>Your custom plan fields already exist safely under your tenant namespace</li></ul>
+<p>Custom fields can be added in two key ways:</p>
+<ol><li>Completely custom field groups</li><li>Extensions to standard Adobe objects</li></ol>
+<p>In both cases, the tenant namespace ensures isolation and long-term compatibility.</p>
+<figure><img src="../../../assets/images/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile-source-02.png" alt="Schema Structure" width="744" height="389" loading="lazy"><figcaption>Schema Structure</figcaption></figure>
+<p>XDM schemas are hierarchical and are always referenced using dot notation , such as:</p>
+<p>person.name .firstName</p>
+<figure><img src="../../../assets/images/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile-source-03.png" alt="Field path" width="744" height="211" loading="lazy"><figcaption>Field path</figcaption></figure>
+<p>This fully qualified path removes ambiguity and is used consistently across:</p>
+<ul><li>Query Service</li><li>Data mapping</li><li>Profile inspection</li></ul>
+<p>Understanding dot notation is essential for debugging, mapping, and querying data accurately.</p>
+<p>When transitioning from source systems into XDM, a mapping sheet becomes critical. It defines:</p>
+<ul><li>Source fields</li><li>Target XDM paths</li><li>Associated field groups</li></ul>
+<p>One of XDM’s biggest advantages is reuse. Instead of modeling dozens of fields individually, adding a single field group can automatically introduce many strongly typed fields at once.</p>
+<p>Custom fields are handled through custom field groups, ensuring consistency and reuse across schemas.</p>
+<p>XDM delivers tangible benefits when data reaches the Real-Time Customer Profile:</p>
+<ul><li>Single semantic definition avoids conflicting attributes</li><li>Cleaner profile merges across systems</li><li>Repeatable design patterns reduce modeling time</li><li>Future-ready AI enablement through standard fields</li></ul>
+<p>Adobe’s AI and workflow innovations are built to leverage standard XDM constructs first, making standards-based modeling a long-term advantage.</p>
+<p>At its core, an identity is simply a value that uniquely identifies a person. Every system has at least one—CRM ID, email address, phone number, device ID, or cookie.</p>
+<p>The Identity Graph stores relationships between these identities using:</p>
+<ul><li>Nodes (identity values)</li><li>Edges (relationships between identities)</li></ul>
+<p>To make sense of identities, each identity must belong to an identity namespace (e.g., CRM ID, email, loyalty ID). A fully qualified identity is always:</p>
+<p>&lt;namespace&gt; + &lt;value&gt;</p>
+<p>The graph only processes person-related identifiers and ignores non-person identifiers such as SKUs or product IDs.</p>
+<figure><img src="../../../assets/images/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile-source-04.png" alt="Identity Namespace" width="851" height="1000" loading="lazy"><figcaption>Identity Namespace</figcaption></figure>
+<p>Some critical principles govern identity behavior:</p>
+<ul><li>Only string fields can be identities</li><li>Identities are case-sensitive</li><li>Identity Graph does not validate values</li><li>Identity Graph is deterministic (relationships cannot be undone)</li><li>Maximum of 50 identities per profile</li></ul>
+<p>When capacity is exceeded, older device or cookie identities are removed first based on last-seen activity.</p>
+<p>Shared devices introduce ambiguity—multiple people may authenticate on the same device. To prevent unwanted profile merges, Experience Platform uses identity namespace prioritization and last-authenticated logic .</p>
+<p>This ensures:</p>
+<ul><li>Authenticated data remains with the correct individual</li><li>Shared device signals are resolved safely</li><li>Profiles do not collapse incorrectly</li></ul>
+<p>XDM descriptors add metadata that tells the platform how fields should behave.</p>
+<p>There are three key types:</p>
+<p>1. Identity descriptors – mark fields as identities</p>
+<figure><img src="../../../assets/images/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile-source-05.png" alt="Identity descriptor" width="708" height="246" loading="lazy"><figcaption>Identity descriptor</figcaption></figure>
+<figure><img src="../../../assets/images/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile-source-06.png" alt="Primary Identity" width="598" height="278" loading="lazy"><figcaption>Primary Identity</figcaption></figure>
+<figure><img src="../../../assets/images/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile-source-07.png" alt="Identity Map descriptor" width="880" height="880" loading="lazy"><figcaption>Identity Map descriptor</figcaption></figure>
+<p>2. Relationship descriptors – link schemas together</p>
+<figure><img src="../../../assets/images/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile-source-08.png" alt="Relationship descriptor" width="1058" height="278" loading="lazy"><figcaption>Relationship descriptor</figcaption></figure>
+<p>3. Reference identity descriptors – tell Profile how to resolve lookups</p>
+<figure><img src="../../../assets/images/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile-source-09.png" alt="Reference identity descriptor" width="766" height="510" loading="lazy"><figcaption>Reference identity descriptor</figcaption></figure>
+<p>Descriptors are static, visible, and strongly typed, making them the recommended best practice .</p>
+<p>Identity maps exist as a more flexible—but riskier—alternative and are best reserved for advanced use cases.</p>
+<p>To activate a schema for use in personalization and activation:</p>
+<ul><li>Enable Profile at the schema level</li><li>Ensure a primary identity is defined</li><li>Understand this action is irreversible</li></ul>
+<p>Once enabled, the schema contributes to a union schema , which combines all profile-enabled schemas of the same class into a single logical view.</p>
+<figure><img src="../../../assets/images/articles/building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile-source-10.png" alt="Enable Profile" width="606" height="498" loading="lazy"><figcaption>Enable Profile</figcaption></figure>
+<p>XDM is the foundation of Adobe Experience Platform. When designed well, it enables:</p>
+<ul><li>Clean profile merging</li><li>Safe schema evolution</li><li>Strong governance</li><li>Faster modeling through reuse</li><li>Better AI and activation outcomes</li></ul>
+<p>A key best practice is to use the standard XDM object and standard field groups wherever possible instead of creating custom structures. This ensures semantic consistency across systems, reduces duplication of attributes, and improves interoperability across Real-Time CDP, Journey Orchestration, and Analytics use cases.</p>
+<p>By combining standard XDM objects and field groups , thoughtful identity modeling, and disciplined schema evolution, teams can scale confidently without sacrificing data integrity or increasing complexity.</p>
+<p>XDM is not just how you store data—it’s how Adobe Experience Platform understands your customers.</p>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fbuilding-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fbuilding-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html"><span>Previous article</span><strong>Identity, Edge, and Personalization: What Every AEP Practitioner Should Know</strong></a><a href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html"><span>Next article</span><strong>A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026)</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../classification-manager/index.html">The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../demystifying-complex-fields-in-adobe-experience-platform-query-service/index.html">Demystifying Complex Fields in Adobe Experience Platform Query Service →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/index.html">Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/index.html">Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html">From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer →</a></p>
+<p><a class="text-link" href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html">How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ →</a></p>
+<p><a class="text-link" href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html">Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/index.html">Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-data-feed/index.html">Adobe Analytics - Data Feed! →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">1. Class</a>
+<a class="h3" href="#section-2">2. Field Groups</a>
+<a class="h3" href="#section-3">3. Data Types</a>
+<a class="h3" href="#section-4">Key rule to remember:</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

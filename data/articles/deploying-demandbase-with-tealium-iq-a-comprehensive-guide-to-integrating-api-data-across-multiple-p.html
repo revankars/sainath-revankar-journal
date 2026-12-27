@@ -1,0 +1,82 @@
+<p><em>Integrate Demandbase API data across parent and child Tealium iQ profiles.</em></p>
+<p>In the evolving landscape of digital marketing, personalization and targeted marketing have become essential components for businesses to engage their audiences effectively. Demandbase offers a powerful API that allows businesses to identify and engage with high-value target accounts. By integrating Demandbase with Tealium IQ, you can enrich your customer data with firmographic insights before passing it to analytics platforms like Adobe Analytics.</p>
+<p>This article will guide you through the process of deploying Demandbase using Tealium IQ. We will focus on a structured approach that leverages a parent-child profile setup in Tealium IQ, where the parent profile manages a single code base deployed across three child profiles for US, CAN, and UK websites.</p>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-01.png" alt="Parent-Child Profile Structure for Demandbase and Adobe Analytics Integration in Tealium IQ" width="754" height="604" loading="lazy"><figcaption>Parent-Child Profile Structure for Demandbase and Adobe Analytics Integration in Tealium IQ</figcaption></figure>
+<h3>1. Understanding the Tealium IQ Profile Structure</h3>
+<p>In Tealium IQ Tag Management, profiles are a way to manage different configurations for the tags and settings applied to your digital properties. This feature is particularly useful when you need to handle different versions of your site, different geographic regions, or distinct user experiences.</p>
+<h3>Overview of Profile Management in Tealium IQ</h3>
+<p>Profiles in Tealium IQ allow you to create and manage multiple sets of tag configurations within the same account. This is useful for scenarios where different parts of your site or app require different tag implementations or settings. For example, you might use profiles to handle:</p>
+<ul><li>Different Versions of a Website: Manage configurations for a staging site versus a production site.</li><li>Geographic Variations: Apply different tags or settings based on user location.</li><li>User Segments: Customize tags based on user behavior or other attributes.</li></ul>
+<h3>Managing Profiles</h3>
+<p>To manage profiles, you typically interact with the following features:</p>
+<ul><li>Creating and Configuring Profiles: You can create a new profile within Tealium IQ, specifying a name and purpose. Each profile can be configured independently with its own set of tags, extensions, and data mappings.</li><li>Switching Profiles: The active profile determines which set of configurations is currently in use. You can switch between profiles to test different configurations or deploy changes to specific environments.</li><li>Testing and Validation: Before making a profile live, use the preview mode to test the profile’s configuration. This allows you to verify that tags fire correctly and data is collected as expected.</li><li>Versioning and History: Tealium IQ allows for version control and history tracking, providing insights into configuration updates and enabling rollback if necessary.</li><li>Permissions and Access: Manage user permissions to ensure only authorized users can view or edit profiles.</li></ul>
+<p>In this screenshot, you can see how a single parent profile is configured to deploy common tags, extensions, and mappings, which are then inherited by the child profiles for the US, CAN, and UK websites. This structure ensures consistency across regions while allowing for localized customizations if needed. Below is a visual representation of the Tealium IQ interface that demonstrates this hierarchy.</p>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-02.png" alt="Inheritance of Properties in Child Profiles from Parent Profile" width="874" height="384" loading="lazy"><figcaption>Inheritance of Properties in Child Profiles from Parent Profile</figcaption></figure>
+<h3>2. Setting Up the Demandbase API in Tealium IQ</h3>
+<p>Integrating Demandbase with Adobe Analytics allows clients to gain deeper insights into customer behavior on their websites. By amplifying customer identification on key landing pages, this integration significantly improves the ability to recognize high-value visitors, ultimately leading to better optimization of media spend and more targeted marketing efforts.</p>
+<h3>Mapping Demandbase Data to Adobe Analytics</h3>
+<p>When integrating Demandbase with Adobe Analytics, it&#x27;s essential to ensure that the correct attributes are mapped to provide valuable insights. Some recommended attributes for integration include the following, though additional attributes can be found on Demandbase&#x27;s firmographic attribute reference page :</p>
+<ul><li>db_sid_ID(eVar100): Demandbase ID</li><li>db_company (eVar101): Grouping company attributes delimited by a colon (:) company_name industry sub_industry employee_range revenue_range</li><li>db_audience (v102): Grouping audience attributes delimited by a colon (:) audience audience_segment marketing_alias web_site</li></ul>
+<p>To ensure a smooth implementation, map these variables in Tealium IQ to appropriate Adobe Analytics variables (eVars). For example, company attributes could be grouped and mapped to an eVar in Adobe Analytics to track and report company-related insights.</p>
+<p>To deploy Demandbase using Tealium IQ, follow these steps:</p>
+<h3>a. Create a New JavaScript Extension in the Parent Profile</h3>
+<ul><li>Navigate to the Tealium IQ interface and select the parent profile.</li><li>Go to the &quot;Tag&quot; tab and create a new &quot;Tealium Custom Container&quot; extension.</li></ul>
+<p>Alternatively, you can navigate to the &quot;Extensions&quot; tab and create a new &quot;JavaScript Code&quot; extension. However, for this article, I will demonstrate how to implement it using the &quot;Tag&quot; approach.</p>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-03.png" alt="DemandBase as a Tag" width="944" height="256" loading="lazy"><figcaption>DemandBase as a Tag</figcaption></figure>
+<ul><li>Name the Tag &quot;Demandbase | All Pages &quot; for clarity.</li><li>Insert the two Demandbase scripts provided by Demandbase into the code editor. This script will typically include a call to Demandbase&#x27;s IP lookup service, which returns firmographic data.</li></ul>
+<h3>// Your Tag UID and API Key will be provided to you by Demandbase team during the implementation.</h3>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-04.png" alt="DemandBase Code -" width="1355" height="1000" loading="lazy"><figcaption>DemandBase Code -</figcaption></figure>
+<ul><li>Wait for Demandbase Tag to complete , which is represented as “Wait Until Exists” in the diagram. Navigate to the &quot;Extensions&quot; tab and create a new &quot;JavaScript or Advanced Code&quot; extension</li></ul>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-05.png" alt="Wait Until Exists" width="1022" height="1000" loading="lazy"><figcaption>Wait Until Exists</figcaption></figure>
+<p>The code sets up a mechanism to monitor the session storage for a specific ID (db_sid_ID) and trigger Adobe Analytics when the ID is detected.</p>
+<p>I. Initial Check : If db_sid_ID is not found in the session storage and the interval counter hasn&#x27;t been set (db_interval_counter), it starts an interval loop.</p>
+<p>II. Data Layer Copy : The b object (Tealium data layer) is copied into data_layer_copy for later use.</p>
+<p>III. Loop Setup : A loop runs every 250 milliseconds to check if db_sid_ID has been set in session storage or if the loop has executed 10 times.</p>
+<p>Note : Adjust the milliseconds and loops to optimize load time and view the results in Adobe Analytics eVars accordingly.</p>
+<p>IV. Condition Handling :</p>
+<p>a. If db_sid_ID is found or the loop runs 10 times, the interval is cleared.</p>
+<p>b. Depending on the value of the ut.profile in the data layer, the corresponding Adobe Analytics tag (with a specific UID) is retriggered using utag.view().</p>
+<p>c. UIDs (Unique Identifier) can be found by visiting the corresponding profiles in Tealium IQ, see below screenshot for your reference.</p>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-06.png" alt="USA Tealium profile" width="818" height="206" loading="lazy"><figcaption>USA Tealium profile</figcaption></figure>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-07.png" alt="UK Tealium profile" width="826" height="208" loading="lazy"><figcaption>UK Tealium profile</figcaption></figure>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-08.png" alt="CAN Tealium profile" width="822" height="208" loading="lazy"><figcaption>CAN Tealium profile</figcaption></figure>
+<p>V. Loop Counter : After each iteration, the loop counter (db_interval_counter) is incremented.</p>
+<p>VI. Return : If no ID is found within the loop, the Adobe tag is killed, and the function exits</p>
+<h3>b. Mapping Demandbase Data to Adobe Analytics</h3>
+<p>1. In the parent profile , go to the &quot;Tags&quot; tab and select your Adobe Analytics tag.</p>
+<p>2. Map the Demandbase variables (e.g., db_company, db_industry, db_revenue) to corresponding eVars, props, or events in Adobe Analytics.</p>
+<p>if (window.sessionStorage.getItem(&quot;db_sid_ID&quot;) !== null) {</p>
+<p>s.eVar100 = window.sessionStorage.getItem(&quot;db_sid_ID&quot;);</p>
+<p>s.eVar101 = window.sessionStorage.getItem(&quot;db_company&quot;);</p>
+<p>s.eVar102 = window.sessionStorage.getItem(&quot;db_audience&quot;);</p>
+<p>}</p>
+<p>3. Save and publish the tag on parent profile to production environment. Since, tag was published on parent profile this tag will now prompted to all the child profiles (US, CAN, UK)</p>
+<p>4. Visit each child profiles to then publish the libraries to the respective environment.</p>
+<p>5. Test the setup by ensuring the Demandbase data appears in Adobe Analytics reports.</p>
+<h3>c. Implementing in Child Profiles</h3>
+<p>Because the child profiles inherit configurations from the parent, the Demandbase API integration will automatically apply to the US, CAN, and UK websites. If needed, you can customize the implementation further within each child profile, but the core logic remains centrally managed.</p>
+<h3>3. Testing and Validation</h3>
+<p>After deploying the integration, it&#x27;s essential to test it thoroughly:</p>
+<ul><li>Lookup the Live Events by using Tealium&#x27;s Trace feature.</li></ul>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-09.png" alt="Live Events" width="744" height="208" loading="lazy"><figcaption>Live Events</figcaption></figure>
+<ul><li>Use browser developer tools to monitor network requests and ensure that the Demandbase API call is being made correctly.</li></ul>
+<p>Tip: Open an incognito browser, navigate to the website, and access the developer tools&#x27; network tab. The first Adobe Analytics beacon should capture Demandbase values, which represent the user&#x27;s first visit to the site and values are stored in session storage.</p>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-10.png" alt="Adobe Analytics Beacon" width="498" height="428" loading="lazy"><figcaption>Adobe Analytics Beacon</figcaption></figure>
+<figure><img src="../../../assets/images/articles/deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p-source-11.png" alt="Session Storage" width="682" height="262" loading="lazy"><figcaption>Session Storage</figcaption></figure>
+<ul><li>Check the Tealium data layer to verify that the Demandbase data is being captured.</li><li>Validate data in Adobe Analytics by running reports to ensure the data is flowing through as expected.</li></ul>
+<p>After deploying the integration, it&#x27;s essential to test and validate the health of the Demandbase deployment, particularly in how the data is captured and reported within Adobe Analytics.</p>
+<h3>Quantifying Data Coverage in Adobe Analytics</h3>
+<p>To measure the effectiveness of the Demandbase integration, one of the key metrics to monitor is the &quot;Unspecified&quot; value in the eVar100 or eVar101 or eVar102, Report for page views. The &quot;Unspecified&quot; row represents the percentage of page views where Demandbase data was not captured due to factors such as:</p>
+<ul><li>Slow network connections</li><li>Demandbase scripts not being present on certain pages</li><li>Ad blockers or bots</li><li>JavaScript racing conditions</li></ul>
+<p>If the &quot;Unspecified&quot; row falls within 10-30% of page views , it is generally considered an acceptable range. However, if the percentage is higher, it may indicate potential issues that need to be addressed, such as improving script deployment or optimizing page load times.</p>
+<p>For additional information and deeper insights into how to measure data coverage in Adobe Analytics, refer to Demandbase&#x27;s Quantifying Data Coverage article .</p>
+<h3>Tip: Configuring the Tealium Customer Container Tag for Different Events</h3>
+<h3>By default, the Tealium Customer Container tag is set to fire on page views with the configuration:</h3>
+<p>· u.ev = {view: 1};</p>
+<h3>To make the tag fire on click events as well, you need to update the u.ev configuration to:</h3>
+<p>· u.ev = {view: 1, link: 1};</p>
+<h3>Explanation:</h3>
+<ul><li>u.ev Object: This object specifies which events the tag should respond to. view: 1 indicates that the tag should fire on page views. link: 1 adds the capability for the tag to fire on click events (or other link-related events).</li><li>How It Works: The u.ev object is checked at the start of the u.send function. By updating u.ev, you adjust the tag’s response to different event types, ensuring it fires under the conditions you need.</li></ul>
+<p>Example Use Case: If you want the tag to handle not only page views but also user interactions like clicks, update the u.ev configuration to include both events.</p>
+<h3>Conclusion</h3>
+<p>Deploying Demandbase using Tealium IQ in a parent-child profile structure allows for streamlined management and consistent data collection across multiple web properties. By implementing the Demandbase API before passing data to Adobe Analytics, you can enhance your customer insights and improve the targeting capabilities of your marketing efforts. Integrating Demandbase with Adobe Analytics allows clients to gain deeper insights into customer behavior on their websites. By amplifying customer identification on key landing pages, this integration significantly improves the ability to recognize high-value visitors, ultimately leading to better optimization of media spend and more targeted marketing efforts. Additionally, understanding and managing profiles in Tealium IQ is crucial to ensure that the right configurations are applied across different environments, regions, or user segments, thus maximizing the effectiveness of your digital strategy.</p>

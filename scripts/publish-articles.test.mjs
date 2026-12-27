@@ -38,10 +38,22 @@ test("publishing is repeatable and retains the complete article bodies and dates
     assert.ok(html.includes(`datetime="${article.date}"`));
     const expectedImages = images.filter(image => (image.article || "understanding-merchandising-evars") === article.slug);
     const sourceFigureCount = (source.match(/<figure>/g) || []).length;
-    assert.equal((body.match(/<figure>/g) || []).length, expectedImages.length + sourceFigureCount);
-    for (const image of expectedImages) {
-      assert.ok(body.includes(`assets/images/articles/${image.name}.png`));
+    const expectedFigureCount = sourceFigureCount > 0 ? sourceFigureCount : expectedImages.length;
+    assert.equal((body.match(/<figure>/g) || []).length, expectedFigureCount);
+    if (sourceFigureCount === 0) {
+      for (const image of expectedImages) {
+        assert.ok(body.includes(`assets/images/articles/${image.name}.png`));
+      }
     }
+  }
+});
+
+test("every onsite article has a substantial source-backed body", async () => {
+  for (const article of articles) {
+    const source = await read(`data/articles/${article.slug}.html`);
+    const text = source.replace(/<[^>]*>/g, " ").replace(/&[^;]+;/g, " ").replace(/\s+/g, " ").trim();
+    assert.ok(text.split(/\s+/).length >= 80,
+      `${article.slug}: onsite body contains only ${text.split(/\s+/).length} words`);
   }
 });
 
@@ -104,11 +116,11 @@ test("site search index covers articles, projects, credentials and internal dest
   const searchIndex = context.window.SITE_SEARCH_INDEX;
   assert.ok(Array.isArray(searchIndex));
   assert.ok(searchIndex.some(entry => entry.title === "How to design event forwarding rules that scale"
-    && entry.external && entry.url.startsWith("https://experienceleague.adobe.com/")));
+    && entry.url === "journal/articles/how-to-design-event-forwarding-rules-that-scale/index.html"));
   assert.ok(searchIndex.some(entry => entry.title === "Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale"
-    && entry.external && entry.url.startsWith("https://www.merkle.com/")));
+    && entry.url === "journal/articles/adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html"));
   assert.ok(searchIndex.some(entry => entry.title === "How to govern third-party scripts when a trusted platform becomes the attack vector"
-    && entry.external && entry.url === "https://www.linkedin.com/pulse/how-govern-third-party-scripts-when-trusted-platform-becomes-sainath-ouqzc/"));
+    && entry.url === "journal/articles/how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html"));
   assert.ok(searchIndex.some(entry => entry.title === "Marketo Lead Uploader" && entry.url === "projects.html#marketo-lead-uploader"));
   assert.ok(searchIndex.some(entry => entry.type === "Credentials page"
     && entry.content.includes("Adobe Certified Master - Adobe Analytics Architect")));
@@ -281,81 +293,25 @@ test("home features the newest dated articles from both catalogs", async () => {
   }
 });
 
-test("linked articles appear in chronological order with their covers and original links", async () => {
+test("onsite articles appear in chronological order with dual source and website links", async () => {
   const journal = await read("journal/index.html");
   const cards = journal.match(/<article class="article-card"[\s\S]*?<\/article>/g);
-  const expectedSources = [
-    "how-govern-third-party-scripts-when-trusted-platform-becomes-sainath-ouqzc",
-    "custom-aka-saint-classification-adobe-analytics-sainath-revankar",
-    "adobe-target-cja-reporting-gap-can-surface-days-before-revankar-h7erc",
-    "what-your-best-audience-already-exists-outside-adobe-sainath-revankar-vdyuc",
-    "empty-beacons-arent-data-what-devtools-doesnt-tell-you-revankar-0tnxc",
-    "demystifying-complex-fields-adobe-experience-platform-revankar-qbtzc",
-    "when-campaign-disappears-bringing-lost-attribution-back-revankar-hvshc",
-    "integrating-sa360-data-adobe-analytics-using-sources-sainath-revankar-yuujc",
-    "offer-decisioning-ajo-how-weather-can-power-smarter-offers-revankar-oivac",
-    "adobe-target-aep-web-sdk-understanding-requests-display-revankar-yru2c",
-    "adobe-target-trigger-views-atjs-2x-vs-web-sdk-what-you-revankar-tytqc",
-    "identity-edge-personalization-what-every-aep-should-know-revankar-1xewc",
-    "building-xdm-adobe-experience-platform-from-design-profile-revankar-rxzdc",
-    "week-changed-how-i-think-experience-orchestration-journey-revankar-153hc",
-    "monitoring-validating-events-adobe-experience-sainath-revankar-z08rc",
-    "activating-right-speed-when-use-edge-streaming-batch-adobe-revankar-xrm4c",
-    "adobe-experience-platform-web-sdk-one-click-collect-event-revankar-ievlc",
-    "personalizing-known-users-without-ajo-driving-upsell-adobe-revankar-2fvhc",
-    "driving-smarter-personalization-ajo-ranking-based-sainath-revankar-t3mpc",
-    "from-spreadsheet-story-turning-webinar-attendees-adobe-revankar-uo7pf",
-    "how-implement-adobe-web-sdk-tags-tealium-iq-sainath-revankar-qeeff",
-    "dynamic-datastreams-adobe-experience-platform-smarter-revankar-np7xf",
-    "unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-revankar-wbatc",
-    "from-questions-insights-ai-driven-sql-agents-bring-your-revankar-fd2ic",
-    "unlocking-instant-customer-engagement-real-time-event-revankar-wv2mc",
-    "streaming-meta-marketing-api-data-adobe-experience-aep-revankar-vtqec",
-    "automated-data-health-monitoring-counts-adobe-journey-revankar-dczuc",
-    "secret-weapon-behind-holistic-customer-insights-adobe-revankar-me6fc",
-    "server-side-marketing-migration-embracing-future-digital-revankar-2rk0c",
-    "leveraging-google-search-console-api-strategic-data-sainath-revankar-kpryc",
-    "case-study-server-side-migration-enhanced-website-data-revankar-gdeee",
-    "websdk-vs-without-faster-smarter-more-efficient-sainath-revankar-evjfc",
-    "protecting-e-commerce-platforms-from-bot-traffic-how-b2bb2c-revankar-sijkc",
-    "unlocking-power-customer-insights-adobe-experience-clouds-revankar-hq0bc",
-    "web-scraping-retail-optimization-using-jupyter-adobe-aep-revankar-hcrmc",
-    "harnessing-power-adobe-experience-platform-sink-data-from-revankar-vtnec",
-    "streamlining-personalization-automating-catalog-adobe-revankar-ehitc",
-    "leveraging-summary-data-adobes-customer-journey-sainath-revankar-mejmc",
-    "deploying-demandbase-tealium-iq-comprehensive-guide-api-revankar-lwxgc",
-    "future-proofing-your-data-strategy-migrating-tagging-tealium-sainath-gsjzc",
-    "optimizing-data-integration-coexisting-appmeasurement-revankar-xtqlc",
-    "aep-cdp-sainath-revankar-pbm2c",
-    "adobe-analytics-data-feed-sainath-revankar",
-    "adobe-analytics-plugin-gettimebetweenevents-sainath-revankar",
-    "automate-liftconfidence-calculation-within-adobe-sainath-revankar",
-    "backup-strategy-adobe-launch-aka-data-collection-sainath-revankar",
-    "next-best-action-adobes-journey-orchestration-sainath-revankar",
-    "adobe-target-recommendations-using-apriori-algorithm-sainath-revankar"
-  ];
-  assert.equal(cards.length, articles.length + linkedArticles.length);
+  assert.equal(cards.length, articles.length);
   assert.ok(journal.includes(`<p class="collection-count" id="journal-total">${cards.length} articles in total</p>`));
-  assert.deepEqual(linkedArticles.filter(article => new URL(article.source).hostname === "www.linkedin.com")
-    .map(article => new URL(article.source).pathname.split("/")[2]).sort(), expectedSources.sort());
   const dates = cards.map(card => card.match(/datetime="([^"]+)"/)?.[1] || "");
   assert.deepEqual(dates, [...dates].sort().reverse());
-  for (const article of linkedArticles) {
-    const card = cards.find(item => item.includes(`href="${article.source}"`));
+  for (const article of articles) {
+    const card = cards.find(item => item.includes(`articles/${article.slug}/index.html`));
     assert.ok(card, article.title);
-    if (article.cover === null) {
-      assert.ok(card.includes('<div class="visual" aria-hidden="true"></div>'));
-    } else {
-      assert.ok(card.includes(`src="../assets/images/covers/${article.cover}"`));
-    }
-    if (article.date === null) {
-      assert.ok(card.includes("Publication date unavailable"));
-    } else {
-      assert.ok(card.includes(`datetime="${article.date}"`));
-    }
+    assert.ok(card.includes(`src="../assets/images/covers/${article.cover}"`));
+    assert.ok(card.includes(`datetime="${article.date}"`));
     assert.ok(card.includes(`data-category="${article.filters.join(" ")}"`));
-    assert.ok(card.includes('target="_blank" rel="noopener noreferrer"'));
-    assert.ok(card.includes(`Read on ${article.sourceLabel || "LinkedIn"} ↗`));
+    assert.ok(card.includes("Read on this website →"));
+    assert.ok(card.includes(`href="${article.source}"`));
+    assert.ok(card.includes("Read on this website →</a><br>"));
+    assert.ok(card.includes(article.source.includes("linkedin.com")
+      ? "Original LinkedIn article ↗"
+      : `Read on ${article.sourceLabel || "original source"} ↗`));
   }
 });
 
@@ -394,8 +350,8 @@ test("previously unavailable article details and covers appear in the journal", 
   const journal = await read("journal/index.html");
   const cards = journal.match(/<article class="article-card"[\s\S]*?<\/article>/g);
   for (const [slug, date, cover] of [
-    ["unlocking-instant-customer-engagement-real-time-event-revankar-wv2mc", "2025-09-27", "snowflake-real-time-activation.jpg"],
-    ["adobe-analytics-plugin-gettimebetweenevents-sainath-revankar", "2023-04-02", "get-time-between-events.jpg"]
+    ["unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience", "2025-09-27", "snowflake-real-time-activation.jpg"],
+    ["adobe-analytics-plugin-on-gettimebetweenevents", "2023-04-02", "get-time-between-events.jpg"]
   ]) {
     const card = cards.find(item => item.includes(slug));
     assert.ok(card?.includes(`datetime="${date}"`), slug);
@@ -408,8 +364,8 @@ test("approved credited covers display without cropping", async () => {
   const journal = await read("journal/index.html");
   const cards = journal.match(/<article class="article-card"[\s\S]*?<\/article>/g);
   for (const [slug, cover, credit] of [
-    ["adobe-analytics-data-feed-sainath-revankar", "adobe-analytics-data-feed.jpg", "ipopba"],
-    ["next-best-action-adobes-journey-orchestration-sainath-revankar", "next-best-action.jpg", "Pointillist"],
+    ["adobe-analytics-data-feed", "adobe-analytics-data-feed.jpg", "ipopba"],
+    ["the-next-best-action-with-adobe-s-journey-orchestration", "next-best-action.jpg", "Pointillist"],
     ["adobe-target-recommendations-using-apriori-algorithm-sainath-revankar", "target-apriori-recommendations.jpg", "Google"]
   ]) {
     const card = cards.find(item => item.includes(slug));
@@ -424,9 +380,11 @@ test("projects show matching covers and the Marketo project links", async () => 
   const count = (html.match(/<article class="project"/g) || []).length;
   assert.ok(html.includes(`<p class="collection-count" id="project-total">${count} projects in total</p>`));
   const expected = [
+    ["classification-manager", "classification-manager.jpg"],
     ["marketo-lead-uploader", "marketo-lead-uploader.jpg"],
     ["tags-audit", "tags-audit.jpg"],
     ["cja-intelligence", "cja-intelligence.jpg"],
+    ["adobe-target-360", "target-360.jpg"],
     ["direct-data-insertion", "direct-data-insertion.jpg"],
     ["bulk-data-insertion", "bulk-data-insertion.jpg"]
   ];
@@ -435,10 +393,34 @@ test("projects show matching covers and the Marketo project links", async () => 
     assert.ok(card?.includes(`src="assets/images/covers/${cover}"`), id);
     if (id === "marketo-lead-uploader") {
       assert.ok(card.includes('href="https://marketo-lead-uploader-api.onrender.com/"'));
+      assert.ok(card.includes('href="journal/articles/marketo-lead-uploader/index.html"'));
       assert.ok(card.includes('href="https://www.linkedin.com/pulse/when-campaign-disappears-bringing-lost-attribution-back-revankar-hvshc/"'));
+      assert.ok(card.includes("Original LinkedIn article"));
       assert.ok(card.includes("does not automatically recreate historical touchpoints"));
     }
+    if (id === "tags-audit") {
+      assert.ok(card.includes('href="https://adobe-tags-audit.onrender.com/"'));
+      assert.ok(card.includes('href="https://www.linkedin.com/pulse/tags-audit-seeing-your-adobe-estate-glance-sainath-revankar-pba8c/"'));
+      assert.ok(card.includes("Original LinkedIn article ↗"));
+    }
   }
+  const classificationCard = html.match(/<article class="project" id="classification-manager">([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(classificationCard?.includes('href="https://adobe-analytics-classification-manager.onrender.com/"'));
+  assert.ok(classificationCard?.includes('href="journal/articles/classification-manager/index.html"'));
+  assert.ok(classificationCard?.includes('href="https://www.linkedin.com/pulse/saint-era-over-classification-challenge-isnt-building-revankar-f5pmc/"'));
+  const classificationArticle = await read("journal/articles/classification-manager/index.html");
+  const classificationFigures = classificationArticle.match(/assets\/images\/articles\/classification-manager[^"]+\.png/g) || [];
+  assert.ok(classificationFigures.length >= 17);
+  const marketoArticle = await read("journal/articles/marketo-lead-uploader/index.html");
+  const marketoFigures = marketoArticle.match(/assets\/images\/articles\/marketo-lead-uploader[^"]+\.png/g) || [];
+  assert.ok(marketoFigures.length >= 9);
+  const targetCard = html.match(/<article class="project" id="adobe-target-360">([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(targetCard?.includes('href="https://adobe-target-360.onrender.com/"'));
+  assert.ok(targetCard?.includes('href="journal/articles/target-360/index.html"'));
+  assert.ok(targetCard?.includes('href="https://www.linkedin.com/pulse/target-360-your-command-center-adobe-sainath-revankar-gyrcc/"'));
+  const targetArticle = await read("journal/articles/target-360/index.html");
+  const targetFigures = targetArticle.match(/assets\/images\/articles\/target-360[^"]+\.png/g) || [];
+  assert.ok(targetFigures.length >= 16);
   assert.ok(html.includes('src="assets/images/covers/analytics-audit.jpg"'));
 });
 
@@ -523,7 +505,8 @@ test("journal and project search, topic filters and pagination work with the pub
   }));
   const projects = [
     "Adobe Analytics Classification Manager", "Marketo Lead Uploader", "Tags Audit",
-    "CJA Intelligence", "Direct Data Insertion", "Bulk Data Insertion", "Adobe Analytics Audit Tool"
+    "CJA Intelligence", "AEP Intelligence", "Adobe Target 360", "Direct Data Insertion",
+    "Bulk Data Insertion", "Adobe Analytics Audit Tool"
   ].map(title => element({ dataset: {}, textContent: title, hidden: false }));
   const createPagination = () => ({
     hidden: true, children: [],
@@ -566,9 +549,9 @@ test("journal and project search, topic filters and pagination work with the pub
   });
   const visible = collection => collection.filter(card => !card.hidden).length;
   assert.equal(journalTotal.textContent, `${articles.length + linkedArticles.length} articles in total`);
-  assert.equal(projectTotal.textContent, "7 projects in total");
+  assert.equal(projectTotal.textContent, `${projects.length} projects in total`);
   assert.equal(visible(cards), 6);
-  assert.equal(journalPagination.children.length, 11);
+  assert.equal(journalPagination.children.length, Math.ceil(cards.length / 6) + 2);
   journalPagination.children.find(button => button.textContent === "2").click();
   assert.equal(visible(cards), 6);
   assert.equal(journalResults.textContent, `Showing 7–12 of ${articles.length + linkedArticles.length} articles`);
@@ -580,7 +563,7 @@ test("journal and project search, topic filters and pagination work with the pub
   assert.equal(visible(cards), 6);
   search.value = "Classification";
   search.input();
-  assert.equal(visible(cards), 1);
+  assert.equal(visible(cards), 2);
   filters[3].click();
   assert.equal(visible(cards), 1);
   assert.equal(journalEmpty.hidden, true);
@@ -592,7 +575,8 @@ test("journal and project search, topic filters and pagination work with the pub
   assert.equal(visible(cards), 0);
   assert.equal(journalEmpty.hidden, false);
   assert.equal(journalTotal.textContent, `${articles.length + linkedArticles.length} articles in total`);
-  search.value = "Identity, Edge, and Personalization";
+  filters[0].click();
+  search.value = "unified practitioner workspace";
   search.input();
   assert.equal(visible(cards), 1);
   assert.equal(journalEmpty.hidden, true);
@@ -603,7 +587,7 @@ test("journal and project search, topic filters and pagination work with the pub
   assert.equal(visible(projects), 6);
   assert.equal(projectPagination.children.length, 4);
   projectPagination.children.find(button => button.textContent === "2").click();
-  assert.equal(visible(projects), 1);
+  assert.equal(visible(projects), 3);
   projectSearch.value = "Classification Manager";
   projectSearch.input();
   assert.equal(visible(projects), 1);

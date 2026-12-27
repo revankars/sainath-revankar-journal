@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target | The Sainath Revankar Journal</title>
+<meta name="description" content="Explore known-user personalization and upsell scenarios using Adobe Experience Platform and Adobe Target."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/">
+<meta property="og:type" content="article"><meta property="og:title" content="Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target">
+<meta property="og:description" content="Explore known-user personalization and upsell scenarios using Adobe Experience Platform and Adobe Target."><meta property="article:published_time" content="2026-02-08">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target"><meta name="twitter:description" content="Explore known-user personalization and upsell scenarios using Adobe Experience Platform and Adobe Target.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target","description":"Explore known-user personalization and upsell scenarios using Adobe Experience Platform and Adobe Target.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2026-02-08","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/","isBasedOn":"https://www.linkedin.com/pulse/personalizing-known-users-without-ajo-driving-upsell-adobe-revankar-2fvhc/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Adobe Target &amp; AEP</div>
+<h1>Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target</h1><p>Explore known-user personalization and upsell scenarios using Adobe Experience Platform and Adobe Target.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2026-02-08">February 8, 2026</time> · <span data-reading-time>6 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/personalizing-known-users-without-ajo-driving-upsell-adobe-revankar-2fvhc/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>Explore known-user personalization and upsell scenarios using Adobe Experience Platform and Adobe Target.</em></p>
+<p>In my recent blogs— Driving Smarter Personalization in AJO with Ranking-Based Decisioning and Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer —I focused on how personalization has evolved beyond static rules and simple token replacements.</p>
+<p>Personalization today is no longer defined by what content you show—it’s defined by how intelligently you decide when , where , and to whom that content is shown.</p>
+<p>Modern customers interact across multiple touchpoints—websites, mobile apps, support channels, and marketing campaigns. Each interaction generates valuable signals. The real challenge is not data collection, but turning that data into meaningful decisions in real time .</p>
+<p>This is where many organizations pause.</p>
+<p>The Reality Many Teams Face - In conversations with clients, I often hear a familiar story: “We know Adobe Journey Optimizer is the long-term goal—but we’re not there yet.”</p>
+<p>There are several reasons for this:</p>
+<ul><li>Budget constraints that require prioritizing foundational capabilities first</li><li>Phased Adobe rollouts , where AEP and RTCDP come before orchestration</li><li>Internal readiness challenges , such as operating model changes or content maturity</li></ul>
+<p>And this is completely normal.</p>
+<p>However, a common misconception follows:</p>
+<p>“Without AJO, we can’t really do personalization.”</p>
+<p>That assumption couldn’t be further from the truth.</p>
+<p>Known-user personalization happens when you can confidently identify a user and link their behavior with their profile and purchase history.</p>
+<p>This typically means:</p>
+<ul><li>The user has logged in</li><li>Or you have a deterministic identifier (email, customer ID, loyalty ID)</li></ul>
+<p>Once identified, you can:</p>
+<ul><li>Tailor content</li><li>Recommend relevant products</li><li>Highlight loyalty benefits</li><li>Drive upsell and cross-sell</li></ul>
+<p>All without orchestrating a full journey .</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-01.png" alt="Tailored Experience" width="744" height="313" loading="lazy"><figcaption>Tailored Experience</figcaption></figure>
+<p>With stitched profile data, teams commonly implement:</p>
+<p>1. Content Personalization - Display tailored content based on profile attributes. Example: Show a personalized homepage hero based on the user’s past purchases or browsing category.</p>
+<p>2. Upsell and Cross-Sell - Use purchase history to recommend complementary or higher-value products. Example: If a user previously booked a hiking trip, recommend premium gear or guided adventure add-ons.</p>
+<p>3. Loyalty Program Personalization - Surface benefits dynamically based on customer value. Example: Gold-tier users see exclusive offers or early-access banners, while standard users see upgrade incentives.</p>
+<p>Let’s assume the WKND brand has user data spread across multiple systems. This is a very realistic enterprise setup.</p>
+<p>User data falls into two broad categories:</p>
+<ul><li>Behavioral Data - Captures real-time interactions like Page views, clicks, navigation, login status.</li><li>Transactional Data - Captures completed business records like Purchases, order history, profile attributes.</li></ul>
+<p>Today’s digital experiences are powered by multiple systems, each designed for a specific role. Adobe Experience Manager (AEM) serves as the content hub—managing adventure listings, bookings, and user logins while capturing behavioral data such as page views, navigation patterns, and basic user identifiers.</p>
+<p>Alongside AEM, other backend systems act as systems of record for customers. These platforms store richer, transactional data, including full customer profiles, contact details, purchase history, and personal preferences.</p>
+<p>Individually, each system delivers value. But when they operate in isolation, critical context is lost.</p>
+<p>That’s where Adobe Experience Platform comes in—connecting these data sources to create a unified, actionable view of the customer.</p>
+<p>AEP acts as the unification layer , allowing you to:</p>
+<ul><li>Collect data from multiple systems</li><li>Standardize it using XDM</li><li>Resolve identities</li><li>Build real-time profiles</li><li>Activate audiences downstream</li></ul>
+<p>Once profiles are stitched, Adobe Target becomes the execution engine for personalization.</p>
+<p>The flow looks like this:</p>
+<ol><li>User Login Capture - Adobe Experience Manager (AEM) enhances the WKND site login by storing the authenticated user ID in the browser’s session storage.</li><li>Data Ingestion - Transactional systems send customer profile and purchase data into Adobe Experience Platform (AEP).</li><li>Identity Stitching - AEP resolves identities across data sources and stitches them into a unified Real-Time Customer Profile.</li><li>Audience Creation - Audiences are built and managed within AEP and Real-Time CDP based on behavioral and transactional signals.</li><li>Audience Activation - Defined audiences are activated and shared with Adobe Target.</li><li>Personalized Experience Delivery - Adobe Target uses these audiences to deliver personalized content and experiences on web pages.</li></ol>
+<h3 id="section-1">Step 1: Configure Adobe Experience Platform</h3>
+<h3 id="section-2">a. Create an Identity Namespace</h3>
+<ul><li>Create a custom namespace for the WKND user ID</li><li>Example: wkndUserId</li></ul>
+<p>This becomes the key for identity stitching.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-02.png" alt="Namespace" width="1111" height="240" loading="lazy"><figcaption>Namespace</figcaption></figure>
+<h3 id="section-3">b. Create XDM Schemas</h3>
+<p>Create two schemas:</p>
+<ul><li>Behavioral Schema - Web interactions, Login events, Page views, etc...</li><li>Transactional Schema - Purchase history, Order value, Loyalty tier, Preferences, etc</li></ul>
+<p>Using separate schemas keeps ingestion clean and scalable.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-03.png" alt="Schema" width="1215" height="270" loading="lazy"><figcaption>Schema</figcaption></figure>
+<h3 id="section-4">c. Create Datasets</h3>
+<ul><li>One dataset for behavioral events</li><li>One dataset for transactional data</li></ul>
+<p>Both datasets must be enabled for Profile .</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-04.png" alt="Datasets" width="744" height="173" loading="lazy"><figcaption>Datasets</figcaption></figure>
+<h3 id="section-5">d. Configure a Datastream</h3>
+<p>The datastream connects:</p>
+<ul><li>AEM (via Web SDK)</li><li>Adobe Target</li><li>Adobe Experience Platform</li></ul>
+<p>This ensures real-time data collection and activation</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-05.png" alt="DataStream" width="860" height="411" loading="lazy"><figcaption>DataStream</figcaption></figure>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-06.png" alt="AEP service" width="951" height="635" loading="lazy"><figcaption>AEP service</figcaption></figure>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-07.png" alt="AT service" width="823" height="428" loading="lazy"><figcaption>AT service</figcaption></figure>
+<h3 id="section-6">e. Configure Tags</h3>
+<p>Use Adobe Tags to:</p>
+<ul><li>Deploy Web SDK</li><li>Capture login events</li><li>Pass the wkndUserId into AEP</li></ul>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-08.png" alt="Dataelement" width="1167" height="589" loading="lazy"><figcaption>Dataelement</figcaption></figure>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-09.png" alt="Update Variable" width="744" height="279" loading="lazy"><figcaption>Update Variable</figcaption></figure>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-10.png" alt="Rule" width="1177" height="618" loading="lazy"><figcaption>Rule</figcaption></figure>
+<h3 id="section-7">f. Set Up Merge Policy</h3>
+<p>Define how profiles are stitched:</p>
+<ul><li>Prioritize authenticated user identifiers</li><li>Ensure transactional data enriches behavioral profiles</li></ul>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-11.png" alt="Merge policy" width="494" height="479" loading="lazy"><figcaption>Merge policy</figcaption></figure>
+<h3 id="section-8">g. Configure Adobe Target (V2) Destination</h3>
+<p>Enable the Adobe Target Destination to allow audience sharing.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-12.png" alt="Destination" width="744" height="118" loading="lazy"><figcaption>Destination</figcaption></figure>
+<h3 id="section-9">a. Verify Behavioral Data</h3>
+<p>Ensure:</p>
+<ul><li>Events are flowing into AEP</li><li>Profiles are being created</li></ul>
+<h3 id="section-10">b. Ingest Transactional Data</h3>
+<ul><li>Bring in purchase history and profile attributes from backend systems.</li></ul>
+<h3 id="section-11">c. Verify Identity Stitching</h3>
+<p>Confirm:</p>
+<ul><li>Behavioral and transactional data appear on the same profile</li><li>wkndUserId is resolving correctly</li></ul>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-13.png" alt="Profile" width="736" height="400" loading="lazy"><figcaption>Profile</figcaption></figure>
+<p>d. Create Audiences - This includes users who have purchased an product containing ski events. The audience is filtered to those with at least one event where the Login Status = authenticated , and the event occurred within the last 10 minutes .</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-14.png" alt="Audience" width="744" height="382" loading="lazy"><figcaption>Audience</figcaption></figure>
+<h3 id="section-12">e. Activate Audiences to Adobe Target</h3>
+<p>Push these audiences to Target for real-time decisioning.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-15.png" alt="Destination" width="614" height="342" loading="lazy"><figcaption>Destination</figcaption></figure>
+<h3 id="section-13">Step 3: Personalize with Adobe Target</h3>
+<h3 id="section-14">a. Verify Audiences and Offers</h3>
+<p>Ensure audiences are visible in Target and mapped correctly.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-16.png" alt="Audience in AT" width="867" height="327" loading="lazy"><figcaption>Audience in AT</figcaption></figure>
+<h3 id="section-15">b. Create Target Activities</h3>
+<p>Use:</p>
+<ul><li>A/B or Experience Targeting (XT)</li><li>Offers mapped to specific audiences</li></ul>
+<p>Example: Show an upsell banner only to users who previously booked a basic adventure package.</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-17.png" alt="Activity in AT" width="744" height="368" loading="lazy"><figcaption>Activity in AT</figcaption></figure>
+<h3 id="section-16">Step 4: Validate on the Website</h3>
+<ul><li>Log in as a known user</li><li>Confirm personalized content loads</li></ul>
+<p>Verify experience changes based on purchase history</p>
+<figure><img src="../../../assets/images/articles/personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a-source-18.png" alt="Experience is rendered" width="744" height="386" loading="lazy"><figcaption>Experience is rendered</figcaption></figure>
+<p>This setup allows you to:</p>
+<ul><li>Deliver real-time personalization</li><li>Use first-party data</li><li>Support upsell and cross-sell</li><li>Scale across web experiences</li></ul>
+<p>All without orchestrated journeys .</p>
+<p>When the organization is ready, Adobe Journey Optimizer can be layered on top —using the same profiles, schemas, and audiences.</p>
+<p>Personalization doesn’t start with journeys—it starts with trusted data and smart decisions .</p>
+<p>With Adobe Experience Platform, RTCDP, and Adobe Target , teams can:</p>
+<ul><li>Personalize for known users</li><li>Drive revenue through upsell and cross-sell</li><li>Prove value early</li><li>Build a strong foundation for future AJO adoption</li></ul>
+<p>If you’re waiting on AJO approval, this architecture ensures you’re not waiting to personalize .</p>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fpersonalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fpersonalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html"><span>Previous article</span><strong>Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge</strong></a><a href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html"><span>Next article</span><strong>Driving Smarter Personalization in AJO with Ranking-Based Decisioning</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../classification-manager/index.html">The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../demystifying-complex-fields-in-adobe-experience-platform-query-service/index.html">Demystifying Complex Fields in Adobe Experience Platform Query Service →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/index.html">Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/index.html">Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html">From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer →</a></p>
+<p><a class="text-link" href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html">How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ →</a></p>
+<p><a class="text-link" href="../dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/index.html">Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/index.html">Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-data-feed/index.html">Adobe Analytics - Data Feed! →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">Step 1: Configure Adobe Experience Platform</a>
+<a class="h3" href="#section-2">a. Create an Identity Namespace</a>
+<a class="h3" href="#section-3">b. Create XDM Schemas</a>
+<a class="h3" href="#section-4">c. Create Datasets</a>
+<a class="h3" href="#section-5">d. Configure a Datastream</a>
+<a class="h3" href="#section-6">e. Configure Tags</a>
+<a class="h3" href="#section-7">f. Set Up Merge Policy</a>
+<a class="h3" href="#section-8">g. Configure Adobe Target (V2) Destination</a>
+<a class="h3" href="#section-9">a. Verify Behavioral Data</a>
+<a class="h3" href="#section-10">b. Ingest Transactional Data</a>
+<a class="h3" href="#section-11">c. Verify Identity Stitching</a>
+<a class="h3" href="#section-12">e. Activate Audiences to Adobe Target</a>
+<a class="h3" href="#section-13">Step 3: Personalize with Adobe Target</a>
+<a class="h3" href="#section-14">a. Verify Audiences and Offers</a>
+<a class="h3" href="#section-15">b. Create Target Activities</a>
+<a class="h3" href="#section-16">Step 4: Validate on the Website</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

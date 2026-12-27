@@ -1,5 +1,243 @@
 [
   {
+    "article": "direct-data-insertion",
+    "name": "direct-data-insertion-01",
+    "after": "The GET workflow",
+    "caption": "The GET workflow",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEHmUFEDH2LHA/article-inline_image-shrink_400_744/B56aEjlv1THIAM-/0/1791598460975?e=2147483647&v=beta&t=qR3TwDCg3TeKaGeAgfuzLSLA0lVCq4JXyHKC4Dglmqc"
+  },
+  {
+    "article": "direct-data-insertion",
+    "name": "direct-data-insertion-02",
+    "after": "the tracking server, report suite ID, and data parameters",
+    "caption": "The tracking server, report suite ID, and data parameters",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEEl9fulOZdSg/article-inline_image-shrink_1000_1488/B56aEjl5zhGcAI-/0/1791598502089?e=2147483647&v=beta&t=Jvc3eTWfct1pAZLCKkUGikNmRu5ZBT4RuNEhvt0UtGk"
+  },
+  {
+    "article": "direct-data-insertion",
+    "name": "direct-data-insertion-03",
+    "after": "The Edge Network workflow showing the datastream ID, ECID, page details, and Analytics variables",
+    "caption": "The Edge Network workflow showing the datastream ID, ECID, page details, and Analytics variables",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEPn4Py9fhjKw/article-inline_image-shrink_1000_1488/B56aEjm9Q1IsAI-/0/1791598778321?e=2147483647&v=beta&t=dLkYUiIN_9h7CqhzZjpV0u83zHbZ3malBSoHN9N3BeM"
+  },
+  {
+    "article": "direct-data-insertion",
+    "name": "direct-data-insertion-04",
+    "after": "The GET curl command",
+    "caption": "The GET curl command",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEV7cw9bYYOvg/article-inline_image-shrink_1000_1488/B56aEjnKyjJQAI-/0/1791598833498?e=2147483647&v=beta&t=qG07HkfSomIfqW92rSXvbkQr1tzvG9wnTGffTAV9-Gw"
+  },
+  {
+    "article": "direct-data-insertion",
+    "name": "direct-data-insertion-05",
+    "after": "The GET request response showing the HTTP status, response headers, and response body",
+    "caption": "The GET request response showing the HTTP status, response headers, and response body",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQH0Ab-fB-B5wg/article-inline_image-shrink_1500_2232/B56aEjnONgG0AQ-/0/1791598847649?e=2147483647&v=beta&t=p0MgXfZ-r1k5tOQs5SZX8XwH1U2tAL6va_FF7QhyM2w"
+  },
+  {
+    "article": "direct-data-insertion",
+    "name": "direct-data-insertion-06",
+    "after": "The event body for WebSDK",
+    "caption": "The event body for WebSDK",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEwSt85LVi8pw/article-inline_image-shrink_1000_1488/B56aEjorgaKIAI-/0/1791599229902?e=2147483647&v=beta&t=lG-YcHEo9QyX7pqaVB1N1qhuraK_kgqji-gLgpT26xQ"
+  },
+  {
+    "article": "direct-data-insertion",
+    "name": "direct-data-insertion-07",
+    "after": "The WebSDK request response showing the HTTP status, response headers, and response body",
+    "caption": "The WebSDK request response showing the HTTP status, response headers, and response body",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEwnnDWCH2PaA/article-inline_image-shrink_1000_1488/B56aEjo2wXKYAI-/0/1791599275979?e=2147483647&v=beta&t=9U9MxKReq4Trn9b7gY241Nrsf_P4-Ze2-u7SrcU-pZs"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-01",
+    "after": "Audit Overview showing the inventory summary cards",
+    "caption": "Audit Overview showing the inventory summary cards",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQELoknsUPSacQ/article-inline_image-shrink_1000_1488/B56aGZlNHMHgAI-/0/1793578030497?e=2147483647&v=beta&t=IVY9Ul1PS7Zm_CjCtEORLBv91ngaNAPr5mQbJMCQ2SE"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-02",
+    "after": "Health Report showing the overall score and rule-based checks",
+    "caption": "Health Report showing the overall score and rule-based checks",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQH-2rXfc92PcQ/article-inline_image-shrink_1000_1488/B56aGZlSSMIUAM-/0/1793578051602?e=2147483647&v=beta&t=AczdBdhtEXLJC43FDPe2EqByoPKVCynJ7rZEomDQfOU"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-03",
+    "after": "Component Ownership and Stewardship coverage by component type",
+    "caption": "Component Ownership and Stewardship coverage by component type",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQHitg4YAUHX7A/article-inline_image-shrink_1000_1488/B56aGZlWsaI4AI-/0/1793578069699?e=2147483647&v=beta&t=MpdtvmAF0jWJS3aZY4TD7FYg-3isIP9tUjAZ5IKmMDs"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-04",
+    "after": "Impact Analysis showing the deletion safety summary",
+    "caption": "Impact Analysis showing the deletion safety summary",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQGullnN_qkvwQ/article-inline_image-shrink_1000_1488/B56aGZldBFKMAM-/0/1793578095473?e=2147483647&v=beta&t=v55tXv9B0TGpH9YNDp5oRbeBvpoFOXBpYgSJ9UkINMM"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-05",
+    "after": "Usage Statistics overview for a selected project",
+    "caption": "Usage Statistics overview for a selected project",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQHZ4m2lOUD4oA/article-inline_image-shrink_1000_1488/B56aGZljE5KMAI-/0/1793578120622?e=2147483647&v=beta&t=_0zItfMQXFA-1PV51_2bZNUYXsdf-5DUG9Zx4W2GzrA"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-06",
+    "after": "Project-level component reference table",
+    "caption": "Project-level component reference table",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQE1iOqjEzBzGA/article-inline_image-shrink_1000_1488/B56aGZlo6LJYAI-/0/1793578144251?e=2147483647&v=beta&t=_4vumdY0vS1Hu85RwdvYZyfEIeFwhwxblWy_wG35Z6w"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-07",
+    "after": "Report Suite Comparison setup",
+    "caption": "Report Suite Comparison setup",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQHS_tNRyqOMBQ/article-inline_image-shrink_1000_1488/B56aGZlu1CGgAI-/0/1793578168625?e=2147483647&v=beta&t=GRZcUzee1w1cneeOZe_jrK99egqbzP-QRnF7lQXH85M"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-08",
+    "after": "Report Suite Comparison results",
+    "caption": "Report Suite Comparison results",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEf6LmsfTwk3A/article-inline_image-shrink_1000_1488/B56aGZlydZHQAI-/0/1793578183366?e=2147483647&v=beta&t=B7hCCNpZy3MeM9zc35vtYcVZPeC0P5Rb1FbnVUoGyis"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-09",
+    "after": "Download Results options for JSON, Excel, and Word",
+    "caption": "Download Results options for JSON, Excel, and Word",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEV8hVIomVtYg/article-inline_image-shrink_1000_1488/B56aGZmALiKAAI-/0/1793578239660?e=2147483647&v=beta&t=WcJoPj5BgHuu3MtuLfI9cNBxBdGio3XTpgrv2FpuLTk"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-10",
+    "after": "Enter Your Credentials form with the permissions disclaimer",
+    "caption": "Enter Your Credentials form with the permissions disclaimer",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQE5oPKiRKTdTA/article-inline_image-shrink_400_744/B56aGZmGxRK8AM-/0/1793578267370?e=2147483647&v=beta&t=Zbe44gZCm1hvOxJHAjr2diaOxf3sQxWQAxyDMPij1A8"
+  },
+  {
+    "article": "analytics-audit",
+    "name": "analytics-audit-11",
+    "after": "Processing Audit progress indicator and status log",
+    "caption": "Processing Audit progress indicator and status log",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQF5ULIPpo3QnA/article-inline_image-shrink_1000_1488/B56aGZmLX0IwAI-/0/1793578285533?e=2147483647&v=beta&t=WMSaNIwpBevSf9LOQlRmOpx_yxLYXqFozq4LJYYcIAM"
+  },
+  {
+    "article": "bulk-data-insertion",
+    "name": "bulk-data-insertion-01",
+    "after": "Step 1: Authenticate — Generate an access token from your OAuth credentials.",
+    "caption": "Token Generation",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQFwduQA0_bQOw/article-inline_image-shrink_1000_1488/B56aESdVEOHQAI-/0/1791311042082?e=2147483647&v=beta&t=FaJT7BNEKquG-_5UXKE7_RXUFuZ9Mlq8wYC3di3VX_I"
+  },
+  {
+    "article": "bulk-data-insertion",
+    "name": "bulk-data-insertion-02",
+    "after": "Step 2–3: Configure and Select — Set your report suite ID and visitor group, then drag or select your CSV file.",
+    "caption": "API Configuration",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQFjOJLHvru1yA/article-inline_image-shrink_1000_1488/B56aESdpSrKoAI-/0/1791311125143?e=2147483647&v=beta&t=yQ_sYt2m0lsG2zeQTVIFnf889nsqTkMRisnUM2vBrUU"
+  },
+  {
+    "article": "bulk-data-insertion",
+    "name": "bulk-data-insertion-03",
+    "after": "Step 4–5: Validate Locally and with Adobe — The app validates your file locally, compresses it, and shows compression ratio.",
+    "caption": "Valid file",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEi-y8MIP2rGA/article-inline_image-shrink_1000_1488/B56aESd_IiHIAM-/0/1791311215021?e=2147483647&v=beta&t=oQd6IPpySzHfmaQp5vX0tPvwHaCvmYIDtyX7tBnoZag"
+  },
+  {
+    "article": "bulk-data-insertion",
+    "name": "bulk-data-insertion-04",
+    "after": "What Happens When Validation Fails — If your CSV has missing required fields, Adobe rejects it before you waste an upload attempt.",
+    "caption": "Incorrect File",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQFmObGr8YIPHA/article-inline_image-shrink_400_744/B56aEShRh9J4AM-/0/1791312075399?e=2147483647&v=beta&t=MC4gy65rYAab_jtUeEJkXRoluHmofuHbzgwZUMol95k"
+  },
+  {
+    "article": "bulk-data-insertion",
+    "name": "bulk-data-insertion-05",
+    "after": "Adobe’s validation endpoint confirms the format is correct before upload.",
+    "caption": "File Validation",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQF_9jl1FDISHA/article-inline_image-shrink_1000_1488/B56aESeKl7IsAI-/0/1791311261321?e=2147483647&v=beta&t=RRDhltVAG85OYTuIwi5E0TMpJCcrLn9YSHPe9Z_fc7A"
+  },
+  {
+    "article": "bulk-data-insertion",
+    "name": "bulk-data-insertion-06",
+    "after": "Step 6–8: Upload and Review Receipt — After passing all checks, the file uploads and you immediately see Adobe’s receipt.",
+    "caption": "Upload Status",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEicoOP0tuvwg/article-inline_image-shrink_1000_1488/B56aESfmcaHEAM-/0/1791311637291?e=2147483647&v=beta&t=6xJ42ozTtupCCF-Dxgq3BVkPPDv63YIXxZ-H53Yhc4E"
+  },
+  {
+    "article": "bulk-data-insertion",
+    "name": "bulk-data-insertion-07",
+    "after": "Step 9: Monitor — The app displays a processing timeline.",
+    "caption": "Check Status",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQHfkUJS9lxTrQ/article-inline_image-shrink_1000_1488/B56aESfyG0KsAQ-/0/1791311685388?e=2147483647&v=beta&t=MfiKyyz_NTIjsb6S3d_r7LSTvWluqZ3n9X4LZKje5N0"
+  },
+  {
+    "article": "bulk-data-insertion",
+    "name": "bulk-data-insertion-08",
+    "after": "Here is the file that was uploaded through the Bulk Insertion App",
+    "caption": "Bulk Insertion File",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQHKMn9Wp9946g/article-inline_image-shrink_400_744/B56aESl.vYIEAQ-/0/1791313309131?e=2147483647&v=beta&t=YtmTyiLmff4HCxJDeUob5M4ltscvz1ulrGwk4XdKPwo"
+  },
+  {
+    "article": "bulk-data-insertion",
+    "name": "bulk-data-insertion-09",
+    "after": "Viewing the Bulk Insertion App results in Adobe Analytics Workspace",
+    "caption": "Adobe Analytics Workspace of Bulk Insertion API",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQEfT14e1u4XUw/article-inline_image-shrink_400_744/B56aESkvvHGgAM-/0/1791312986258?e=2147483647&v=beta&t=VPPJk5Fd2UZ-xtiblg0nwAUg3Ddzd_IcLAiDho_EXAI"
+  },
+  {
+    "article": "tags-audit",
+    "name": "tags-audit-01",
+    "after": "From that snapshot, the dashboard gives you several views:",
+    "caption": "Tags Audit review views",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQFJfilRkGTIFQ/article-inline_image-shrink_400_744/B56aGyCG4BKoAM-/0/1793988260332?e=2147483647&v=beta&t=vuH5PEajgf-ebaKJhC0e87EHgYY65N5xADC31tLToXg"
+  },
+  {
+    "article": "tags-audit",
+    "name": "tags-audit-02",
+    "after": "Review queue collects failed builds, libraries that need a build, disabled resources, and scan errors into one list, so the items that need attention are easy to find.",
+    "caption": "Audit Findings",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQGJ8k3F1DDAPA/article-inline_image-shrink_400_744/B56aGyCSICIsAQ-/0/1793988306062?e=2147483647&v=beta&t=XhlLvb4UEbJN1A_V37kau9H-SEZ71pCmf5-068zVJ8I"
+  },
+  {
+    "article": "tags-audit",
+    "name": "tags-audit-03",
+    "after": "Health report scores your configuration readiness from 0 to 100 using 11 indicators, such as snapshot freshness, rule activation, production publication, and settings JSON integrity.",
+    "caption": "Health Report",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQFcuxrxMM_umg/article-inline_image-shrink_1000_1488/B56aGyCdNSIUAI-/0/1793988351534?e=2147483647&v=beta&t=Q2R3MsQ6Uw15KttVz1ZKP_BaEHr7OT01dNWvrARkwwI"
+  },
+  {
+    "article": "tags-audit",
+    "name": "tags-audit-04",
+    "after": "Compare resources places two rules or two data elements side by side and lists every added, removed, and changed field.",
+    "caption": "Resources compare",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQG5gqJvX-jmPg/article-inline_image-shrink_1000_1488/B56aGyCmMOKkAQ-/0/1793988388350?e=2147483647&v=beta&t=T41dRgtOHLfT8obE-iQE4C8trcBjcEIAQ9Wdjr_f0XM"
+  },
+  {
+    "article": "tags-audit",
+    "name": "tags-audit-05",
+    "after": "Property explorer and resource inspector let you drill from a property into its counts, environments, and the full JSON for any resource.",
+    "caption": "Property explorer and resource inspector",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQGXKGCXYygN_Q/article-inline_image-shrink_400_744/B56aGyCtNJHUAQ-/0/1793988416980?e=2147483647&v=beta&t=IjLQa0gvcxq92hpezCbxscdXMJOjCd0EZX1qldGJhG8"
+  },
+  {
+    "article": "tags-audit",
+    "name": "tags-audit-06",
+    "after": "You can export the results as JSON or as an Excel workbook with summary, resource, detail, and warning sheets.",
+    "caption": "Resource Inventory",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQH3ayDI9yBdiw/article-inline_image-shrink_400_744/B56aGyC7MMKAAM-/0/1793988474181?e=2147483647&v=beta&t=Dd7LD0DKvTjikwancwhKAiKIrsqje1oWfKbkLYDe7yc"
+  },
+  {
+    "article": "tags-audit",
+    "name": "tags-audit-07",
+    "after": "Creating a library does not attach it, build it, or publish it.",
+    "caption": "Libraries",
+    "url": "https://media.licdn.com/dms/image/v2/D5612AQF46iwIW1g4gw/article-inline_image-shrink_400_744/B56aGyDe72G4AM-/0/1793988620860?e=2147483647&v=beta&t=-ziqc2q-SFbgnmDL92XUzIFAujjdgHiVikzcwFulf9w"
+  },
+  {
     "name": "product-merchandising-values",
     "after": "A merchandising eVar allows us to associate an eVar value with an individual product rather than simply attributing the value at the visitor or conversion level.",
     "caption": "Product - Merchandising eVar value",

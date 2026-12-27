@@ -1,0 +1,88 @@
+<p><em>Recovering missing campaign data, enriching existing Marketo lead records, and closing the attribution gap with a lightweight utility to improve marketing measurement with Marketo Measure.</em></p>
+<p>Imagine this scenario.</p>
+<p>Your marketing team launches a paid campaign promoting an upcoming webinar. The campaign is performing well. Someone clicks an ad, lands on your website, and arrives with the following URL:</p>
+<p>https://yourwebsite.com/?utm_source=linkedin&amp;utm_medium=paid_social&amp;utm_campaign=spring_webinar</p>
+<p>The visitor explores your website, reads a few articles, navigates to another page, and eventually fills out a Marketo form.</p>
+<p>A new lead is created in Marketo.</p>
+<p>Everyone is happy. The conversion has been captured, the lead is available to sales, and the campaign has generated another prospect.</p>
+<p>But there is a problem.</p>
+<p>When you look at the lead record, the original campaign information is missing.</p>
+<p>Where did the visitor come from? Which campaign influenced the conversion? Was it LinkedIn, Google, an email campaign, or an organic search?</p>
+<p>The information was available when the visitor first landed on your website, but somewhere along the journey, it disappeared.</p>
+<p>This is one of those marketing technology problems that often goes unnoticed until someone starts investigating attribution reports.</p>
+<p>It can happen for several reasons:</p>
+<ul><li>The visitor navigates across multiple pages before submitting a form.</li><li>UTM parameters are not persisted throughout the browsing session.</li><li>The form is embedded on a page that does not retain the original campaign context.</li><li>URL redirects or navigation remove the original query parameters.</li><li>The website and marketing automation platform do not consistently share campaign context.</li></ul>
+<p>The result is the same: the conversion is recorded, but the marketing journey behind it is incomplete.</p>
+<p>And that missing information has a downstream impact.</p>
+<p>Marketo Measure relies on the available marketing touchpoints and configured attribution data to help marketers understand which campaigns influence pipeline and revenue. When campaign information is missing or incorrect, the reporting picture can become incomplete.</p>
+<p>The campaign may have done its job, but the reporting system may never give it the credit it deserves.</p>
+<p>I built the Marketo Lead Uploader to address this particular challenge.</p>
+<p>The idea is simple: what if we could recover campaign information from another trusted data source and safely update the corresponding existing Marketo lead records?</p>
+<p>Instead of manually updating records or running an unrestricted bulk import, this utility provides a controlled workflow to validate data against your Marketo instance and update only the fields you intend to change.</p>
+<p>The application allows you to:</p>
+<ul><li>Connect directly to your Marketo instance using REST API credentials.</li><li>Retrieve available lead fields and their API metadata.</li><li>Upload a CSV containing email addresses and campaign-related information.</li><li>Validate column names and field writability before processing.</li><li>Preview the records before confirming the upload.</li><li>Update existing leads in batches without creating new leads.</li><li>Download failed records for further investigation.</li></ul>
+<p>Try the application: https://marketo-lead-uploader-api.onrender.com/</p>
+<p>The workflow has three steps, and the application guides you through each one.</p>
+<p>Start by connecting the application to your Marketo instance.</p>
+<p>You enter your REST API base URL, Client ID, and Client Secret. Alternatively, you can load the credentials from a local config.json file.</p>
+<p>The configuration file is read directly in your browser and is not uploaded to the server.</p>
+<p>Once you click Connect and load fields , the application authenticates with Marketo and retrieves the lead fields exposed through your REST API.</p>
+<p>This is an important step because Marketo field names are not always the same as the labels displayed in the user interface.</p>
+<p>The application displays the available fields, their API names, data types, and whether they are writable.</p>
+<p>This becomes your reference when preparing the CSV.</p>
+<figure><img src="../../../assets/images/articles/marketo-lead-uploader-source-01.png" alt="Connect to Marketo, empty form, status “Not connected”" width="1134" height="1000" loading="lazy"><figcaption>Connect to Marketo, empty form, status “Not connected”</figcaption></figure>
+<figure><img src="../../../assets/images/articles/marketo-lead-uploader-source-02.png" alt="Connected to Marketo, with the list of 225 loaded fields" width="1329" height="1000" loading="lazy"><figcaption>Connected to Marketo, with the list of 225 loaded fields</figcaption></figure>
+<p>Once connected, you can upload your CSV file.</p>
+<p>The file must contain an Email column, which the application uses to identify the existing lead. Additional columns can contain the Marketo fields you want to update.</p>
+<figure><img src="../../../assets/images/articles/marketo-lead-uploader-source-03.png" alt="For example" width="744" height="108" loading="lazy"><figcaption>For example</figcaption></figure>
+<p>Click Validate and preview .</p>
+<p>Before sending anything to Marketo, the application checks the uploaded file against the fields retrieved from your instance.</p>
+<p>It checks for:</p>
+<ul><li>Missing or invalid email columns.</li><li>Unknown Marketo field names.</li><li>Fields that are not writable.</li><li>Invalid or incompatible values.</li><li>CSV structure and formatting issues.</li></ul>
+<p>If something is wrong, the application identifies the issue so you can correct it before proceeding.</p>
+<p>For example, during testing, two CSV columns were not recognized as Marketo fields. Both were highlighted as requiring correction, and the workflow tracker showed that CSV validation had not passed.</p>
+<figure><img src="../../../assets/images/articles/marketo-lead-uploader-source-04.png" alt="Validation errors, with unknown columns highlighted" width="1109" height="1000" loading="lazy"><figcaption>Validation errors, with unknown columns highlighted</figcaption></figure>
+<p>Once the file passes validation, the status changes to Ready to upload .</p>
+<p>You can review the record count, column mappings, and data before proceeding.</p>
+<p>The confirmation button remains disabled until the validation requirements are satisfied.</p>
+<figure><img src="../../../assets/images/articles/marketo-lead-uploader-source-05.png" alt="CSV validated, status “Ready to upload" width="1351" height="1000" loading="lazy"><figcaption>CSV validated, status “Ready to upload</figcaption></figure>
+<p>This is where the actual update happens.</p>
+<p>Click Confirm update-only upload .</p>
+<p>The application processes the records in batches and matches each record against Marketo using the email address.</p>
+<p>There is an important design decision here:</p>
+<h3>The application uses update-only behavior. It does not create new leads.</h3>
+<p>If an email address does not match an existing lead, the application does not create a new contact.</p>
+<p>It also skips blank cells rather than overwriting existing Marketo values with empty data.</p>
+<p>This makes the workflow more controlled and reduces the risk of accidentally creating duplicate leads or erasing existing information.</p>
+<figure><img src="../../../assets/images/articles/marketo-lead-uploader-source-06.png" alt="Processing tracker showing all steps complete" width="528" height="962" loading="lazy"><figcaption>Processing tracker showing all steps complete</figcaption></figure>
+<p>When processing finishes, the application displays a summary containing:</p>
+<ul><li>Total records processed.</li><li>Successful updates.</li><li>Failed records.</li><li>Number of field values changed.</li></ul>
+<p>If some records fail, you can download the failed rows as a CSV and investigate them separately.</p>
+<figure><img src="../../../assets/images/articles/marketo-lead-uploader-source-07.png" alt="Upload results, 2 of 2 records processed, 0 failed" width="626" height="400" loading="lazy"><figcaption>Upload results, 2 of 2 records processed, 0 failed</figcaption></figure>
+<figure><img src="../../../assets/images/articles/marketo-lead-uploader-source-08.png" alt="Upload results in Marketo Engage" width="1282" height="1000" loading="lazy"><figcaption>Upload results in Marketo Engage</figcaption></figure>
+<figure><img src="../../../assets/images/articles/marketo-lead-uploader-source-09.png" alt="Upload results in Marketo Engage" width="1218" height="1000" loading="lazy"><figcaption>Upload results in Marketo Engage</figcaption></figure>
+<p>Now let&#x27;s connect this utility to the bigger picture.</p>
+<p>Suppose your website analytics platform captured the original campaign information when the visitor first landed on your website.</p>
+<p>Perhaps you have:</p>
+<ul><li>A web analytics export.</li><li>A landing page tracking dataset.</li><li>A session-level data extract.</li><li>A separate data collection process that persisted the original UTM parameters.</li></ul>
+<p>These sources may contain information that never made it into the Marketo lead record.</p>
+<p>You can use that information to prepare a CSV containing the email address and the campaign-related fields you want to restore.</p>
+<p>The Marketo Lead Uploader then:</p>
+<ol><li>Connects to your Marketo instance.</li><li>Validates the CSV against the actual Marketo field definitions.</li><li>Matches records using email.</li><li>Updates the supplied writable fields on existing leads.</li><li>Provides a processing summary and failure report.</li></ol>
+<p>Once the lead record contains the recovered campaign information, it can provide a more complete foundation for downstream reporting.</p>
+<p>This is particularly relevant when working with Marketo Measure, where the availability and configuration of campaign-related fields and touchpoint data influence how attribution is represented.</p>
+<p>One important distinction: updating a lead&#x27;s campaign-related fields does not automatically recreate historical marketing touchpoints or guarantee that Marketo Measure will recalculate historical attribution. That depends on your Measure configuration, data sources, field mappings, and processing rules.</p>
+<p>The utility addresses the lead-data gap; it is not a replacement for a properly configured attribution implementation.</p>
+<p>Bulk data updates can be deceptively risky.</p>
+<p>A poorly configured import can create duplicate records, overwrite valuable information, or introduce incorrect campaign data into a marketing automation platform.</p>
+<p>I wanted this utility to take a more controlled approach.</p>
+<p>Its design focuses on four principles:</p>
+<ul><li>Validate before updating: Check the data against the actual Marketo field definitions.</li><li>Update only: Never create new leads through this workflow.</li><li>Protect existing values: Skip blank cells rather than clearing existing data.</li><li>Make the process transparent: Preview records, track processing, and provide downloadable failure reports.</li></ul>
+<p>The goal isn&#x27;t to build another bulk import tool. It is to make a specific data correction workflow safer, more predictable, and easier to execute.</p>
+<p>The Marketo Lead Uploader is available here:</p>
+<h3>https://marketo-lead-uploader-api.onrender.com/</h3>
+<p>If you work with Marketo and Marketo Measure, this is one practical way to address missing campaign information when a trusted source of the original data is available.</p>
+<p>Because sometimes the campaign did its job. The visitor converted. The lead was created.</p>
+<p>The only thing missing was the information connecting those events.</p>
+<h3>And that is exactly the gap worth fixing.</h3>
+<p>#AdobeMarketoEngage #Marketo #MarketoMeasure #MarketingAttribution #MarketingAnalytics #MarTech #LeadManagement #CampaignTracking #MarketingAutomation #AdobeExperienceCloud</p>

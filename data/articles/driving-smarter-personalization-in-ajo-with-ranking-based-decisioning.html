@@ -1,0 +1,112 @@
+<p><em>Use ranking formulas and profile attributes to prioritize personalized offers in Adobe Journey Optimizer.</em></p>
+<p>Personalization today is no longer about swapping content or inserting a first name into an email. At scale, personalization is really about making better decisions in real time .</p>
+<p>Not all financial decisions are created equal—and neither are the people making them. A first-time investor browsing investment options has very different needs from a high-net-worth individual exploring long-term wealth preservation strategies. Yet for years, digital marketing treated both audiences the same, delivering generic offers that rarely felt relevant.</p>
+<p>This challenge isn’t unique to financial services. Whether it’s retail promotions, travel upgrades, content recommendations, or product messaging, the underlying question is always the same: when multiple options are eligible, how do you decide which one is best for a specific user at that moment?</p>
+<p>This is where ranking becomes a critical personalization capability.</p>
+<p>In this article, we’ll use financial offers as a practical example to demonstrate how Adobe Journey Optimizer (AJO) enables intelligent personalization using ranking formulas driven by profile attributes such as ZIP code and annual income . These attributes help illustrate how context—like geographic relevance and readiness—can be translated into scoring logic that prioritizes the most appropriate experience.</p>
+<p>You’ll see how location-specific promotions and income-based eligibility can be combined with real-time decisioning to surface offers that are not only relevant, but appropriate for the individual. From promoting high-yield CDs in affluent ZIP codes to introducing diversified investment options for emerging investors, the examples show how business logic, profile data, and decision intelligence work together.</p>
+<p>While the scenarios focus on financial use cases, the concepts apply broadly across industries. The goal isn’t to over-personalize—it’s to intelligently prioritize , ensuring every user sees the option that makes the most sense for them.</p>
+<h3>Why This Matters Beyond Financial Use Cases</h3>
+<p>Ranking-based personalization works anywhere you need to choose one experience from many :</p>
+<ul><li>Retail promotions by location and loyalty tier</li><li>Travel offers by region and traveler profile</li><li>Content recommendations by engagement level</li><li>Product messaging by lifecycle stage</li></ul>
+<p>The industry changes — the decision logic stays the same.</p>
+<p>The rest of this article explores how ranking formulas, selection strategies, and decision policies work together in Adobe Journey Optimizer to make those decisions smarter, faster, and more scalable.</p>
+<h3>High-Level Personalization Architecture</h3>
+<p>Before diving into decision frameworks and implementation details, it’s helpful to understand how personalization flows end to end in Adobe Journey Optimizer. At a high level, user interactions trigger real-time requests, profile data is evaluated, decision logic is applied, and the most relevant experience is returned instantly. The diagram below illustrates how these components work together to deliver ranked, personalized offers across channels.</p>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-01.png" alt="Architecture" width="530" height="816" loading="lazy"><figcaption>Architecture</figcaption></figure>
+<p>Before diving into implementation, it’s helpful to understand the two decision frameworks available in Adobe Journey Optimizer (AJO). While both support personalized experiences, they serve different needs and stages of adoption.</p>
+<h3>Decision Management (Legacy)</h3>
+<p>Previously known as Offer Decisioning , this framework is focused on managing and delivering structured offers across channels.</p>
+<h3>Key characteristics:</h3>
+<ul><li>Centralized Offer Library</li><li>Support for personalized and fallback offers</li><li>Priority-based and custom ranking formulas</li><li>Strong API-driven, real-time delivery</li><li>Broad channel support including email, SMS, push, and APIs</li></ul>
+<p>This option works well for teams with established offer workflows and traditional messaging channels.</p>
+<h3>Decisioning (Next Generation)</h3>
+<p>Decisioning is the modern, more flexible framework designed to eventually replace Decision Management.</p>
+<ul><li>Schema-based Decision Item Catalog for any content type</li><li>Flexible metadata beyond traditional offers</li><li>Uses Selection Strategies and Decision Policies</li><li>Required for code-based web experiences</li><li>Supports advanced AI/ML-driven ranking and experimentation</li></ul>
+<p>Decisioning is ideal when you need greater flexibility, modern web personalization, or future-ready decision intelligence.</p>
+<ul><li>Use Decision Management if you rely on existing offer libraries and standard channels like email or SMS.</li><li>Use Decisioning if you need flexible metadata, code-based personalization, or advanced ranking and experimentation.</li></ul>
+<p>Both frameworks support ranking-based personalization—the choice depends on your channel strategy and long-term roadmap. With the decision framework in place, the next step is to prepare your offers with the right metadata so they can be evaluated, ranked, and delivered intelligently in real time.</p>
+<p>To enable location-based ranking, the offer schema was extended to include a custom ZIP code field .</p>
+<p>By explicitly tagging each offer with a target ZIP code:</p>
+<ul><li>Offers can be filtered or ranked by geography</li><li>Location-specific promotions become easier to manage</li><li>Decision logic remains clean, flexible, and scalable</li></ul>
+<p>Each offer now carries meaningful metadata such as:</p>
+<ul><li>Target ZIP code</li><li>Product type</li><li>Income eligibility range</li><li>Marketing priority</li></ul>
+<p>This metadata becomes essential during ranking and selection, allowing Adobe Journey Optimizer to determine not just which offers are eligible—but which ones should be prioritized for each individual.</p>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-02.png" alt="Offer 1" width="870" height="857" loading="lazy"><figcaption>Offer 1</figcaption></figure>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-03.png" alt="Offer 2" width="866" height="837" loading="lazy"><figcaption>Offer 2</figcaption></figure>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-04.png" alt="Fallback Offer" width="857" height="749" loading="lazy"><figcaption>Fallback Offer</figcaption></figure>
+<p>This is where personalization truly becomes intelligent. Instead of relying on rigid rules or one-size-fits-all prioritization, ranking formulas allow Adobe Journey Optimizer to compare multiple eligible offers and decide which one is best for each individual . Ranking doesn’t replace eligibility—it enhances it by introducing nuance, context, and prioritization.</p>
+<p>Once offers are enriched with the right metadata, the next question is how Adobe Journey Optimizer evaluates and prioritizes them in real time.</p>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-05.png" alt="Eligible offers are filtered, scored, and ranked before the best option is selected for delivery" width="486" height="785" loading="lazy"><figcaption>Eligible offers are filtered, scored, and ranked before the best option is selected for delivery</figcaption></figure>
+<h3>Step 2: Creating a Ranking Formula Using Profile Attributes</h3>
+<p>In Adobe Journey Optimizer, a ranking formula is evaluated after eligibility rules , when more than one offer qualifies for a user. Rather than choosing arbitrarily, AJO assigns a score to each eligible offer and selects the best match.</p>
+<p>1. Eligibility rules remove offers that don’t apply</p>
+<p>2. Remaining offers are scored using the ranking formula</p>
+<p>3. The highest-scoring offer (or top N offers) is selected for delivery</p>
+<p>This scoring-based approach ensures that users see the most relevant option, not just the first eligible one.</p>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-06.png" alt="Ranking formula" width="834" height="710" loading="lazy"><figcaption>Ranking formula</figcaption></figure>
+<h3>Sample Ranking Formula (Simplified Explanation):</h3>
+<p>This formula generates a numeric score used to rank offers.</p>
+<ul><li>ZIP code match → large bonus</li><li>No ZIP restriction → normal score</li><li>Wrong ZIP code → heavy penalty</li></ul>
+<p>Higher score = higher priority.</p>
+<h3>Example for ZIP code match (best case):</h3>
+<ul><li>Income: $80,000</li><li>Score: 80 + 10,000 = 10,080</li></ul>
+<p>ZIP-matched offers always rank highest.</p>
+<h3>Example for No ZIP restriction (neutral case):</h3>
+<ul><li>Income: $80,000</li><li>Score: 80</li></ul>
+<p>Relevant, but not location-specific.</p>
+<h3>Example for ZIP mismatch (worst case):</h3>
+<ul><li>Score: -9999</li></ul>
+<p>These offers drop to the bottom of the ranking</p>
+<h3>Step 3: Creating a Selection Strategy</h3>
+<p>A selection strategy is a reusable configuration that determines:</p>
+<ol><li>Which offers are considered</li><li>Who is eligible</li><li>How offers are ranked</li></ol>
+<h3>Steps to create a selection strategy</h3>
+<ol><li>Log in to Adobe Journey Optimizer and navigate to Decisioning → Strategy setup → Selection strategies</li><li>Click Create selection strategy</li><li>Provide: Selection strategy name Offer collection Eligibility rules Ranking method</li></ol>
+<p>This modular design allows the same strategy to be reused across multiple campaigns and journeys.</p>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-07.png" alt="Strategy" width="967" height="1000" loading="lazy"><figcaption>Strategy</figcaption></figure>
+<h3>Step 4: High-Level Steps to Create a Campaign with Decision Policy</h3>
+<p>Once offers, ranking formulas, and selection strategies are in place, the final step is to deliver them through a campaign. At a high level, this involves configuring where the experience appears, defining how offers are selected, and activating the campaign.</p>
+<h3>1. Create a Channel Configuration</h3>
+<p>Define where and how decisioned offers are delivered.</p>
+<ul><li>Configure a Web channel using a Code-based experience</li><li>AJO returns raw HTML, which is rendered using custom JavaScript</li><li>Specify the target page and container where offers will appear</li><li>Use HTML as the content format for full styling and layout control</li></ul>
+<p>This setup enables real-time personalization without direct DOM injection.</p>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-08.png" alt="Channel Config" width="604" height="899" loading="lazy"><figcaption>Channel Config</figcaption></figure>
+<h3>2. Create a Campaign</h3>
+<ul><li>Create a new scheduled campaign</li><li>Name it clearly to reflect the personalization use case</li><li>Add a code-based experience action</li><li>Link the action to the previously created channel configuration</li></ul>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-09.png" alt="Campaign" width="709" height="400" loading="lazy"><figcaption>Campaign</figcaption></figure>
+<h3>3. Define the Audience &amp; Identity</h3>
+<ul><li>Use All Visitors or a relevant audience</li><li>Set ECID as the primary identity</li><li>When identity stitching is enabled, ECID connects to known user profiles for personalization</li></ul>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-10.png" alt="Audience &amp; Identity" width="744" height="327" loading="lazy"><figcaption>Audience &amp; Identity</figcaption></figure>
+<h3>4. Insert the Decision Policy into Content</h3>
+<ul><li>Open the Personalization Editor</li><li>Insert the decision policy into the code</li><li>Use a loop to iterate through returned offers</li><li>Render each offer dynamically using HTML</li></ul>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-11.png" alt="Insert Decision policy" width="744" height="263" loading="lazy"><figcaption>Insert Decision policy</figcaption></figure>
+<h3>Note: Using Editable Fields for Legal Disclaimers</h3>
+<p>In regulated industries like finance, compliance must be handled without slowing down delivery.</p>
+<p>By leveraging Editable Fields in the AJO Personalization Editor:</p>
+<ul><li>Legal teams can update disclaimers without requiring code changes</li><li>Disclaimers can vary by campaign, geography, or product</li><li>Core decision logic and ranking formulas remain untouched</li></ul>
+<p>This separation of concerns allows marketing, legal, and engineering teams to work independently ensuring speed, accuracy, and compliance at scale .</p>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-12.png" alt="Editable fields" width="744" height="357" loading="lazy"><figcaption>Editable fields</figcaption></figure>
+<p>5. Review and Activate</p>
+<ul><li>Validate the campaign setup</li><li>Review decision logic and fallback behavior</li><li>Activate the campaign</li></ul>
+<p>Once live, Adobe Journey Optimizer evaluates each visitor’s profile, applies ranking logic, and delivers the most relevant offers in real time.</p>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-13.png" alt="Activate campaign" width="1095" height="242" loading="lazy"><figcaption>Activate campaign</figcaption></figure>
+<h3>Visual Flow: Ranking-Based Personalization in AJO</h3>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-14.png" alt="Ranking-Based Personalization in AJO" width="559" height="844" loading="lazy"><figcaption>Ranking-Based Personalization in AJO</figcaption></figure>
+<ol><li>User Visits Web Page A visitor lands on a page configured for personalization using a code-based experience.</li><li>AJO Receives Personalization Request The Web SDK sends a real-time request to Adobe Journey Optimizer with the user’s identity and profile attributes.</li><li>Decision Policy Triggered AJO evaluates the decision policy attached to the campaign action.</li><li>Selection Strategy Applied Eligible offers are filtered and scored using the ranking formula (ZIP code, income, or other attributes).</li><li>Best Offer(s) Ranked &amp; Selected Offers are ordered by score, and the top result (or top N) is selected.</li><li>Personalized HTML Rendered on Page AJO returns HTML content, which is dynamically rendered on the page using custom JavaScript.</li></ol>
+<h3>Step 6: Creating a Web Page to Test the Solution</h3>
+<p>To validate the end-to-end setup, a simple test web page is used to simulate a real user experience.</p>
+<p>The page:</p>
+<ul><li>Sends real-time personalization requests to AJO</li><li>Dynamically renders returned offers</li><li>Allows simulation of different ZIP codes and income levels</li></ul>
+<p>This enables teams to:</p>
+<ul><li>Validate ranking logic</li><li>Test edge cases</li><li>Demonstrate personalization behavior to stakeholders</li></ul>
+<p>A sample application is used to mirror a real-world login flow. Users authenticate first, after which their CRM ID is stitched with the ECID in Adobe Experience Platform. Once identity stitching is complete, a personalization request is sent to Adobe Journey Optimizer, and ranked offers are returned as HTML fragments and rendered dynamically on the page.</p>
+<p>This setup allows teams to validate personalization behavior in an environment that closely resembles production. The screenshot below illustrates the personalized experiences presented to Alice and Bob , showing how offers change dynamically based on ZIP code and income-driven ranking logic —building confidence in both the decisioning strategy and the overall implementation.</p>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-15.png" alt="Profiles" width="841" height="168" loading="lazy"><figcaption>Profiles</figcaption></figure>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-16.png" alt="Alice" width="610" height="400" loading="lazy"><figcaption>Alice</figcaption></figure>
+<figure><img src="../../../assets/images/articles/driving-smarter-personalization-in-ajo-with-ranking-based-decisioning-source-17.png" alt="Bob" width="990" height="470" loading="lazy"><figcaption>Bob</figcaption></figure>
+<h3>Final Thoughts: Personalization That Respects the User</h3>
+<p>Personalization is most powerful when it feels helpful, not intrusive . By using ZIP code and income thoughtfully—combined with ranking formulas and decision intelligence—brands can deliver offers that align with a user’s financial reality.</p>
+<p>Adobe Journey Optimizer makes this possible by blending:</p>
+<ul><li>Real-time profile data</li><li>Flexible decision frameworks</li><li>Business rules and AI-driven ranking</li></ul>
+<p>The result is smarter personalization, higher engagement, and marketing that genuinely adds value.</p>

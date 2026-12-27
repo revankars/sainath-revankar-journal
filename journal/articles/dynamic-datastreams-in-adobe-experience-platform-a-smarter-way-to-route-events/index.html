@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events | The Sainath Revankar Journal</title>
+<meta name="description" content="An overview of rule-based datastream routing and how it differs from datastream overrides."><meta name="theme-color" content="#f4f1e7">
+<link rel="canonical" href="https://revankars.github.io/sainath-revankar-journal/journal/articles/dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/"><meta property="og:url" content="https://revankars.github.io/sainath-revankar-journal/journal/articles/dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/">
+<meta property="og:type" content="article"><meta property="og:title" content="Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events">
+<meta property="og:description" content="An overview of rule-based datastream routing and how it differs from datastream overrides."><meta property="article:published_time" content="2026-01-15">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events"><meta name="twitter:description" content="An overview of rule-based datastream routing and how it differs from datastream overrides.">
+<link rel="stylesheet" href="../../../assets/css/style.css"><link rel="stylesheet" href="../../../assets/css/components.css">
+<script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Article","headline":"Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events","description":"An overview of rule-based datastream routing and how it differs from datastream overrides.","author":{"@type":"Person","name":"Sainath Revankar"},"datePublished":"2026-01-15","mainEntityOfPage":"https://revankars.github.io/sainath-revankar-journal/journal/articles/dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events/","isBasedOn":"https://www.linkedin.com/pulse/dynamic-datastreams-adobe-experience-platform-smarter-revankar-np7xf/"}</script>
+</head><body>
+<div class="reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav"><a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SR</span><span>The Sainath Revankar Journal</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">Menu</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../../../index.html">Home</a><a class="active" aria-current="page" href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../certifications.html">Credentials</a><a href="../../../testimonials.html">Testimonials</a><a href="../../../projects.html">Projects</a><a href="../../../search.html">Search</a><a href="../../../contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section class="page-heading article-heading"><div class="container">
+<a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">Adobe Experience Platform</div>
+<h1>Dynamic Datastreams in Adobe Experience Platform: A Smarter Way to Route Events</h1><p>An overview of rule-based datastream routing and how it differs from datastream overrides.</p>
+<div class="article-byline">By Sainath Revankar · <time datetime="2026-01-15">January 15, 2026</time> · <span data-reading-time>3 min read</span></div>
+<p class="editorial-note">Originally published on <a class="text-link" href="https://www.linkedin.com/pulse/dynamic-datastreams-adobe-experience-platform-smarter-revankar-np7xf/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. Read the article here, with illustrations hosted locally.</p>
+</div></section>
+<section class="section section-white"><div class="container article-layout"><div>
+<article class="article-content"><p><em>An overview of rule-based datastream routing and how it differs from datastream overrides.</em></p>
+<p>As Adobe Experience Platform deployments scale, customers quickly realize that not all events are equal —and not all data should be treated the same way. Some events are critical for personalization and real-time decisioning, while others are useful only for reporting. Yet traditionally, datastreams processed all events uniformly, creating unnecessary cost, complexity, and noise.</p>
+<p>Dynamic Datastreams were introduced to solve this problem by enabling intelligent, rule-based routing of events at ingestion time—without increasing the number of datastreams or adding SDK-side complexity.</p>
+<p>This isn’t an incremental improvement. It’s an architectural correction.</p>
+<p>At the time of writing, Dynamic Datastreams in Adobe Experience Platform (AEP) are in beta .</p>
+<figure><img src="../../../assets/images/articles/dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events-source-01.png" alt="Dynamic Datastreams" width="600" height="400" loading="lazy"><figcaption>Dynamic Datastreams</figcaption></figure>
+<p>Adobe Experience Platform offers two ways to control data routing:</p>
+<ul><li>Dynamic Datastream Configurations</li><li>Datastream Configuration Overrides</li></ul>
+<p>While both influence data flow, they serve very different purposes .</p>
+<h3 id="section-1">Key Difference</h3>
+<ul><li>Dynamic Datastreams : Server-side, rule-based routing within a single datastream , based on event attributes.</li><li>Datastream Overrides : Client-side logic used to switch entire datastreams at runtime.</li></ul>
+<p>These two features are mutually exclusive :</p>
+<ul><li>You must choose one approach</li><li>If both are enabled, datastream overrides take precedence</li><li>Dynamic Datastream rules are ignored when overrides are active</li></ul>
+<p>Datastream overrides remain useful for multi-region or multi-business-unit architectures, but Dynamic Datastreams are the preferred solution for event-level routing, filtering, and optimization .</p>
+<p>Limitation 1: Events Sent Everywhere - AEP Data Collection was designed to send each event to all configured services—whether or not the event was needed.</p>
+<p>Limitation 2: Datastream Sprawl - To compensate, customers created many datastreams to handle:</p>
+<ul><li>Profile vs non-profile data</li><li>Bots vs humans</li><li>Consent vs no consent</li><li>Different TTLs and destinations</li></ul>
+<p>This resulted in high operational complexity and difficult-to-maintain implementations.</p>
+<p>Dynamic Datastreams simplify data collection by enabling:</p>
+<ul><li>Conditional routing of events based on request attributes</li><li>Selective ingestion into profile-enabled or non-profile datasets</li><li>Filtering and suppression of unwanted events</li><li>Selective activation of Adobe DX services</li><li>Reduced implementation effort for Web SDK, Mobile SDK, and Server API</li></ul>
+<p>Routing decisions are evaluated in real time and applied per service , without modifying the event payload</p>
+<figure><img src="../../../assets/images/articles/dynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events-source-02.png" alt="Static vs Dynamic Datastream" width="600" height="400" loading="lazy"><figcaption>Static vs Dynamic Datastream</figcaption></figure>
+<h3 id="section-2">Key Use Cases Enabled by Dynamic Datastreams</h3>
+<h3 id="section-3">Separating High-Value and Low-Value Events</h3>
+<ul><li>Purchases → profile-enabled datasets</li><li>Page views → non-profile datasets Benefit: Reduced profile overages and improved segmentation performance</li></ul>
+<h3 id="section-4">Reducing SDK Complexity</h3>
+<ul><li>Remove SDK-side overrides and branching logic</li><li>Centralize routing decisions in the datastream Benefit: Cleaner, easier-to-maintain implementations</li></ul>
+<h3 id="section-5">Suppressing Personalization Fetch Events</h3>
+<ul><li>Route fetchProposition events to non-profile datasets</li><li>Exclude them from CJA and RTCDP Benefit: Cleaner analytics and leaner profiles</li></ul>
+<h3 id="section-6">Filtering Out Bot Traffic</h3>
+<ul><li>Detect bots using request attributes</li><li>Route bot events to non-profile datasets or discard Benefit: Higher data quality and lower ingestion costs</li></ul>
+<h3 id="section-7">Selective Routing to Adobe Solutions</h3>
+<ul><li>Override Analytics report suites</li><li>Override Target property tokens</li><li>Disable DX solutions for specific event types Benefit: Precise control over downstream processing</li></ul>
+<h3 id="section-8">Consent-Based Event Collection</h3>
+<ul><li>Evaluate consent attributes at ingestion</li><li>Route or discard events accordingly Benefit: Privacy-compliant data collection by design.</li></ul>
+<h3 id="section-9">Final Thoughts</h3>
+<p>Dynamic Datastreams represent a foundational shift in how data is collected and routed in Adobe Experience Platform. By moving from static, datastream-heavy designs to rule-based, event-level routing , organizations can scale personalization, analytics, and activation without scaling complexity.</p>
+<p>As the feature progresses from beta to General Availability, Dynamic Datastreams are positioned to become a core best practice for modern AEP implementations.</p>
+<p>Reference: https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure-dynamic-datastream#dynamic-versus-overrides</p>
+</article>
+<div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fdynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Fdynamic-datastreams-in-adobe-experience-platform-a-smarter-way-to-route-events%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
+<nav class="article-pagination" aria-label="Article navigation"><a href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html"><span>Previous article</span><strong>How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ</strong></a><a href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html"><span>Next article</span><strong>Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant</strong></a></nav>
+<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2><p><a class="text-link" href="../target-360/index.html">Target 360: Your Command Center for Adobe Target →</a></p>
+<p><a class="text-link" href="../aep-intelligence/index.html">AEP Intelligence: Your Command Center for Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../how-to-govern-third-party-scripts-when-a-trusted-platform-becomes-the-attack-vector/index.html">How to govern third-party scripts when a trusted platform becomes the attack vector →</a></p>
+<p><a class="text-link" href="../classification-manager/index.html">The SAINT Era Is Over. The Classification Challenge Isn&#39;t: Building a Smarter Adobe Analytics Migration Workflow →</a></p>
+<p><a class="text-link" href="../marketo-lead-uploader/index.html">When the Campaign Disappears: Bringing Lost Attribution Back to Your Leads in Marketo →</a></p>
+<p><a class="text-link" href="../adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live/index.html">Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live →</a></p>
+<p><a class="text-link" href="../understanding-merchandising-evars/index.html">Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding &amp; Allocation — From Adobe Analytics to CJA →</a></p>
+<p><a class="text-link" href="../classification-rule-builder-retirement/index.html">Adobe Analytics: The Legacy Classification Rule Builder Is Retiring. Here&#39;s How to Prepare →</a></p>
+<p><a class="text-link" href="../how-to-design-event-forwarding-rules-that-scale/index.html">How to design event forwarding rules that scale →</a></p>
+<p><a class="text-link" href="../tags-audit/index.html">Tags Audit: Seeing Your Adobe Tags Estate at a Glance →</a></p>
+<p><a class="text-link" href="../introducing-cja-intelligence/index.html">Seeing Your Customer Journey Analytics Setup Clearly: Introducing CJA Intelligence →</a></p>
+<p><a class="text-link" href="../analytics-audit/index.html">Your Adobe Analytics Environment, Under the Microscope: Audit, Govern, and Clean Up with Confidence →</a></p>
+<p><a class="text-link" href="../direct-data-insertion/index.html">Beyond Bulk Ingestion: Sending Data Directly to Adobe Analytics Without a Client-Side SDK →</a></p>
+<p><a class="text-link" href="../bulk-data-insertion/index.html">Moving Millions of Analytics Events: Building a Reliable Adobe BDIA Ingestion Client →</a></p>
+<p><a class="text-link" href="../what-if-your-best-audience-already-exists-outside-adobe-experience-platform/index.html">What If Your Best Audience Already Exists Outside Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../demystifying-complex-fields-in-adobe-experience-platform-query-service/index.html">Demystifying Complex Fields in Adobe Experience Platform Query Service →</a></p>
+<p><a class="text-link" href="../empty-beacons-aren-t-empty-data-what-devtools-doesn-t-tell-you-about-adobe-experience-platform-web-s/index.html">Empty Beacons Aren&#39;t Empty Data: What DevTools Doesn&#39;t Tell You About Adobe Experience Platform Web SDK →</a></p>
+<p><a class="text-link" href="../integrating-sa360-data-into-adobe-analytics-using-data-sources-for-enhanced-reporting/index.html">Integrating SA360 Data Into Adobe Analytics Using Data Sources for Enhanced Reporting →</a></p>
+<p><a class="text-link" href="../offer-decisioning-in-ajo-how-weather-can-power-smarter-real-time-offers-on-your-website/index.html">Offer Decisioning in AJO: How Weather Can Power Smarter, Real-Time Offers on Your Website →</a></p>
+<p><a class="text-link" href="../adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin/index.html">Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking →</a></p>
+<p><a class="text-link" href="../adobe-target-trigger-views-at-js-2-x-vs-web-sdk-what-you-need-to-know/index.html">Adobe Target Trigger Views: at.js 2.x vs Web SDK — What You Need to Know →</a></p>
+<p><a class="text-link" href="../identity-edge-and-personalization-what-every-aep-practitioner-should-know/index.html">Identity, Edge, and Personalization: What Every AEP Practitioner Should Know →</a></p>
+<p><a class="text-link" href="../building-xdm-in-adobe-experience-platform-from-design-to-real-time-customer-profile/index.html">Building XDM in Adobe Experience Platform: From Design to Real-Time Customer Profile →</a></p>
+<p><a class="text-link" href="../a-week-that-changed-how-i-think-about-experience-orchestration-journey-optimizer-foundations-bootcam/index.html">A Week That Changed How I Think About Experience Orchestration — Journey Optimizer Foundations Bootcamp (March 17-20, 2026) →</a></p>
+<p><a class="text-link" href="../monitoring-and-validating-events-with-adobe-experience-platform-assurance/index.html">Monitoring and Validating Events with Adobe Experience Platform Assurance →</a></p>
+<p><a class="text-link" href="../activating-at-the-right-speed-when-to-use-edge-streaming-or-batch-in-adobe-experience-platform/index.html">Activating at the Right Speed: When to Use Edge, Streaming, or Batch in Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../adobe-experience-platform-web-sdk-one-click-one-collect-eliminating-event-inflation-at-the-edge/index.html">Adobe Experience Platform Web SDK: One Click, One Collect — Eliminating Event Inflation at the Edge →</a></p>
+<p><a class="text-link" href="../personalizing-known-users-without-ajo-driving-upsell-and-cross-sell-with-adobe-experience-platform-a/index.html">Personalizing Known Users Without AJO: Driving Upsell and Cross-Sell with Adobe Experience Platform and Adobe Target →</a></p>
+<p><a class="text-link" href="../driving-smarter-personalization-in-ajo-with-ranking-based-decisioning/index.html">Driving Smarter Personalization in AJO with Ranking-Based Decisioning →</a></p>
+<p><a class="text-link" href="../from-spreadsheet-to-story-turning-webinar-attendees-into-personalized-journeys-with-adobe-journey-op/index.html">From Spreadsheet to Story: Turning Webinar Attendees into Personalized Journeys with Adobe Journey Optimizer →</a></p>
+<p><a class="text-link" href="../how-to-implement-adobe-web-sdk-with-adobe-tags-and-tealium-iq/index.html">How to Implement Adobe Web SDK with Adobe Tags and Tealium iQ →</a></p>
+<p><a class="text-link" href="../unlocking-true-aep-intelligence-why-n8n-llms-go-far-beyond-adobe-s-ai-assistant/index.html">Unlocking True AEP Intelligence: Why n8n + LLMs Go Far Beyond Adobe’s AI Assistant →</a></p>
+<p><a class="text-link" href="../from-questions-to-insights-ai-driven-sql-agents-bring-your-adobe-analytics-data-to-life/index.html">From Questions to Insights: AI-Driven SQL Agents Bring Your Adobe Analytics Data to Life →</a></p>
+<p><a class="text-link" href="../unlocking-instant-customer-engagement-real-time-event-activation-with-snowflake-and-adobe-experience/index.html">Unlocking Instant Customer Engagement: Real-Time Event Activation with Snowflake and Adobe Experience Platform →</a></p>
+<p><a class="text-link" href="../streaming-meta-marketing-api-data-into-adobe-experience-platform-aep-for-unified-customer-journey-an/index.html">Streaming Meta Marketing API Data into Adobe Experience Platform (AEP) for Unified Customer Journey Analytics →</a></p>
+<p><a class="text-link" href="../automated-data-health-monitoring-counts-with-adobe-customer-journey-analytics-api/index.html">Automated Data Health: Monitoring Counts with Adobe Customer Journey Analytics API →</a></p>
+<p><a class="text-link" href="../adobe-web-sdk-transforming-customer-experiences-at-enterprise-scale/index.html">Adobe Web SDK: Transforming Customer Experiences at Enterprise Scale →</a></p>
+<p><a class="text-link" href="../the-secret-weapon-behind-holistic-customer-insights-identity-stitching-in-adobe-cja/index.html">The Secret Weapon Behind Holistic Customer Insights: Identity Stitching in Adobe CJA →</a></p>
+<p><a class="text-link" href="../server-side-marketing-migration-embracing-the-future-of-digital-analytics/index.html">Server-Side Marketing Migration: Embracing the Future of Digital Analytics →</a></p>
+<p><a class="text-link" href="../leveraging-the-google-search-console-api-a-strategic-approach-to-search-data-management/index.html">Leveraging the Google Search Console API: A Strategic Approach to Search Data Management →</a></p>
+<p><a class="text-link" href="../case-study-server-side-migration-for-enhanced-website-performance-and-data-accuracy/index.html">Case Study: Server-Side Migration for Enhanced Website Performance and Data Accuracy →</a></p>
+<p><a class="text-link" href="../with-websdk-vs-without-websdk-faster-smarter-and-more-efficient-personalization/index.html">With WebSDK vs. Without WebSDK: Faster, Smarter, and More Efficient Personalization →</a></p>
+<p><a class="text-link" href="../protecting-e-commerce-platforms-from-bot-traffic-how-b2b-b2c-retail-giants-safeguard-their-billion-d/index.html">Protecting E-Commerce Platforms from Bot Traffic: How B2B/B2C Retail Giants Safeguard Their Billion-Dollar Digital Channels →</a></p>
+<p><a class="text-link" href="../unlocking-the-power-of-customer-insights-with-adobe-experience-cloud-s-customer-attribute/index.html">Unlocking the Power of Customer Insights with Adobe Experience Cloud&#39;s Customer Attribute →</a></p>
+<p><a class="text-link" href="../web-scraping-for-retail-optimization-using-jupyter-notebooks-on-adobe-experience-platform-aep/index.html">Web Scraping for Retail Optimization Using Jupyter Notebooks on Adobe Experience Platform (AEP) →</a></p>
+<p><a class="text-link" href="../harnessing-the-power-of-adobe-experience-platform-sink-connector-for-real-time-data-ingestion-from-k/index.html">Harnessing the Power of Adobe Experience Platform Sink Connector for Real-Time Data Ingestion from Kafka →</a></p>
+<p><a class="text-link" href="../streamlining-personalization-automating-catalog-creation-for-adobe-target-recommendations/index.html">Streamlining Personalization: Automating Catalog Creation for Adobe Target Recommendations →</a></p>
+<p><a class="text-link" href="../leveraging-summary-data-in-adobe-s-customer-journey-analytics-for-non-person-based-data-analysis/index.html">Leveraging Summary Data in Adobe&#39;s Customer Journey Analytics for Non-Person-Based Data Analysis →</a></p>
+<p><a class="text-link" href="../deploying-demandbase-with-tealium-iq-a-comprehensive-guide-to-integrating-api-data-across-multiple-p/index.html">Deploying Demandbase with Tealium IQ: A Comprehensive Guide to Integrating API Data Across Multiple Profiles →</a></p>
+<p><a class="text-link" href="../future-proofing-your-data-strategy-migrating-to-server-side-tagging-with-tealium-eventstream/index.html">Future-Proofing Your Data Strategy: Migrating to Server-Side Tagging with Tealium EventStream →</a></p>
+<p><a class="text-link" href="../optimizing-data-integration-coexisting-appmeasurement-and-websdk-for-tight-timelines-and-budgets/index.html">Optimizing Data Integration: Coexisting AppMeasurement and WebSDK for Tight Timelines and Budgets →</a></p>
+<p><a class="text-link" href="../is-aep-a-cdp/index.html">Is AEP a CDP? →</a></p>
+<p><a class="text-link" href="../adobe-analytics-data-feed/index.html">Adobe Analytics - Data Feed! →</a></p>
+<p><a class="text-link" href="../adobe-analytics-plugin-on-gettimebetweenevents/index.html">Adobe Analytics Plugin On getTimeBetweenEvents →</a></p>
+<p><a class="text-link" href="../automate-lift-confidence-calculation-within-adobe-analytics-workspace/index.html">Automate Lift/Confidence calculation within Adobe Analytics Workspace →</a></p>
+<p><a class="text-link" href="../custom-a-k-a-saint-classification-in-adobe-analytics/index.html">Custom (a.k.a SAINT) Classification in Adobe Analytics →</a></p>
+<p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
+<p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
+<p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">Key Difference</a>
+<a class="h3" href="#section-2">Key Use Cases Enabled by Dynamic Datastreams</a>
+<a class="h3" href="#section-3">Separating High-Value and Low-Value Events</a>
+<a class="h3" href="#section-4">Reducing SDK Complexity</a>
+<a class="h3" href="#section-5">Suppressing Personalization Fetch Events</a>
+<a class="h3" href="#section-6">Filtering Out Bot Traffic</a>
+<a class="h3" href="#section-7">Selective Routing to Adobe Solutions</a>
+<a class="h3" href="#section-8">Consent-Based Event Collection</a>
+<a class="h3" href="#section-9">Final Thoughts</a></aside></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

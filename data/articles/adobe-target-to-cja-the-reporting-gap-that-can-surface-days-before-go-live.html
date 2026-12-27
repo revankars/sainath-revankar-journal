@@ -1,0 +1,145 @@
+<p><em>Why Target event collection and CJA reporting readiness are distinct, and how reporting-source configuration and lookup metadata connect them.</em></p>
+<p>Migrating from Adobe Analytics to Customer Journey Analytics (CJA) involves more than changing the reporting platform. It also requires organizations to revisit how Adobe Target activities are configured and how their reporting data is made available in Adobe Experience Platform (AEP).</p>
+<p>One important consideration that can easily be overlooked is the relationship between the reporting source selected when creating an Adobe Target activity and the availability of its classification metadata in AEP.</p>
+<p>During an Adobe Analytics-to-CJA transition, we encountered a scenario where Target activities were being created successfully, experiences were being delivered, and Web SDK was collecting interaction data. However, the reporting team could not see the expected activity and experience information in CJA.</p>
+<p>The issue highlighted an important dependency involving reporting-source configuration, classification metadata availability, user access, and integration readiness.</p>
+<p>This became particularly concerning because the organization was already approaching production go-live.</p>
+<p>During the transition, two Adobe Target developers created activities using different reporting sources:</p>
+<ul><li>User A: Selected Adobe Analytics as the reporting source.</li><li>User B: Selected Adobe Target as the reporting source.</li></ul>
+<p>Both users were able to create Target activities and continue testing.</p>
+<p>However, when the reporting team attempted to analyze these activities in CJA, they encountered an unexpected issue.</p>
+<p>Activities created by User A were visible with the expected classification metadata, while activities created by User B were missing the associated metadata in the Adobe Target Classification Events lookup dataset.</p>
+<p>As a result, the reporting team could not properly identify and report on the affected Target activities and experiences in CJA.</p>
+<p>This was particularly concerning because the organization had already transitioned its reporting infrastructure from Adobe Analytics to CJA, and the Adobe Analytics license had expired.</p>
+<p>The team was effectively continuing to create activities using different reporting configurations without realizing the downstream impact on CJA reporting.</p>
+<p>The issue was identified during the organization&#x27;s transition from Adobe Analytics to Customer Journey Analytics.</p>
+<ul><li>Adobe Analytics selected as the reporting source: We observed that the associated classification metadata was populated in the Adobe Target Classification Events lookup dataset.</li><li>Adobe Target selected as the reporting source: We did not observe the expected classification metadata in the lookup dataset.</li></ul>
+<p>Both scenarios were using the same Web SDK implementation.</p>
+<p>An important observation was that when Adobe Analytics was selected as the reporting source, classification data appeared to be populated in the lookup dataset. However, when Adobe Target was selected, we did not observe the same behavior.</p>
+<p>The organization was already transitioning to CJA. However, not all Adobe Target developers had access to Adobe Experience Platform or Customer Journey Analytics.</p>
+<p>As a result, one developer did not have the necessary access to configure the intended CJA reporting integration and continued creating activities using Adobe Target as the reporting source.</p>
+<p>Although Web SDK was implemented and Target activities could be created and tested, the activities were not configured through the intended CJA reporting integration.</p>
+<p>This exposed an important dependency:</p>
+<h3>Having Web SDK implemented and collecting Target events does not, by itself, guarantee that the classification metadata required for CJA reporting will be available.</h3>
+<p>Adobe&#x27;s documentation identifies several requirements for using Customer Journey Analytics as the reporting source for Adobe Target.</p>
+<ol><li>Both the organization and the user must have access to Adobe Target and Customer Journey Analytics.</li><li>Users creating activities with CJA reporting must have the appropriate Target permissions, such as Approver or Editor.</li><li>Users must have an appropriate Adobe Experience Platform role to configure the integration.</li><li>Users must have access to the relevant AEP sandbox.</li><li>The Adobe Target Classification Events lookup dataset must be included in the CJA connection.</li><li>The event and lookup datasets must be configured with the correct matching keys.</li></ol>
+<p>Adobe recommends implementing Target and AEP through the Adobe Experience Platform Web SDK. The integration also supports at.js</p>
+<p>Adobe explicitly documents that the Target activity must use Customer Journey Analytics as its reporting source for this integration.</p>
+<p>However, Adobe&#x27;s published documentation does not explicitly state that selecting Adobe Analytics as the reporting source automatically forwards classification metadata into the Adobe Target Classification Events lookup dataset.</p>
+<p>Our implementation testing suggests that this behavior occurred in our environment, but we are validating the exact mechanism with Adobe Support.</p>
+<p>We are specifically investigating:</p>
+<p>&quot;Why did activities created with Adobe Analytics selected as the reporting source have their classification records populated, while activities created with Adobe Target selected did not, given that both were using the same Web SDK implementation?&quot;</p>
+<p>We want to establish whether this is an expected backend behavior, a dependency on reporting-source configuration, or another integration or provisioning requirement.</p>
+<p>Until Adobe confirms the underlying mechanism, this should be treated as an observed implementation behavior rather than a documented or guaranteed product behavior.</p>
+<p>The Adobe Target Classification Events lookup dataset plays an important role in connecting Target activity information with the event data collected in AEP.</p>
+<p>At a high level, the reporting process involves two separate data pipelines.</p>
+<p>When a visitor sees or interacts with a Target experience, the implementation collects the relevant event data through the Adobe Experience Platform Web SDK.</p>
+<p>The data is sent through the configured datastream and stored in an AEP event dataset.</p>
+<p>This dataset contains the information associated with visitor interactions and Target propositions.</p>
+<p>The Adobe Target Classification Events lookup dataset provides descriptive information that allows Target identifiers to be translated into meaningful reporting dimensions, such as:</p>
+<ul><li>Activity Name</li><li>Activity ID</li><li>Experience Name</li><li>Experience ID</li></ul>
+<p>When a Target activity is created using CJA as its reporting source, Adobe creates the corresponding classification lookup dataset in the selected AEP sandbox.</p>
+<p>CJA uses this lookup information alongside the event dataset to support meaningful reporting and experimentation analysis.</p>
+<p>The documented matching configuration is:</p>
+<figure><img src="../../../assets/images/articles/adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live-source-01.png" alt="Config" width="744" height="102" loading="lazy"><figcaption>Config</figcaption></figure>
+<p>The correlation ID connects the Target event information with the classification metadata.</p>
+<p>If the lookup dataset does not contain the expected metadata, the reporting team may have access to the underlying event data but still be unable to properly identify and analyze the associated Target activities and experiences.</p>
+<p>This is why validating only whether Target events are being collected is not sufficient.</p>
+<h3>Successful event collection and successful reporting integration are two separate validation exercises.</h3>
+<p>The following architecture illustrates the two independent data pipelines and how they come together in Customer Journey Analytics.</p>
+<figure><img src="../../../assets/images/articles/adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live-source-02.png" alt="Adobe Target-to-CJA reporting architecture showing two independent data pipelines: Target event collection through Web SDK and Target classification metadata through the lookup dataset. Both datasets feed into the CJA Connection, followed by Data Vie" width="939" height="1000" loading="lazy"><figcaption>Adobe Target-to-CJA reporting architecture showing two independent data pipelines: Target event collection through Web SDK and Target classification metadata through the lookup dataset. Both datasets feed into the CJA Connection, followed by Data Vie</figcaption></figure>
+<p>The architecture highlights three important stages:</p>
+<h3>A. Target event collection</h3>
+<p>Website / Adobe Target → Adobe Experience Platform Web SDK → AEP Event Dataset.</p>
+<h3>B. Target classification metadata</h3>
+<p>Adobe Target Activity configured with CJA reporting → Adobe Target Classification Events Lookup Dataset.</p>
+<h3>C. CJA reporting integration</h3>
+<p>Both datasets are added to the CJA Connection, followed by data view configuration and reporting through Workspace and the Experimentation Panel.</p>
+<p>The important distinction is that the lookup dataset is not simply another output of the Web SDK event collection pipeline. It is part of the Target-to-CJA reporting integration.</p>
+<p>Another important consideration during migration is that not every Adobe Target activity type currently supports Customer Journey Analytics as its reporting source.</p>
+<figure><img src="../../../assets/images/articles/adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live-source-03.png" alt="According to Adobe&#x27;s documentation" width="744" height="278" loading="lazy"><figcaption>According to Adobe&#x27;s documentation</figcaption></figure>
+<p>This distinction is important: an activity type can support CJA as its reporting source without supporting every CJA data view selection option during activity configuration.</p>
+<p>Organizations should validate both activity compatibility and data view support before standardizing CJA as their reporting platform.</p>
+<p>There is another important consideration: a single Target activity cannot send its reporting data to multiple reporting sources simultaneously.</p>
+<p>This makes reporting-source selection an important pre-launch configuration decision.</p>
+<p>Adding the event and lookup datasets to a CJA connection is not the final step.</p>
+<p>The data view must also be configured correctly to make Target activity information useful for reporting.</p>
+<p>The CJA connection should include:</p>
+<ol><li>The AEP event dataset receiving Target interaction data.</li><li>The Adobe Target Classification Events lookup dataset.</li></ol>
+<p>The lookup dataset should be configured using:</p>
+<ul><li>Key: key</li><li>Matching key: _experience.decisioning.propositions.scopeDetails.correlationID</li></ul>
+<p>Ensure that both datasets are available in the appropriate AEP sandbox.</p>
+<p>Add the following fields from the lookup dataset as dimensions:</p>
+<ul><li>Activity Name</li><li>Activity ID</li><li>Experience Name</li><li>Experience ID</li></ul>
+<p>These dimensions allow analysts to work with meaningful Target activity and experience information rather than relying only on technical identifiers.</p>
+<p>This is particularly important when measuring conversions that happen after the visitor initially sees a Target experience.</p>
+<p>Configure persistence for:</p>
+<ul><li>Activity Name</li><li>Activity ID</li></ul>
+<p>Without persistence, CJA links metrics only to events containing the corresponding dimension values.</p>
+<p>For example:</p>
+<p>A visitor sees a personalized Target experience on the homepage, browses several product pages, and completes a purchase on a later page.</p>
+<p>If Activity Name and Activity ID are not configured with appropriate persistence, the purchase revenue may not be attributed to the original Target activity.</p>
+<p>The appropriate persistence allocation and expiration settings should reflect the organization&#x27;s reporting requirements and intended Target attribution behavior.</p>
+<p>Adobe also documents the use of All allocation when multiple Target activities need to be tracked simultaneously without being overwritten by other activities. This should be evaluated against the specific reporting use case.</p>
+<p>If the organization plans to use the CJA Experimentation Panel, the relevant dimensions need the appropriate context labels:</p>
+<figure><img src="../../../assets/images/articles/adobe-target-to-cja-the-reporting-gap-that-can-surface-days-before-go-live-source-04.png" alt="Illustration for Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live" width="744" height="128" loading="lazy"><figcaption>Illustration for Adobe Target to CJA: The Reporting Gap That Can Surface Days Before Go-Live</figcaption></figure>
+<p>Without the correct context labels, Target activities may not appear as expected in the Experimentation Panel.</p>
+<p>This means reporting readiness requires validating the event dataset, lookup dataset, connection, and data view—not just confirming that the datasets exist.</p>
+<p>Based on our investigation, several contributing factors were identified.</p>
+<h3>1. Incomplete access provisioning</h3>
+<p>Not all Adobe Target developers had the required access to AEP and CJA.</p>
+<h3>2. Inconsistent reporting-source selection</h3>
+<p>Different developers selected different reporting sources when creating Target activities.</p>
+<h3>3. Incomplete CJA integration readiness</h3>
+<p>The organization was transitioning from Adobe Analytics to CJA, but the required CJA reporting configuration and user access were not consistently established across the development team.</p>
+<h3>4. Lack of pre-launch validation</h3>
+<p>The team validated Target activity creation and testing but did not have a specific checkpoint to confirm that activity classification metadata was available in the CJA lookup dataset.</p>
+<h3>5. Dependency on individual user knowledge</h3>
+<p>Developers were not fully aware of the downstream implications of reporting-source selection.</p>
+<h3>6. No standardized reporting configuration during migration</h3>
+<p>There was no clearly enforced standard requiring developers to use the organization&#x27;s designated reporting platform when creating new Target activities.</p>
+<p>These gaps collectively created a situation where the implementation appeared successful, but the reporting architecture was not fully ready.</p>
+<p>This type of issue can easily go unnoticed during development and testing.</p>
+<p>An Adobe Target activity can be created successfully, experiences can be delivered, and Web SDK can collect event data without immediately exposing a reporting configuration problem.</p>
+<p>The issue may only become apparent when the reporting team attempts to build CJA reports or use the Experimentation Panel.</p>
+<p>By that point, the organization may already be preparing for production deployment.</p>
+<p>Potential consequences include:</p>
+<ul><li>Missing activity and experience names in CJA.</li><li>Inability to properly associate impression data with the expected Target activity.</li><li>Incomplete experimentation reporting.</li><li>Incorrect or incomplete conversion attribution.</li><li>Additional troubleshooting between the Target, AEP, and CJA teams.</li><li>Delays in production readiness and reporting sign-off.</li><li>Potential rework to correct reporting configurations and validate affected activities.</li></ul>
+<p>The lesson is that a successful Target implementation does not automatically guarantee reporting readiness in CJA.</p>
+<p>To avoid this situation, organizations migrating from Adobe Analytics to CJA should establish a few mandatory controls.</p>
+<p>Ensure that all Adobe Target developers responsible for creating activities have the appropriate access to:</p>
+<ul><li>Adobe Target (Approver or Editor permissions).</li><li>Adobe Experience Platform.</li><li>The appropriate AEP sandbox.</li><li>Customer Journey Analytics.</li><li>Relevant CJA data views, where applicable.</li></ul>
+<p>Do not wait until the reporting team identifies a problem to address missing permissions.</p>
+<p>If CJA is the organization&#x27;s designated reporting platform, establish a standard that all new supported Target activities must use Customer Journey Analytics as their reporting source.</p>
+<p>Do not assume developers will automatically select the correct option.</p>
+<p>Include this requirement in the development guidelines and Target activity creation process.</p>
+<p>Before creating activities, confirm that the selected activity type supports CJA reporting.</p>
+<p>Pay particular attention to Auto-Target and Automated Personalization, which are not currently supported by this integration.</p>
+<p>Also distinguish between reporting-source compatibility and data view support.</p>
+<p>Before production deployment, confirm that:</p>
+<ul><li>The Adobe Target Classification Events lookup dataset exists in the expected AEP sandbox.</li><li>The dataset contains the expected classification records.</li><li>Activity IDs and experience IDs resolve to their corresponding names.</li><li>The lookup key and matching key are configured correctly in the CJA connection.</li><li>Newly created Target activities appear with their associated classification metadata.</li></ul>
+<p>Do not validate only the existence of the dataset. Validate that it contains the expected records.</p>
+<p>Confirm that:</p>
+<ul><li>Activity Name, Activity ID, Experience Name, and Experience ID are available as dimensions.</li><li>Appropriate persistence is configured for Activity Name and Activity ID.</li><li>Experimentation context labels are configured correctly.</li><li>The dimensions resolve correctly in Workspace and the Experimentation Panel.</li></ul>
+<p>Create a test Target activity using CJA as the reporting source and validate the complete reporting flow:</p>
+<ol><li>Create the activity in Adobe Target.</li><li>Confirm that the activity is configured to use CJA reporting.</li><li>Verify that the relevant classification metadata is available in the lookup dataset.</li><li>Confirm that Target event data is flowing into the AEP event dataset.</li><li>Validate that the CJA connection includes both datasets.</li><li>Confirm that the lookup matching keys are configured correctly.</li><li>Confirm that activity and experience dimensions resolve correctly in CJA.</li><li>Verify that impression and conversion metrics are available and attributed as expected.</li></ol>
+<p>Reporting validation should be treated as a formal production-readiness requirement, not something to be addressed after Target activities are launched.</p>
+<p>The Target, AEP, and CJA teams should jointly sign off on reporting readiness before production deployment.</p>
+<p>Define who is responsible for:</p>
+<ul><li>Creating and configuring Target activities.</li><li>Managing AEP access and sandbox permissions.</li><li>Maintaining the CJA connection and data views.</li><li>Validating classification metadata.</li><li>Confirming reporting readiness before go-live.</li></ul>
+<p>This prevents configuration decisions from being made independently without considering their downstream reporting impact.</p>
+<p>Before launching Adobe Target activities in an organization that has migrated to CJA, validate the following.</p>
+<ul><li>Target developers have the required Target, AEP, and CJA permissions.</li><li>The selected Target activity type supports CJA reporting.</li><li>The correct reporting source is selected for every new activity.</li><li>The selected reporting source aligns with the organization&#x27;s reporting architecture.</li></ul>
+<ul><li>The Adobe Target Classification Events lookup dataset exists in the correct sandbox.</li><li>Expected activity and experience metadata is populated.</li><li>Target event data is flowing into the AEP event dataset.</li><li>The CJA connection includes the event and lookup datasets.</li><li>Lookup matching keys are configured correctly.</li></ul>
+<ul><li>Activity Name, Activity ID, Experience Name, and Experience ID are available as dimensions.</li><li>Appropriate persistence settings are configured.</li><li>Experimentation context labels are applied correctly.</li><li>Activity and experience names resolve correctly in CJA.</li><li>Impression and conversion metrics are validated.</li><li>The Experimentation Panel displays the expected activity and experience information.</li></ul>
+<ul><li>The reporting team has completed end-to-end validation.</li><li>Target, AEP, and CJA teams have completed their respective checks.</li><li>Reporting readiness is confirmed before production deployment.</li></ul>
+<p>This experience highlights an important lesson for organizations transitioning from Adobe Analytics to Customer Journey Analytics.</p>
+<p>The migration is not simply about replacing one reporting platform with another. It requires alignment across Adobe Target configuration, AEP permissions, CJA integration, dataset availability, and reporting validation.</p>
+<p>The most important takeaway is:</p>
+<p>Do not assume that having Web SDK implemented or successfully collecting Target events guarantees that all the classification metadata required for CJA reporting will be available.</p>
+<p>Also, do not assume that an activity being successfully created in Adobe Target means it is ready for reporting in CJA.</p>
+<p>A few minutes spent validating the reporting configuration early in the implementation can prevent days of troubleshooting just before go-live.</p>
+<p>Treat Adobe Target reporting-source configuration, activity compatibility, AEP access provisioning, classification lookup dataset validation, CJA data view configuration, and end-to-end reporting as mandatory checkpoints in every Adobe Analytics-to-CJA migration and production deployment.</p>
+<h3>Validate the reporting architecture before launching the activity, not after the reporting team discovers missing data.</h3>
+<ol><li>Target reporting in Adobe Customer Journey Analytics – Adobe Target</li><li>Target reporting – Customer Journey Analytics</li><li>Configure reporting in Adobe Target</li><li>CJA Data View Configuration</li></ol>
+<p>#AdobeTarget #CustomerJourneyAnalytics #AdobeExperiencePlatform #WebSDK #DigitalAnalytics #MarTech #Personalization #AnalyticsMigration</p>
