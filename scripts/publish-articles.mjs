@@ -82,10 +82,10 @@ for (const [index, article] of articles.entries()) {
     body = body.replace(anchor, `${anchor}\n<figure><img src="../../../assets/images/articles/${image.name}.png" alt="${escape(image.caption)}" width="${width}" height="${height}" loading="lazy"><figcaption>${escape(image.caption)}</figcaption></figure>`);
   }
   const headings = [];
-  body = body.replace(/<h2>(.*?)<\/h2>/g, (_, title) => {
+  body = body.replace(/<(h2|h3)>(.*?)<\/\1>/g, (_, level, title) => {
     const id = `section-${headings.length + 1}`;
-    headings.push({ title, id });
-    return `<h2 id="${id}">${title}</h2>`;
+    headings.push({ title: htmlToText(title), id, level });
+    return `<${level} id="${id}">${title}</${level}>`;
   });
   const minutes = Math.max(1, Math.ceil(body.replace(/<[^>]*>/g, " ").trim().split(/\s+/).length / 220));
   const url = `${siteUrl}/journal/articles/${article.slug}/`;
@@ -126,7 +126,7 @@ ${nested(header)}
 <div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
 <nav class="article-pagination" aria-label="Article navigation">${navigationLink(previous, "Previous article")}${navigationLink(next, "Next article")}</nav>
 <section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2>${articles.filter(item => item.slug !== article.slug).map(item => `<p><a class="text-link" href="${articleLink(item, "../")}">${escape(item.title)} →</a></p>`).join("\n")}</section>
-</div><aside class="article-aside"><strong>In this article</strong>${headings.map(heading => `<a href="#${heading.id}">${heading.title}</a>`).join("\n")}</aside></div></section>
+</div><aside class="article-aside"><strong>In this article</strong>${headings.map(heading => `<a class="${heading.level}" href="#${heading.id}">${heading.title}</a>`).join("\n")}</aside></div></section>
 </main>${nested(footer)}
 <button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
 <script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>

@@ -1,0 +1,123 @@
+<p><em>Discover, inspect, and troubleshoot Adobe Experience Platform data, pipelines, profiles, and governance from one searchable workspace</em></p>
+<p>If you work with Adobe Experience Platform (AEP), you&#x27;ll probably recognize this situation.</p>
+<p>Which schema sits behind a dataset? Did last night&#x27;s batch ingestion succeed? Which dataflow run failed? Where is a particular audience defined? What governance labels apply to a dataset?</p>
+<p>Answering these questions often involves navigating multiple sections of Adobe Experience Platform, switching between API documentation and Postman collections, and interpreting raw JSON responses.</p>
+<p><strong>AEP Intelligence</strong> is a web application designed to simplify that experience.</p>
+<p>It brings AEP discovery, inspection, monitoring, and selected ingestion workflows into one searchable workspace, with structured tables, raw API response inspection, and visual reports.</p>
+<p>The objective is straightforward: make platform investigation more accessible without requiring practitioners to navigate multiple tools for every operational question.</p>
+<h2>What can you do with AEP Intelligence?</h2>
+<h3>1. Connect and get an overview of your platform</h3>
+<p>The application supports Adobe OAuth Server-to-Server authentication, allowing credentials to be entered manually or populated from a locally selected configuration file.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-01.png" alt="Figure 1. Adobe connection page with empty credential fields" width="614" height="1500" loading="lazy"><figcaption>Figure 1. Adobe connection page with empty credential fields</figcaption></figure>
+<p>Once connected, the dashboard provides an overview of platform resources, including:</p>
+<ul><li>Schemas and datasets.</li><li>Audiences and segments.</li><li>Dataflows and ingestion activity.</li><li>Queries and scheduled services.</li><li>Packages, policies, and other platform resources.</li></ul>
+<figure><img src="../../../assets/images/articles/aep-intelligence-02.png" alt="Figure 2. Application dashboard showing synthetic inventory counts" width="585" height="400" loading="lazy"><figcaption>Figure 2. Application dashboard showing synthetic inventory counts</figcaption></figure>
+<p>Instead of starting with individual API calls, practitioners have a consolidated view to help identify where further investigation is needed.</p>
+<h3>2. Explore schemas and datasets</h3>
+<p>Understanding the relationship between schemas and datasets is fundamental to working with AEP.</p>
+<p>The schema explorer provides searchable schema records, including names, versions, and identifiers, with the ability to inspect the underlying JSON.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-03.png" alt="Figure 3. Schema inventory with synthetic schema records" width="1104" height="1000" loading="lazy"><figcaption>Figure 3. Schema inventory with synthetic schema records</figcaption></figure>
+<p>The dataset explorer extends this functionality with:</p>
+<ul><li>Dataset metadata and schema references.</li><li>Field-level inspection.</li><li>Data Access previews.</li><li>Bounded file samples.</li><li>Sample-based profiling.</li><li>Ingestion diagnostics.</li></ul>
+<p>For example, searching for a customer-related dataset can quickly narrow the inventory and provide access to its underlying structure.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-04.png" alt="Figure 4. Dataset inventory filtered for “customer”" width="1384" height="954" loading="lazy"><figcaption>Figure 4. Dataset inventory filtered for “customer”</figcaption></figure>
+<p>This is particularly useful for data engineers validating XDM structures and investigating dataset configurations.</p>
+<h3>3. Explore Catalog metadata and batches</h3>
+<p>The Catalog workspace provides searchable access to dataset metadata, descriptions, identifiers, and related information.</p>
+<p>Governance and engineering teams can discover relevant assets without manually constructing API requests.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-05.png" alt="Figure 5. Catalog dataset retrieval with synthetic results" width="845" height="1500" loading="lazy"><figcaption>Figure 5. Catalog dataset retrieval with synthetic results</figcaption></figure>
+<p>The batch explorer provides another important operational view, including:</p>
+<ul><li>Batch identifiers.</li><li>Associated dataset IDs.</li><li>Processing statuses.</li><li>Creation timestamps.</li><li>Input sizes and file counts.</li></ul>
+<figure><img src="../../../assets/images/articles/aep-intelligence-06.png" alt="Figure 6. Catalog batch listing with synthetic statuses" width="990" height="1500" loading="lazy"><figcaption>Figure 6. Catalog batch listing with synthetic statuses</figcaption></figure>
+<p>This helps practitioners identify batches that require further investigation and understand the ingestion history associated with a dataset.</p>
+<h3>4. Monitor pipelines with Flow Service</h3>
+<p>Data ingestion troubleshooting frequently requires tracing execution records across source connections, destinations, and dataflows.</p>
+<p>The Flow Service workspace provides visibility into:</p>
+<ul><li>Flow execution records.</li><li>Flow IDs and associated connections.</li><li>Execution statuses and timestamps.</li><li>Source and target connections.</li><li>Flow specifications.</li><li>Destinations.</li></ul>
+<figure><img src="../../../assets/images/articles/aep-intelligence-07.png" alt="Figure 7. Source flow runs with synthetic execution records" width="1137" height="1500" loading="lazy"><figcaption>Figure 7. Source flow runs with synthetic execution records</figcaption></figure>
+<p>Search and detail controls make it easier to locate a particular execution and investigate what happened.</p>
+<p>For teams managing multiple ingestion pipelines, having these resources accessible from one workspace can simplify operational investigation.</p>
+<h3>5. Discover audiences and Query Service activity</h3>
+<p>AEP Intelligence also brings segmentation and Query Service discovery into the same environment.</p>
+<p><strong>Audience exploration</strong></p>
+<p>The segmentation workspace provides searchable audience records with names, identifiers, and lifecycle statuses.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-08.png" alt="Figure 8. Audience listing with synthetic audiences" width="801" height="1500" loading="lazy"><figcaption>Figure 8. Audience listing with synthetic audiences</figcaption></figure>
+<p>This helps marketers, architects, and engineers locate existing audiences before investigating their definitions or downstream activation.</p>
+<p><strong>Query Service exploration</strong></p>
+<p>The Query Service workspace provides access to existing query metadata, including identifiers, names, statuses, and update information.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-09.png" alt="Figure 9. Query Service showing synthetic queries" width="896" height="1500" loading="lazy"><figcaption>Figure 9. Query Service showing synthetic queries</figcaption></figure>
+<p>Practitioners can filter and inspect individual queries instead of scanning raw API payloads.</p>
+<p>Together, these capabilities provide a useful starting point for understanding audience and analytical assets within the platform.</p>
+<h3>6. Explore Data Prep functions and Adobe Sensei models</h3>
+<p>The application also includes discovery capabilities for data transformation and machine learning assets.</p>
+<p><strong>Data Prep functions</strong></p>
+<p>The mapping function explorer presents available functions in a searchable reference.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-10.png" alt="Figure 10. Data Prep functions with synthetic descriptions" width="1031" height="1000" loading="lazy"><figcaption>Figure 10. Data Prep functions with synthetic descriptions</figcaption></figure>
+<p>For example, engineers developing mappings can quickly locate functions such as:</p>
+<ul><li>trim – removes leading and trailing spaces.</li><li>concat – joins string values.</li><li>lower – converts a string to lowercase.</li><li>substring – extracts part of a string.</li></ul>
+<p><strong>Adobe Sensei models</strong></p>
+<p>The model explorer provides visibility into available model assets, including names, identifiers, statuses, and algorithms.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-11.png" alt="Figure 11. Sensei model inventory with synthetic models" width="1040" height="1500" loading="lazy"><figcaption>Figure 11. Sensei model inventory with synthetic models</figcaption></figure>
+<p>This creates an accessible starting point for exploring existing machine learning resources without manually inspecting API responses.</p>
+<h3>7. Understand data usage and governance labels</h3>
+<p>Data governance is an important part of every AEP implementation.</p>
+<p>The Policy Service workspace provides a searchable listing of governance labels, including their identifiers, names, and descriptions.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-12.png" alt="Figure 12. Policy Service labels with synthetic descriptions" width="905" height="1500" loading="lazy"><figcaption>Figure 12. Policy Service labels with synthetic descriptions</figcaption></figure>
+<p>Practitioners can identify labels relevant to a particular data usage scenario and retrieve additional details.</p>
+<p>For architects and governance teams, this provides a convenient way to investigate the labels associated with data usage restrictions and understand the governance metadata available within the platform.</p>
+<h3>8. Monitor ingestion metrics with Observability</h3>
+<p>Understanding ingestion performance requires more than checking whether a pipeline completed successfully.</p>
+<p>The Observability workspace accepts metrics requests and presents the returned datapoints in a structured table.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-13.png" alt="Figure 13. Observability request, synthetic datapoints, and raw response" width="600" height="1500" loading="lazy"><figcaption>Figure 13. Observability request, synthetic datapoints, and raw response</figcaption></figure>
+<p>An expandable response view allows practitioners to compare the displayed values with the underlying JSON.</p>
+<p>This is useful when investigating ingestion activity, validating metric responses, or troubleshooting differences between the rendered output and the original API payload.</p>
+<h3>9. Inspect customer profiles and profile distributions</h3>
+<p>Customer profile investigation is another important capability.</p>
+<p><strong>Profile Lookup</strong></p>
+<p>The Profile Lookup workspace uses an identity and namespace to retrieve and display a unified profile response.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-14.png" alt="Figure 14. Profile lookup with an entirely synthetic person" width="782" height="1500" loading="lazy"><figcaption>Figure 14. Profile lookup with an entirely synthetic person</figcaption></figure>
+<p>The demonstration uses a fictional individual and a reserved .invalid email address, allowing the interface to illustrate profile inspection without exposing real customer information.</p>
+<p><strong>Profile Preview</strong></p>
+<p>The Profile Preview report transforms dataset distribution values into visual charts and searchable tables.</p>
+<figure><img src="../../../assets/images/articles/aep-intelligence-15.png" alt="Figure 15. Profile distribution chart and table with synthetic values" width="709" height="1500" loading="lazy"><figcaption>Figure 15. Profile distribution chart and table with synthetic values</figcaption></figure>
+<p>This helps practitioners understand the distribution of records across datasets and inspect the underlying values.</p>
+<p>One important consideration: distribution categories can overlap, so the individual category counts should not automatically be added together to calculate a total.</p>
+<h3>10. Navigate sandbox environments</h3>
+<p>Working across Development, Staging, and Production environments requires clear visibility into the selected sandbox.</p>
+<p>The sandbox directory provides searchable information about:</p>
+<ul><li>Sandbox names and identifiers.</li><li>Sandbox types.</li><li>Environment states.</li><li>Available metadata.</li></ul>
+<figure><img src="../../../assets/images/articles/aep-intelligence-16.png" alt="Figure 16. Sandbox directory with synthetic environments" width="1148" height="1000" loading="lazy"><figcaption>Figure 16. Sandbox directory with synthetic environments</figcaption></figure>
+<p>This helps practitioners confirm the environment they intend to investigate before working with platform resources.</p>
+<h3>Beyond these capabilities</h3>
+<p>AEP Intelligence includes additional workspaces that extend its coverage across the platform.</p>
+<p>These include:</p>
+<ul><li>Packages, Access Control Policies, and Audit User Activity, including Excel export.</li><li>Identity Service lookups.</li><li>Data Hygiene quotas and requests.</li><li>Unified Tags.</li><li>Batch Ingestion and Streaming Ingestion.</li></ul>
+<p>The application also supports dataset creation and accelerated Query Service execution.</p>
+<p>Importantly, these capabilities are not all read-only. Operations that write to or execute against the connected sandbox require appropriate permissions and explicit confirmation.</p>
+<h3>Important operational and security considerations</h3>
+<p>A platform utility that connects to Adobe Experience Platform must be treated with the same care as any other application accessing enterprise data.</p>
+<p>A few considerations are particularly important.</p>
+<p><strong>1. Understand which operations modify the platform.</strong></p>
+<p>Most discovery and inspection capabilities are read-only. However, Batch Ingestion, Streaming Ingestion, dataset creation, and accelerated Query Service execution can write to or run against the connected sandbox.</p>
+<p>Review the operation and its impact before confirming execution.</p>
+<p><strong>2. Use least-privilege credentials.</strong></p>
+<p>The application does not authenticate access to its connection page. Use appropriately restricted credentials, obtain organizational approval before connecting sensitive environments, and do not expose the service to untrusted users.</p>
+<p><strong>3. Understand session handling.</strong></p>
+<p>Credentials, tokens, and inventory are held in server memory rather than files or browser storage. Sessions are temporary, expire after 60 minutes of inactivity, and are cleared server-side when logging out.</p>
+<p>Log out before closing your browser.</p>
+<p><strong>4. Remember that results depend on permissions.</strong></p>
+<p>The resources visible to a user depend on the selected sandbox, Adobe permissions, and individual service responses.</p>
+<p>An API failure is reported independently, with the corresponding count shown as unavailable rather than incorrectly represented as zero.</p>
+<p>These considerations are important when using the application in any environment connected to Adobe Experience Platform.</p>
+<h3>Explore AEP Intelligence</h3>
+<p>Adobe Experience Platform is much more than a collection of datasets and ingestion pipelines.</p>
+<p>Schemas define the structure of data. Datasets hold that data. Batches and dataflows govern ingestion. Identity and profile services help build unified customer profiles. Audiences support segmentation, while governance labels influence how data can be used.</p>
+<p>Investigating these resources often requires moving across different platform services.</p>
+<p><strong>AEP Intelligence brings these capabilities together in one searchable workspace</strong>, with the goal of making platform discovery, investigation, and selected operational workflows faster and more accessible.</p>
+<p>Whether you&#x27;re an AEP architect, data engineer, analytics professional, marketer, or governance lead, the application provides a consolidated starting point for exploring your Experience Platform environment.</p>
+<p><strong>Explore the application:</strong></p>
+<p><a href="https://aep-audit-tool.onrender.com" target="_blank" rel="noopener noreferrer">https://aep-audit-tool.onrender.com</a></p>
+<p>I&#x27;d love to hear from the AEP community:</p>
+<p><strong>Which part of your Adobe Experience Platform workflow takes the most time to investigate today?</strong></p>
+<p>And what additional capabilities would make a unified AEP workspace more valuable in your day-to-day work?</p>
+<p>#AdobeExperiencePlatform #AEP #CustomerDataPlatform #DataEngineering #MarTech</p>

@@ -102,7 +102,8 @@
 .article-layout{grid-template-columns:minmax(0,760px) 240px;gap:clamp(28px,4vw,64px);align-items:start}
 .article-content{min-width:0;overflow-wrap:anywhere}
 .article-aside{max-height:calc(100dvh - 130px);overflow-y:auto}
-.article-content h2{scroll-margin-top:100px}
+.article-aside a.h3{padding-left:12px;border-left:2px solid var(--line)}
+.article-content h2,.article-content h3{scroll-margin-top:100px}
 .article-content .lead{font-size:1.22rem;line-height:1.75;color:#435344}
 .article-content ul{padding-left:22px}
 .article-content pre{max-width:100%;overflow-x:auto;background:var(--sage-soft);padding:18px;font-size:.85rem;line-height:1.6}

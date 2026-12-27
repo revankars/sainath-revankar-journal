@@ -1,5 +1,15 @@
 [
   {
+    "slug": "aep-intelligence",
+    "cover": "aep-intelligence.jpg",
+    "title": "AEP Intelligence: Your Command Center for Adobe Experience Platform",
+    "description": "Discover, inspect, and troubleshoot Adobe Experience Platform data, pipelines, profiles, and governance from one searchable workspace",
+    "category": "Adobe Experience Platform",
+    "filters": ["architecture", "data"],
+    "date": "2026-12-27",
+    "source": "https://www.linkedin.com/pulse/aep-intelligence-your-command-center-adobe-experience-revankar-eyqsc/"
+  },
+  {
     "slug": "understanding-merchandising-evars",
     "cover": "merchandising-evars.jpg",
     "title": "Understanding Merchandising eVars: Product Syntax, Conversion Variable Syntax, Binding & Allocation — From Adobe Analytics to CJA",

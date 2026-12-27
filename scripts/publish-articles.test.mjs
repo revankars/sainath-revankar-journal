@@ -21,19 +21,44 @@ test("publishing is repeatable and retains the complete article bodies and dates
     const source = await read(`data/articles/${article.slug}.html`);
     const body = html.match(/<article class="article-content">([\s\S]*?)<\/article>/)?.[1];
     assert.ok(body, `Static article body: ${article.slug}`);
-    const withoutGeneratedMarkup = body.replace(/\n<figure>[\s\S]*?<\/figure>/g, "")
-      .replace(/<h2 id="[^"]+">/g, "<h2>").replace(/\s+/g, " ").trim();
-    assert.equal(withoutGeneratedMarkup, source.replace(/\s+/g, " ").trim());
+    const withoutGeneratedMarkup = body
+      .replace(/\n?<figure>[\s\S]*?<\/figure>/g, "")
+      .replace(/<(h2|h3) id="[^"]+">/g, "<$1>")
+      .replace(/\s+/g, " ")
+      .trim();
+    const withoutGeneratedSourceMarkup = source
+      .replace(/\n?<figure>[\s\S]*?<\/figure>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    assert.equal(withoutGeneratedMarkup, withoutGeneratedSourceMarkup);
     const schema = JSON.parse(html.match(/id="site-structured-data">([\s\S]*?)<\/script>/)[1]);
     assert.equal(schema.datePublished, article.date);
     assert.equal(schema.headline, article.title);
     assert.equal(schema.isBasedOn, article.source);
     assert.ok(html.includes(`datetime="${article.date}"`));
     const expectedImages = images.filter(image => (image.article || "understanding-merchandising-evars") === article.slug);
-    assert.equal((body.match(/<figure>/g) || []).length, expectedImages.length);
+    const sourceFigureCount = (source.match(/<figure>/g) || []).length;
+    assert.equal((body.match(/<figure>/g) || []).length, expectedImages.length + sourceFigureCount);
     for (const image of expectedImages) {
       assert.ok(body.includes(`assets/images/articles/${image.name}.png`));
     }
+  }
+});
+
+test("every onsite article table of contents matches all H2 and H3 sections", async () => {
+  for (const article of articles) {
+    const html = await read(`journal/articles/${article.slug}/index.html`);
+    const body = html.match(/<article class="article-content">([\s\S]*?)<\/article>/)?.[1] || "";
+    const aside = html.match(/<aside class="article-aside">([\s\S]*?)<\/aside>/)?.[1] || "";
+    const headings = [...body.matchAll(/<(h2|h3) id="([^"]+)">([\s\S]*?)<\/\1>/g)];
+    for (const [, , id, title] of headings) {
+      assert.ok(aside.includes(`href="#${id}"`), `${article.slug}: missing TOC link for ${title}`);
+    }
+    assert.equal(
+      (aside.match(/<a class="h[23]" href="/g) || []).length,
+      headings.length,
+      `${article.slug}: TOC heading count`
+    );
   }
 });
 
