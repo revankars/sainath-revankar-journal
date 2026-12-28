@@ -27,6 +27,7 @@
 <ul><li>Batch identifiers.</li><li>Associated dataset IDs.</li><li>Processing statuses.</li><li>Creation timestamps.</li><li>Input sizes and file counts.</li></ul>
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-06.png" alt="Figure 6. Catalog batch listing with synthetic statuses" width="990" height="1500" loading="lazy"><figcaption>Figure 6. Catalog batch listing with synthetic statuses</figcaption></figure>
 <p>This helps practitioners identify batches that require further investigation and understand the ingestion history associated with a dataset.</p>
+<h3>4. Monitor pipelines with Flow Service</h3>
 <p>Data ingestion troubleshooting frequently requires tracing execution records across source connections, destinations, and dataflows.</p>
 <p>The Flow Service workspace provides visibility into:</p>
 <ul><li>Flow execution records.</li><li>Flow IDs and associated connections.</li><li>Execution statuses and timestamps.</li><li>Source and target connections.</li><li>Flow specifications.</li><li>Destinations.</li></ul>
@@ -58,11 +59,13 @@
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-12.png" alt="Figure 12. Policy Service labels with synthetic descriptions" width="905" height="1500" loading="lazy"><figcaption>Figure 12. Policy Service labels with synthetic descriptions</figcaption></figure>
 <p>Practitioners can identify labels relevant to a particular data usage scenario and retrieve additional details.</p>
 <p>For architects and governance teams, this provides a convenient way to investigate the labels associated with data usage restrictions and understand the governance metadata available within the platform.</p>
+<h3>8. Monitor ingestion metrics with Observability</h3>
 <p>Understanding ingestion performance requires more than checking whether a pipeline completed successfully.</p>
 <p>The Observability workspace accepts metrics requests and presents the returned datapoints in a structured table.</p>
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-13.png" alt="Figure 13. Observability request, synthetic datapoints, and raw response" width="600" height="1500" loading="lazy"><figcaption>Figure 13. Observability request, synthetic datapoints, and raw response</figcaption></figure>
 <p>An expandable response view allows practitioners to compare the displayed values with the underlying JSON.</p>
 <p>This is useful when investigating ingestion activity, validating metric responses, or troubleshooting differences between the rendered output and the original API payload.</p>
+<h3>9. Inspect customer profiles and profile distributions</h3>
 <p>Customer profile investigation is another important capability.</p>
 <h3>Profile Lookup</h3>
 <p>The Profile Lookup workspace uses an identity and namespace to retrieve and display a unified profile response.</p>
@@ -83,6 +86,7 @@
 <ul><li>Packages, Access Control Policies, and Audit User Activity, including Excel export.</li><li>Identity Service lookups.</li><li>Data Hygiene quotas and requests.</li><li>Unified Tags.</li><li>Batch Ingestion and Streaming Ingestion.</li></ul>
 <p>The application also supports dataset creation and accelerated Query Service execution.</p>
 <p>Importantly, these capabilities are not all read-only. Operations that write to or execute against the connected sandbox require appropriate permissions and explicit confirmation.</p>
+<h3>Important operational and security considerations</h3>
 <p>A platform utility that connects to Adobe Experience Platform must be treated with the same care as any other application accessing enterprise data.</p>
 <p>A few considerations are particularly important.</p>
 <h3>1. Understand which operations modify the platform.</h3>

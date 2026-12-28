@@ -1,51 +1,66 @@
 <p><em>Distinguish requesting, rendering and display notifications when implementing Adobe Target with the Web SDK.</em></p>
+<h3>Why the distinction matters</h3>
 <p>One of the biggest sources of confusion when implementing Adobe Target with the Adobe Experience Platform (AEP) Web SDK is understanding what actually happens after you call sendEvent() .</p>
 <p>Many developers assume a single sendEvent() call handles the entire personalization lifecycle — requesting content, displaying it, and recording the impression. In reality, these are three distinct, independent operations:</p>
 <ol><li>Requesting personalization</li><li>Rendering personalization</li><li>Reporting that the personalization was displayed</li></ol>
 <p>Each step can silently succeed or fail without affecting the others. The result is a deceptively common scenario: your activity appears in the network response, your page renders the correct experience, yet Adobe Target reports zero impressions. Or the reverse — impressions are counted for content that never actually reached the page. Both outcomes corrupt your activity data and undermine any optimization decisions built on top of it.</p>
 <p>Understanding where these three responsibilities begin and end is the foundation for implementing Target correctly — and for diagnosing issues quickly when something breaks.</p>
+<h3>VEC vs. Form-Based Activities: Why the Confusion Exists</h3>
 <p>Most developers first encounter Adobe Target through Visual Experience Composer (VEC) activities. In a standard VEC implementation, the Web SDK can handle the entire lifecycle automatically — requesting decisions, applying DOM changes, and sending the display notification after rendering. Because so much is abstracted away, it&#x27;s easy to assume that simply receiving a proposition means the content was shown and an impression was counted.</p>
 <p>The assumption breaks down the moment you move to Form-Based Activities or a custom rendering solution. In those cases, the SDK still fetches and returns the proposition — but your application becomes responsible for rendering the content and telling Target it was displayed. The SDK has no visibility into your DOM manipulation or your component render cycle. If you don&#x27;t send the display notification, no impression is recorded, regardless of what the user sees.</p>
 <p>The core question to anchor your implementation is: which component owns each stage of the lifecycle — the Web SDK, or your application?</p>
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-01.png" alt="Lifecycle - the Web SDK or your application" width="744" height="238" loading="lazy"><figcaption>Lifecycle - the Web SDK or your application</figcaption></figure>
 <p>Note: When impressions are missing on a Form-Based Activity, the issue is almost always in the application-owned stages — either the display notification was never sent, or it was sent before the content was actually rendered.</p>
+<h3>The three phases of Target personalization</h3>
 <p>Think of Adobe Target like a restaurant. Placing an order, having your food delivered to the table, and the kitchen logging that the meal was served are three separate events. The same is true for personalization.</p>
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-02.png" alt="Three Phases" width="744" height="182" loading="lazy"><figcaption>Three Phases</figcaption></figure>
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-03.png" alt="Phase 1-3" width="667" height="400" loading="lazy"><figcaption>Phase 1-3</figcaption></figure>
+<h3>Phase 1 — Requesting personalization</h3>
 <p>When the Web SDK sends a personalization request, it is simply asking Target one question: &quot;Do you have any decisions for these scopes?&quot;</p>
 <p>Or, in raw XDM payload form:</p>
 <p>Target evaluates the visitor against your audiences, activities, and experiences, then returns one or more propositions. That&#x27;s where this phase ends. At this point:</p>
 <ul><li>No content has been displayed to the user</li><li>No impression has been counted</li><li>No DOM changes have been made</li></ul>
 <p>The proposition is data — available in memory, ready to be acted on. Nothing more happens until your implementation explicitly moves to Phase 2.</p>
 <p>Note: The view scope is the default page scope — it maps to all VEC activities targeting the current page URL. Custom scopes like &quot;signin&quot; correspond to Form-Based Activity locations you&#x27;ve defined in Target.</p>
+<h3>Phase 2 — Rendering the proposition</h3>
 <p>Receiving a proposition doesn&#x27;t put anything on the page. How rendering happens depends on your implementation strategy.</p>
+<h3>Automatic rendering</h3>
 <p>When renderDecisions: true is set, the Web SDK automatically applies Visual Experience Composer (VEC) modifications — DOM changes, style overrides, content swaps — without any additional code from you.</p>
+<h3>Automatic rendering flow</h3>
 <p>sendEvent() → Receive proposition → SDK updates DOM → User sees experience</p>
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-04.png" alt="Automatic rendering flow" width="744" height="196" loading="lazy"><figcaption>Automatic rendering flow</figcaption></figure>
 <p>In this scenario, your application does not need to manipulate the DOM.</p>
+<h3>Manual rendering</h3>
 <p>When renderDecisions: false, the SDK only retrieves the proposition. Your code is entirely responsible for rendering the content. This is the common pattern for Form-Based Activities, React/Angular/Vue apps, and any scenario where you control exactly when and how content appears.</p>
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-05.png" alt="Manual rendering steps" width="744" height="140" loading="lazy"><figcaption>Manual rendering steps</figcaption></figure>
 <p>Important: When rendering manually, you must also manually send the display notification (Phase 3). The SDK cannot know when your code has actually shown the content to the user.</p>
 <p>Manual rendering is common for:</p>
 <ul><li>Form-Based Activities</li><li>Single Page Applications (React, Angular, Vue)</li><li>Custom rendering frameworks</li></ul>
+<h3>Phase 3 — Recording an impression</h3>
 <p>This is the most misunderstood part of Target. Adobe Target only counts an impression after it receives a decisioning.propositionDisplay event. Rendering the content does not automatically trigger this — you must send it explicitly, or configure the SDK to send it automatically.</p>
 <p>Note: The display notification must include the proposition&#x27;s id, scope, and scopeDetails. Missing any of these means Target cannot match the notification to an activity, and the impression won&#x27;t be recorded.</p>
+<h3>Complete Form-Based Activity flow</h3>
 <p>Step 1 — Send event, request decisionScopes</p>
 <p>Step 2 — Adobe Target evaluates and returns proposition</p>
 <p>Step 3 — Application renders content to DOM</p>
 <p>Step 4 — Application sends propositionDisplay notification</p>
 <p>Step 5 — Target records impression</p>
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-06.png" alt="Form-Based Activity Flow" width="917" height="868" loading="lazy"><figcaption>Form-Based Activity Flow</figcaption></figure>
+<h3>Understanding renderAttempted</h3>
 <p>You&#x27;ll often see &quot;renderAttempted&quot;: true on a proposition and assume it means the visitor saw the content. It doesn&#x27;t.</p>
 <p>renderAttempted is an internal SDK state flag. It means the proposition went through the rendering pipeline — either automatically (when renderDecisions: true) or was programmatically marked as rendered. It tells you nothing about whether:</p>
 <ul><li>The rendered element was actually visible in the viewport</li><li>A decisioning.propositionDisplay event was sent</li><li>Adobe Target recorded an impression</li><li>The user interacted with the experience in any way</li></ul>
 <p>Think of renderAttempted as a receipt from the SDK&#x27;s renderer, not a confirmation from Adobe Target&#x27;s reporting system.</p>
+<h3>Adobe Tags send event options explained</h3>
 <p>If you&#x27;re using Adobe Tags (formerly Launch), the AEP Web SDK Extension&#x27;s Send Event action exposes several options that map directly to the three phases above.</p>
+<h3>Use Guided Events</h3>
 <p>Guided Events simplifies configuration by surfacing only the settings relevant to a specific use case. Choose between two event types:</p>
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-07.png" alt="Two event types" width="744" height="195" loading="lazy"><figcaption>Two event types</figcaption></figure>
 <p>For reference, this is what I’m referring to in Adobe Tags.</p>
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-08.png" alt="Guided Events" width="1084" height="760" loading="lazy"><figcaption>Guided Events</figcaption></figure>
+<h3>Render Visual Personalization Decisions</h3>
 <p>When enabled, the SDK automatically applies VEC modifications to the page (equivalent to renderDecisions: true). When disabled, your application is responsible for rendering — typical for Form-Based Activities.</p>
+<h3>Automatically Send a Display Event</h3>
 <p>This option controls whether the SDK automatically sends the propositionDisplay notification after rendering.</p>
 <p>When enabled: SDK renders content → SDK automatically sends propositionDisplay. Recommended for most VEC implementations.</p>
 <p>When disabled: Application renders content → Application decides when to notify Target. Use this when:</p>
@@ -53,11 +68,14 @@
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-09.png" alt="Illustration for Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking" width="1180" height="580" loading="lazy"><figcaption>Illustration for Adobe Target with AEP Web SDK: Understanding Requests, Rendering, Display Events, and Impression Tracking</figcaption></figure>
 <p>Disabling auto display is useful when content is shown only after user interaction, rendered asynchronously, or when you want to batch display notifications with another Web SDK event using the Include Rendered Propositions option on a later call.</p>
 <p>Key principle: Only send the display notification after the user has actually been presented with the personalized content.</p>
+<h3>Request Default Personalization Choices</h3>
 <p>Controls whether the SDK requests the default page scope (__view__) and default surface automatically.</p>
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-10.png" alt="Request personalization" width="744" height="365" loading="lazy"><figcaption>Request personalization</figcaption></figure>
 <figure><img src="../../../assets/images/articles/adobe-target-with-aep-web-sdk-understanding-requests-rendering-display-events-and-impression-trackin-source-11.png" alt="Request Personalization is what I’m referring to in Adobe Tags." width="1078" height="348" loading="lazy"><figcaption>Request Personalization is what I’m referring to in Adobe Tags.</figcaption></figure>
+<h3>Troubleshooting checklist</h3>
 <p>If your activity appears in the network response but impressions aren&#x27;t being recorded in Target reporting, work through this list in order:</p>
 <ul><li>Confirm the proposition exists — Check the sendEvent response for your scope in the propositions array</li><li>Verify scope match — The requested scope must match the activity location exactly (case-sensitive)</li><li>Confirm content was rendered — Inspect the element in the DOM, not just the JavaScript variable</li><li>Confirm display event was sent — Search network requests for the decisioning.propositionDisplay event type</li><li>Verify notification payload — The display notification must include the proposition&#x27;s id, scope, and scopeDetails</li><li>Validate payload structure — Search network requests for _experience.decisioning.propositions</li><li>Check renderAttempted assumption — renderAttempted: true is not a confirmed impression — it is not</li></ul>
+<h3>Final Thoughts</h3>
 <p>Adobe Target personalization is easier to understand when you separate the implementation into three independent responsibilities:</p>
 <ul><li>Requesting personalization asks Target for eligible experiences.</li><li>Rendering personalization determines how and when the visitor sees those experiences.</li><li>Recording a display tells Target that the experience was actually shown, allowing impressions and reporting to remain accurate.</li></ul>
 <p>Keeping these concepts separate — and choosing the right SDK options for each — leads to implementations that are easier to build, easier to debug, and produce reliable data for your optimization programs.</p>

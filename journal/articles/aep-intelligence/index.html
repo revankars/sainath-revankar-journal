@@ -49,6 +49,7 @@
 <ul><li>Batch identifiers.</li><li>Associated dataset IDs.</li><li>Processing statuses.</li><li>Creation timestamps.</li><li>Input sizes and file counts.</li></ul>
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-06.png" alt="Figure 6. Catalog batch listing with synthetic statuses" width="990" height="1500" loading="lazy"><figcaption>Figure 6. Catalog batch listing with synthetic statuses</figcaption></figure>
 <p>This helps practitioners identify batches that require further investigation and understand the ingestion history associated with a dataset.</p>
+<h3 id="section-2">4. Monitor pipelines with Flow Service</h3>
 <p>Data ingestion troubleshooting frequently requires tracing execution records across source connections, destinations, and dataflows.</p>
 <p>The Flow Service workspace provides visibility into:</p>
 <ul><li>Flow execution records.</li><li>Flow IDs and associated connections.</li><li>Execution statuses and timestamps.</li><li>Source and target connections.</li><li>Flow specifications.</li><li>Destinations.</li></ul>
@@ -56,22 +57,22 @@
 <p>Search and detail controls make it easier to locate a particular execution and investigate what happened.</p>
 <p>For teams managing multiple ingestion pipelines, having these resources accessible from one workspace can simplify operational investigation.</p>
 <p>AEP Intelligence also brings segmentation and Query Service discovery into the same environment.</p>
-<h3 id="section-2">Audience exploration</h3>
+<h3 id="section-3">Audience exploration</h3>
 <p>The segmentation workspace provides searchable audience records with names, identifiers, and lifecycle statuses.</p>
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-08.png" alt="Figure 8. Audience listing with synthetic audiences" width="801" height="1500" loading="lazy"><figcaption>Figure 8. Audience listing with synthetic audiences</figcaption></figure>
 <p>This helps marketers, architects, and engineers locate existing audiences before investigating their definitions or downstream activation.</p>
-<h3 id="section-3">Query Service exploration</h3>
+<h3 id="section-4">Query Service exploration</h3>
 <p>The Query Service workspace provides access to existing query metadata, including identifiers, names, statuses, and update information.</p>
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-09.png" alt="Figure 9. Query Service showing synthetic queries" width="896" height="1500" loading="lazy"><figcaption>Figure 9. Query Service showing synthetic queries</figcaption></figure>
 <p>Practitioners can filter and inspect individual queries instead of scanning raw API payloads.</p>
 <p>Together, these capabilities provide a useful starting point for understanding audience and analytical assets within the platform.</p>
 <p>The application also includes discovery capabilities for data transformation and machine learning assets.</p>
-<h3 id="section-4">Data Prep functions</h3>
+<h3 id="section-5">Data Prep functions</h3>
 <p>The mapping function explorer presents available functions in a searchable reference.</p>
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-10.png" alt="Figure 10. Data Prep functions with synthetic descriptions" width="1031" height="1000" loading="lazy"><figcaption>Figure 10. Data Prep functions with synthetic descriptions</figcaption></figure>
 <p>For example, engineers developing mappings can quickly locate functions such as:</p>
 <ul><li>trim – removes leading and trailing spaces.</li><li>concat – joins string values.</li><li>lower – converts a string to lowercase.</li><li>substring – extracts part of a string.</li></ul>
-<h3 id="section-5">Adobe Sensei models</h3>
+<h3 id="section-6">Adobe Sensei models</h3>
 <p>The model explorer provides visibility into available model assets, including names, identifiers, statuses, and algorithms.</p>
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-11.png" alt="Figure 11. Sensei model inventory with synthetic models" width="1040" height="1500" loading="lazy"><figcaption>Figure 11. Sensei model inventory with synthetic models</figcaption></figure>
 <p>This creates an accessible starting point for exploring existing machine learning resources without manually inspecting API responses.</p>
@@ -80,17 +81,19 @@
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-12.png" alt="Figure 12. Policy Service labels with synthetic descriptions" width="905" height="1500" loading="lazy"><figcaption>Figure 12. Policy Service labels with synthetic descriptions</figcaption></figure>
 <p>Practitioners can identify labels relevant to a particular data usage scenario and retrieve additional details.</p>
 <p>For architects and governance teams, this provides a convenient way to investigate the labels associated with data usage restrictions and understand the governance metadata available within the platform.</p>
+<h3 id="section-7">8. Monitor ingestion metrics with Observability</h3>
 <p>Understanding ingestion performance requires more than checking whether a pipeline completed successfully.</p>
 <p>The Observability workspace accepts metrics requests and presents the returned datapoints in a structured table.</p>
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-13.png" alt="Figure 13. Observability request, synthetic datapoints, and raw response" width="600" height="1500" loading="lazy"><figcaption>Figure 13. Observability request, synthetic datapoints, and raw response</figcaption></figure>
 <p>An expandable response view allows practitioners to compare the displayed values with the underlying JSON.</p>
 <p>This is useful when investigating ingestion activity, validating metric responses, or troubleshooting differences between the rendered output and the original API payload.</p>
+<h3 id="section-8">9. Inspect customer profiles and profile distributions</h3>
 <p>Customer profile investigation is another important capability.</p>
-<h3 id="section-6">Profile Lookup</h3>
+<h3 id="section-9">Profile Lookup</h3>
 <p>The Profile Lookup workspace uses an identity and namespace to retrieve and display a unified profile response.</p>
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-14.png" alt="Figure 14. Profile lookup with an entirely synthetic person" width="782" height="1500" loading="lazy"><figcaption>Figure 14. Profile lookup with an entirely synthetic person</figcaption></figure>
 <p>The demonstration uses a fictional individual and a reserved .invalid email address, allowing the interface to illustrate profile inspection without exposing real customer information.</p>
-<h3 id="section-7">Profile Preview</h3>
+<h3 id="section-10">Profile Preview</h3>
 <p>The Profile Preview report transforms dataset distribution values into visual charts and searchable tables.</p>
 <figure><img src="../../../assets/images/articles/aep-intelligence-source-15.png" alt="Figure 15. Profile distribution chart and table with synthetic values" width="709" height="1500" loading="lazy"><figcaption>Figure 15. Profile distribution chart and table with synthetic values</figcaption></figure>
 <p>This helps practitioners understand the distribution of records across datasets and inspect the underlying values.</p>
@@ -105,17 +108,18 @@
 <ul><li>Packages, Access Control Policies, and Audit User Activity, including Excel export.</li><li>Identity Service lookups.</li><li>Data Hygiene quotas and requests.</li><li>Unified Tags.</li><li>Batch Ingestion and Streaming Ingestion.</li></ul>
 <p>The application also supports dataset creation and accelerated Query Service execution.</p>
 <p>Importantly, these capabilities are not all read-only. Operations that write to or execute against the connected sandbox require appropriate permissions and explicit confirmation.</p>
+<h3 id="section-11">Important operational and security considerations</h3>
 <p>A platform utility that connects to Adobe Experience Platform must be treated with the same care as any other application accessing enterprise data.</p>
 <p>A few considerations are particularly important.</p>
-<h3 id="section-8">1. Understand which operations modify the platform.</h3>
+<h3 id="section-12">1. Understand which operations modify the platform.</h3>
 <p>Most discovery and inspection capabilities are read-only. However, Batch Ingestion, Streaming Ingestion, dataset creation, and accelerated Query Service execution can write to or run against the connected sandbox.</p>
 <p>Review the operation and its impact before confirming execution.</p>
-<h3 id="section-9">2. Use least-privilege credentials.</h3>
+<h3 id="section-13">2. Use least-privilege credentials.</h3>
 <p>The application does not authenticate access to its connection page. Use appropriately restricted credentials, obtain organizational approval before connecting sensitive environments, and do not expose the service to untrusted users.</p>
-<h3 id="section-10">3. Understand session handling.</h3>
+<h3 id="section-14">3. Understand session handling.</h3>
 <p>Credentials, tokens, and inventory are held in server memory rather than files or browser storage. Sessions are temporary, expire after 60 minutes of inactivity, and are cleared server-side when logging out.</p>
 <p>Log out before closing your browser.</p>
-<h3 id="section-11">4. Remember that results depend on permissions.</h3>
+<h3 id="section-15">4. Remember that results depend on permissions.</h3>
 <p>The resources visible to a user depend on the selected sandbox, Adobe permissions, and individual service responses.</p>
 <p>An API failure is reported independently, with the corresponding count shown as unavailable rather than incorrectly represented as zero.</p>
 <p>These considerations are important when using the application in any environment connected to Adobe Experience Platform.</p>
@@ -124,10 +128,10 @@
 <p>Investigating these resources often requires moving across different platform services.</p>
 <p>AEP Intelligence brings these capabilities together in one searchable workspace , with the goal of making platform discovery, investigation, and selected operational workflows faster and more accessible.</p>
 <p>Whether you&#x27;re an AEP architect, data engineer, analytics professional, marketer, or governance lead, the application provides a consolidated starting point for exploring your Experience Platform environment.</p>
-<h3 id="section-12">Explore the application:</h3>
+<h3 id="section-16">Explore the application:</h3>
 <p>https://aep-audit-tool.onrender.com</p>
 <p>I&#x27;d love to hear from the AEP community:</p>
-<h3 id="section-13">Which part of your Adobe Experience Platform workflow takes the most time to investigate today?</h3>
+<h3 id="section-17">Which part of your Adobe Experience Platform workflow takes the most time to investigate today?</h3>
 <p>And what additional capabilities would make a unified AEP workspace more valuable in your day-to-day work?</p>
 <p>#AdobeExperiencePlatform #AEP #CustomerDataPlatform #DataEngineering #MarTech</p>
 </article>
@@ -193,18 +197,22 @@
 <p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
 <p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
 </div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">1. Connect and get an overview of your platform</a>
-<a class="h3" href="#section-2">Audience exploration</a>
-<a class="h3" href="#section-3">Query Service exploration</a>
-<a class="h3" href="#section-4">Data Prep functions</a>
-<a class="h3" href="#section-5">Adobe Sensei models</a>
-<a class="h3" href="#section-6">Profile Lookup</a>
-<a class="h3" href="#section-7">Profile Preview</a>
-<a class="h3" href="#section-8">1. Understand which operations modify the platform.</a>
-<a class="h3" href="#section-9">2. Use least-privilege credentials.</a>
-<a class="h3" href="#section-10">3. Understand session handling.</a>
-<a class="h3" href="#section-11">4. Remember that results depend on permissions.</a>
-<a class="h3" href="#section-12">Explore the application:</a>
-<a class="h3" href="#section-13">Which part of your Adobe Experience Platform workflow takes the most time to investigate today?</a></aside></div></section>
+<a class="h3" href="#section-2">4. Monitor pipelines with Flow Service</a>
+<a class="h3" href="#section-3">Audience exploration</a>
+<a class="h3" href="#section-4">Query Service exploration</a>
+<a class="h3" href="#section-5">Data Prep functions</a>
+<a class="h3" href="#section-6">Adobe Sensei models</a>
+<a class="h3" href="#section-7">8. Monitor ingestion metrics with Observability</a>
+<a class="h3" href="#section-8">9. Inspect customer profiles and profile distributions</a>
+<a class="h3" href="#section-9">Profile Lookup</a>
+<a class="h3" href="#section-10">Profile Preview</a>
+<a class="h3" href="#section-11">Important operational and security considerations</a>
+<a class="h3" href="#section-12">1. Understand which operations modify the platform.</a>
+<a class="h3" href="#section-13">2. Use least-privilege credentials.</a>
+<a class="h3" href="#section-14">3. Understand session handling.</a>
+<a class="h3" href="#section-15">4. Remember that results depend on permissions.</a>
+<a class="h3" href="#section-16">Explore the application:</a>
+<a class="h3" href="#section-17">Which part of your Adobe Experience Platform workflow takes the most time to investigate today?</a></aside></div></section>
 </main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
 <button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
 <script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>

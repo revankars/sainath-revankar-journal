@@ -23,6 +23,7 @@
 <article class="article-content"><p><em>A consolidated dashboard for reviewing Adobe Experience Platform Tags properties, rules, libraries, builds, findings and configuration health.</em></p>
 <p>Large Adobe Experience Platform Tags setups grow quickly. A single organization can span hundreds of Launch properties, each with its own rules, data elements, extensions, libraries, and build history. Answering simple questions like “Which libraries still need a build?” or “Did a rule change between these two properties?” often means clicking through the Adobe UI one property at a time.</p>
 <p>Tags Audit is a dashboard that pulls that configuration into one place so you can review it, compare it, and export it. You can try it at adobe-tags-audit.onrender.com .</p>
+<h3 id="section-1">What it does</h3>
 <p>The app connects to the Adobe Reactor API on the server side and builds a snapshot of everything your credentials can access: companies, properties, rules, rule components, data elements, extensions, environments, libraries, library builds, hosts, callbacks, and property notes. It follows pagination for every collection, so large organizations are covered in full.</p>
 <figure><img src="../../../assets/images/articles/tags-audit-source-01.png" alt="From that snapshot, the dashboard gives you several views:" width="610" height="400" loading="lazy"><figcaption>From that snapshot, the dashboard gives you several views:</figcaption></figure>
 <p>Review queue collects failed builds, libraries that need a build, disabled resources, and scan errors into one list, so the items that need attention are easy to find.</p>
@@ -35,11 +36,14 @@
 <p>You can export the results as JSON or as an Excel workbook with summary, resource, detail, and warning sheets.</p>
 <figure><img src="../../../assets/images/articles/tags-audit-source-05.png" alt="Property explorer and resource inspector" width="610" height="400" loading="lazy"><figcaption>Property explorer and resource inspector</figcaption></figure>
 <figure><img src="../../../assets/images/articles/tags-audit-source-06.png" alt="Resource Inventory" width="722" height="400" loading="lazy"><figcaption>Resource Inventory</figcaption></figure>
+<h3 id="section-2">Built for review, not for changes</h3>
 <p>Most of the app is read-only. The one exception is library management, where you can list, look up, create, and delete development libraries, with confirmation before any deletion. Creating a library doesn’t attach it, build it, or publish it.</p>
 <p>The health score is also deliberately limited. It measures configuration readiness and does not verify browser tag execution, consent behavior, data quality, or runtime performance. The app’s thresholds are its own review guidelines, not an Adobe certification.</p>
 <figure><img src="../../../assets/images/articles/tags-audit-source-07.png" alt="Libraries" width="701" height="400" loading="lazy"><figcaption>Libraries</figcaption></figure>
+<h3 id="section-3">Privacy and session handling</h3>
 <p>Each browser gets its own isolated session on the server. Your Adobe credentials, scan results, and cached inventory stay in that session, and other users cannot read or clear them. Credentials are not saved to disk or browser storage, and the browser cookie holds only a random session identifier. Sessions expire after eight hours or when the server restarts, and logging out discards everything in the session immediately.</p>
 <p>Exports can include sensitive settings, so the app’s documentation recommends sharing them carefully. Adobe login credentials are never included.</p>
+<h3 id="section-4">Try it</h3>
 <p>If you manage Adobe Tags across several properties or teams, Tags Audit can give you a clear picture quickly. Visit adobe-tags-audit.onrender.com and connect with your Adobe credentials, or use the demo workspace to explore the interface with sample data first.</p>
 </article>
 <div class="article-sharing"><button class="button" type="button" data-share>Share article</button><button class="button button-outline" type="button" data-copy-url>Copy article URL</button><a class="text-link" data-social-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Ftags-audit%2F">Share on LinkedIn ↗</a><a class="text-link" data-social-share="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frevankars.github.io%2Fsainath-revankar-journal%2Fjournal%2Farticles%2Ftags-audit%2F">Share on X ↗</a><span class="share-status" role="status" aria-live="polite"></span></div>
@@ -103,7 +107,10 @@
 <p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
 <p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
 <p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
-</div><aside class="article-aside"><strong>In this article</strong></aside></div></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">What it does</a>
+<a class="h3" href="#section-2">Built for review, not for changes</a>
+<a class="h3" href="#section-3">Privacy and session handling</a>
+<a class="h3" href="#section-4">Try it</a></aside></div></section>
 </main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
 <button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
 <script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>

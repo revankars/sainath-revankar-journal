@@ -5,48 +5,58 @@
 <p>Answering these questions manually can take considerable time, particularly in organizations with multiple report suites and years of accumulated analytics assets.</p>
 <p>That is why I built the Adobe Analytics Audit Tool , a practical application that uses the Adobe Analytics 2.0 APIs to inventory an environment, analyze component references, highlight governance gaps, and help analytics teams make more informed decisions about cleanup.</p>
 <p>Try the tool: https://analytics-audit-tool-v1.onrender.com</p>
+<h3>What Does the Tool Actually Do?</h3>
 <p>The tool connects to Adobe Analytics using Server-to-Server OAuth credentials and brings key configuration information into a consolidated dashboard.</p>
 <p>It inventories:</p>
 <ul><li>Report suites: Review available report suites and their metadata.</li><li>Metrics and dimensions: Understand the breadth of available components.</li><li>Calculated metrics: Inventory calculated metrics and examine their configuration and references.</li><li>Segments and date ranges: Review reusable segmentation assets and related definitions.</li><li>Workspace projects: Identify component references within saved projects.</li><li>Active users: Review the most recently active users available through the API.</li></ul>
 <p>Rather than navigating multiple administration screens and manually compiling findings, you can review the available information in one place.</p>
+<h3>1. Get a Consolidated View of Your Environment</h3>
 <p>The audit dashboard brings together summary statistics for report suites, metrics, dimensions, calculated metrics, and Workspace projects.</p>
 <p>This provides a starting point for understanding the scale and complexity of an Adobe Analytics implementation. For analytics leaders, it can help establish an inventory baseline. For implementation teams, it offers a practical way to identify areas that deserve a closer look.</p>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-01.png" alt="Audit Overview showing the inventory summary cards" width="952" height="1000" loading="lazy"><figcaption>Audit Overview showing the inventory summary cards</figcaption></figure>
+<h3>2. Assess Health and Governance Gaps</h3>
 <p>An inventory alone does not tell you whether an environment is well governed.</p>
 <p>The tool includes a rule-based health report that evaluates selected conditions, such as empty report-suite inventories, high calculated-metric counts, and the absence of active Workspace projects.</p>
 <p>It also examines ownership coverage. Adobe’s API exposes ownership information for certain resources, including projects and calculated metrics, but does not provide equivalent owner information for metrics and dimensions. The dashboard makes these gaps visible rather than assuming that every component has an accountable owner.</p>
 <p>Where ownership information is unavailable, maintaining an external ownership registry can help close the governance gap.</p>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-02.png" alt="Health Report showing the overall score and rule-based checks" width="908" height="1000" loading="lazy"><figcaption>Health Report showing the overall score and rule-based checks</figcaption></figure>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-03.png" alt="Component Ownership and Stewardship coverage by component type" width="995" height="1000" loading="lazy"><figcaption>Component Ownership and Stewardship coverage by component type</figcaption></figure>
+<h3>3. Identify Components That May Be Candidates for Cleanup</h3>
 <p>One of the most useful questions in an analytics audit is whether a component is still referenced anywhere.</p>
 <p>The tool analyzes references from saved Workspace projects and groups components into high-, medium-, low-, and safe-to-remove categories based on the available reference information. This can help teams prioritize their cleanup reviews rather than treating every component equally.</p>
 <p>However, a component that appears unused is not automatically safe to delete. The analysis is based on saved Workspace project references. Components used in unsaved projects, ad hoc analyses, external reporting workflows, or other processes may not be captured. A component’s classification should therefore be treated as a starting point for investigation, not a deletion instruction.</p>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-04.png" alt="Impact Analysis showing the deletion safety summary" width="1108" height="1000" loading="lazy"><figcaption>Impact Analysis showing the deletion safety summary</figcaption></figure>
+<h3>4. Understand How Workspace Projects Use Components</h3>
 <p>Workspace projects provide useful clues about how analytics components are being used.</p>
 <p>Select a project to review its panels, associated report suites, and references to metrics and dimensions. These details can help teams understand dependencies, investigate duplicated components, and identify the potential impact of configuration changes.</p>
 <p>One important distinction: the counts represent unique component references, not the number of times a component was viewed or the volume of traffic it generated.</p>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-05.png" alt="Usage Statistics overview for a selected project" width="1039" height="1000" loading="lazy"><figcaption>Usage Statistics overview for a selected project</figcaption></figure>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-06.png" alt="Project-level component reference table" width="858" height="1000" loading="lazy"><figcaption>Project-level component reference table</figcaption></figure>
+<h3>5. Compare Development and Production Report Suites</h3>
 <p>Maintaining consistency between development and production environments is a common challenge.</p>
 <p>The report-suite comparison feature lets you select two suites and review shared components, components unique to either suite, and available configuration differences. This is useful when validating deployments, investigating discrepancies, or identifying configuration drift before changes move into production.</p>
 <p>It provides a more structured starting point for comparison than manually reviewing each suite independently.</p>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-07.png" alt="Report Suite Comparison setup" width="1041" height="1000" loading="lazy"><figcaption>Report Suite Comparison setup</figcaption></figure>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-08.png" alt="Report Suite Comparison results" width="962" height="1000" loading="lazy"><figcaption>Report Suite Comparison results</figcaption></figure>
+<h3>6. Review Active Users and Export Findings</h3>
 <p>The tool also provides a searchable view of recently active users and supports exporting the available user directory to Excel.</p>
 <p>Active Users with search and export</p>
 <p>After completing an audit, you can export findings in multiple formats:</p>
 <ul><li>JSON: For structured data and further analysis.</li><li>Excel: For filtering, reviewing, and sharing findings with implementation teams.</li><li>Word: For an executive-friendly summary of the audit.</li></ul>
 <p>These exports make it easier to move from technical discovery to stakeholder discussions and remediation planning.</p>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-09.png" alt="Download Results options for JSON, Excel, and Word" width="938" height="1000" loading="lazy"><figcaption>Download Results options for JSON, Excel, and Word</figcaption></figure>
+<h3>Getting Started</h3>
 <p>The workflow is straightforward:</p>
 <ol><li>Provide credentials. Enter your Server-to-Server OAuth credentials or import them from a JSON file.</li><li>Run the audit. Follow the progress indicator and status messages as the tool collects information.</li><li>Explore the results. Review inventory, health, ownership, usage, and report-suite comparison findings.</li><li>Export the report. Download the results in the format that best suits your review process.</li></ol>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-10.png" alt="Enter Your Credentials form with the permissions disclaimer" width="616" height="400" loading="lazy"><figcaption>Enter Your Credentials form with the permissions disclaimer</figcaption></figure>
 <figure><img src="../../../assets/images/articles/analytics-audit-source-11.png" alt="Processing Audit progress indicator and status log" width="1001" height="1000" loading="lazy"><figcaption>Processing Audit progress indicator and status log</figcaption></figure>
 <p>The JSON credential file is read in your browser before the audit starts. As with any tool that uses API credentials, review the application’s implementation and security practices before supplying credentials for a production environment. Use appropriately scoped access and follow your organization’s security policies.</p>
 <p>The completeness of the audit also depends on the permissions granted to the credentials. If access to particular resources is denied, the tool reports the corresponding errors so you can investigate the missing information.</p>
+<h3>Important Limitations to Understand</h3>
 <p>The tool is designed to make an audit easier, not to replace human judgment or Adobe Analytics administration controls.</p>
 <ul><li>Usage is inferred, not measured. The Adobe Analytics 2.0 APIs used by the tool do not provide a comprehensive history of component views or last-used dates. References in saved Workspace projects are useful indicators, but they do not establish actual usage across the organization.</li><li>Ownership coverage is incomplete. Metrics and dimensions do not expose owner information through the API in the same way as some other resources. An external ownership registry may be necessary for complete governance.</li><li>Environment size matters. The current hosting configuration is designed for environments with approximately 30 report suites or fewer. Larger environments may exceed available resources and fail to complete. Larger-scale hosting remains an area for improvement.</li></ul>
 <p>These limitations are important when interpreting the results, particularly before making cleanup decisions.</p>
+<h3>Why I Built This</h3>
 <p>I wanted to make it easier to answer questions that analytics teams often face but cannot always answer quickly: What assets exist in our environment? Which components are referenced by saved projects? Where are the governance gaps? And where should we focus our cleanup efforts?</p>
 <p>The Adobe Analytics Audit Tool brings these questions into one repeatable workflow, helping teams move from manual inventory gathering toward a more structured review of their analytics environment.</p>
 <p>It is not intended to make every governance decision automatically. Instead, it helps surface the information needed to make those decisions with greater visibility and confidence.</p>

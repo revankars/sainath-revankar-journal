@@ -26,6 +26,8 @@
 <p>Answering these questions often involves navigating multiple sections of Adobe Target, inspecting API responses, and switching between different tools.</p>
 <p>Target 360 is designed to simplify that investigation.</p>
 <p>It brings together key Adobe Target exploration, catalog inspection, recommendation simulation, and troubleshooting capabilities in one workspace, helping practitioners gain better visibility into their personalization workflows</p>
+<h3 id="section-1">What can you do with Target 360?</h3>
+<h3 id="section-2">1. Get started with a centralized workspace</h3>
 <p>Target 360 provides an interface for connecting through Adobe OAuth Server-to-Server credentials, with options to enter credentials manually or upload a JSON configuration export.</p>
 <p>The connection interface is designed to bring the necessary configuration into one place without exposing credentials in the demonstration screenshots.</p>
 <figure><img src="../../../assets/images/articles/target-360-source-01.png" alt="Figure 1. Adobe Target connection page" width="1194" height="1000" loading="lazy"><figcaption>Figure 1. Adobe Target connection page</figcaption></figure>
@@ -48,10 +50,10 @@
 <p>Before executing tests or investigating recommendation behavior, confirming the intended environment is an important operational step.</p>
 <p>A recommendation request is only as meaningful as the context supplied to it.</p>
 <p>Two areas in Target 360 help investigate this:</p>
-<h3 id="section-1">Mbox explorer</h3>
+<h3 id="section-3">Mbox explorer</h3>
 <p>The mbox explorer displays available parameters associated with a location. This helps practitioners understand the information that may be available to recommendation requests, including entity-related and profile-related parameters.</p>
 <figure><img src="../../../assets/images/articles/target-360-source-07.png" alt="Figure 7. Mbox parameters" width="640" height="400" loading="lazy"><figcaption>Figure 7. Mbox parameters</figcaption></figure>
-<h3 id="section-2">Recommendation criteria explorer</h3>
+<h3 id="section-4">Recommendation criteria explorer</h3>
 <p>The criteria explorer provides visibility into recommendation criteria returned to the application, including their names, reference IDs, and grouping.</p>
 <figure><img src="../../../assets/images/articles/target-360-source-08.png" alt="Figure 8. Recommendation criteria list" width="640" height="400" loading="lazy"><figcaption>Figure 8. Recommendation criteria list</figcaption></figure>
 <p>Together, these views help practitioners investigate the relationship between activity configuration, recommendation criteria, and the context available to a recommendation request.</p>
@@ -70,6 +72,7 @@
 <figure><img src="../../../assets/images/articles/target-360-source-11.png" alt="Figure 11. Illustrative activity performance summary" width="640" height="400" loading="lazy"><figcaption>Figure 11. Illustrative activity performance summary</figcaption></figure>
 <p>Detailed results can also be exported as a CSV file.</p>
 <p>These capabilities demonstrate how catalog exploration and performance analysis can be brought into the same practitioner workflow. All metrics in the current demonstration are fictional.</p>
+<h3 id="section-5">7. Simulate recommendation scenarios</h3>
 <p>This is one of the most interesting capabilities of Target 360.</p>
 <p>Rather than stopping at activity inspection, the application introduces a structured recommendation simulation workflow.</p>
 <p>The process starts by verifying the association between a recommendation activity and its location.</p>
@@ -79,13 +82,14 @@
 <figure><img src="../../../assets/images/articles/target-360-source-13.png" alt="Figure 13. Simulation configuration controls" width="640" height="400" loading="lazy"><figcaption>Figure 13. Simulation configuration controls</figcaption></figure>
 <p>The application provides separate location configurations to support different recommendation scenarios.</p>
 <p>For example:</p>
-<h3 id="section-3">Item-Based Recommendations – Content Similarity</h3>
+<h3 id="section-6">Item-Based Recommendations – Content Similarity</h3>
 <p>Investigate recommendations based on the current product or content item.</p>
-<h3 id="section-4">User-Based Recommendations – Recently Viewed</h3>
+<h3 id="section-7">User-Based Recommendations – Recently Viewed</h3>
 <p>Explore recommendations based on a visitor&#x27;s recently viewed products.</p>
-<h3 id="section-5">Additional recommendation scenarios</h3>
+<h3 id="section-8">Additional recommendation scenarios</h3>
 <p>The application provides a foundation for exploring different recommendation configurations and understanding the inputs used by the corresponding locations.</p>
 <p>The purpose is to make recommendation testing more structured and repeatable.</p>
+<h3 id="section-9">8. Seed sample products and inspect recommendation output</h3>
 <p>The simulation workflow also supports preparing sample product views.</p>
 <p>Practitioners can insert sample product JSON, review the input, and explicitly acknowledge the implications before proceeding with the seeding operation.</p>
 <figure><img src="../../../assets/images/articles/target-360-source-14.png" alt="Figure 14. Sample product JSON and seeding confirmation" width="640" height="400" loading="lazy"><figcaption>Figure 14. Sample product JSON and seeding confirmation</figcaption></figure>
@@ -97,20 +101,20 @@
 <figure><img src="../../../assets/images/articles/target-360-source-16.png" alt="Figure 16. Raw Recently Viewed JSON response (synthetic)" width="640" height="400" loading="lazy"><figcaption>Figure 16. Raw Recently Viewed JSON response (synthetic)</figcaption></figure>
 <p>For developers troubleshooting recommendation integrations, being able to examine both the rendered offer and its underlying response can make investigations more straightforward.</p>
 <p>While Target 360 brings several useful exploration and testing workflows together, there are a few important considerations worth highlighting.</p>
-<h3 id="section-6">Activity and location verification is not criteria validation.</h3>
+<h3 id="section-10">Activity and location verification is not criteria validation.</h3>
 <p>Confirming that an activity is associated with a location does not automatically establish that its recommendation criteria or eligibility conditions are correct.</p>
-<h3 id="section-7">Be careful when seeding data.</h3>
+<h3 id="section-11">Be careful when seeding data.</h3>
 <p>Seeding against a real Adobe Target connection can modify catalog entities, profiles, and reporting. Always use authorized test data and an appropriate environment.</p>
-<h3 id="section-8">A recommendation preview is not proof of which criterion executed.</h3>
+<h3 id="section-12">A recommendation preview is not proof of which criterion executed.</h3>
 <p>The returned recommendation output shows what was received, but does not independently establish which recommendation criterion was responsible for that result.</p>
 <p>These distinctions are important when using any recommendation testing or troubleshooting utility.</p>
 <p>Personalization troubleshooting often requires looking beyond the activity itself. The environment, audience, mbox parameters, recommendation criteria, catalog entities, and API response can all influence what practitioners observe.</p>
 <p>Target 360 brings these investigation areas into one workspace, with the goal of making Adobe Target recommendation exploration and testing more accessible.</p>
 <p>If you work with Adobe Target as a marketer, developer, analytics professional, or personalization architect, I&#x27;d encourage you to explore the application.</p>
-<h3 id="section-9">Explore the application:</h3>
+<h3 id="section-13">Explore the application:</h3>
 <p>https://adobe-target-360.onrender.com/</p>
 <p>I&#x27;d particularly love to hear from Adobe Target practitioners:</p>
-<h3 id="section-10">Which part of your recommendation workflow takes the most time to investigate or troubleshoot today?</h3>
+<h3 id="section-14">Which part of your recommendation workflow takes the most time to investigate or troubleshoot today?</h3>
 <p>And what additional capabilities would make a workspace like this more useful in your day-to-day work?</p>
 <p>#AdobeTarget #Personalization #Experimentation #MarTech #CRO</p>
 </article>
@@ -175,16 +179,20 @@
 <p><a class="text-link" href="../backup-strategy-of-adobe-launch-aka-data-collection/index.html">Backup Strategy of Adobe Launch (aka Data Collection) →</a></p>
 <p><a class="text-link" href="../the-next-best-action-with-adobe-s-journey-orchestration/index.html">The Next Best Action with Adobe&#39;s Journey Orchestration →</a></p>
 <p><a class="text-link" href="../adobe-target-recommendations-using-apriori-algorithm/index.html">Adobe Target Recommendations using Apriori Algorithm →</a></p></section>
-</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">Mbox explorer</a>
-<a class="h3" href="#section-2">Recommendation criteria explorer</a>
-<a class="h3" href="#section-3">Item-Based Recommendations – Content Similarity</a>
-<a class="h3" href="#section-4">User-Based Recommendations – Recently Viewed</a>
-<a class="h3" href="#section-5">Additional recommendation scenarios</a>
-<a class="h3" href="#section-6">Activity and location verification is not criteria validation.</a>
-<a class="h3" href="#section-7">Be careful when seeding data.</a>
-<a class="h3" href="#section-8">A recommendation preview is not proof of which criterion executed.</a>
-<a class="h3" href="#section-9">Explore the application:</a>
-<a class="h3" href="#section-10">Which part of your recommendation workflow takes the most time to investigate or troubleshoot today?</a></aside></div></section>
+</div><aside class="article-aside"><strong>In this article</strong><a class="h3" href="#section-1">What can you do with Target 360?</a>
+<a class="h3" href="#section-2">1. Get started with a centralized workspace</a>
+<a class="h3" href="#section-3">Mbox explorer</a>
+<a class="h3" href="#section-4">Recommendation criteria explorer</a>
+<a class="h3" href="#section-5">7. Simulate recommendation scenarios</a>
+<a class="h3" href="#section-6">Item-Based Recommendations – Content Similarity</a>
+<a class="h3" href="#section-7">User-Based Recommendations – Recently Viewed</a>
+<a class="h3" href="#section-8">Additional recommendation scenarios</a>
+<a class="h3" href="#section-9">8. Seed sample products and inspect recommendation output</a>
+<a class="h3" href="#section-10">Activity and location verification is not criteria validation.</a>
+<a class="h3" href="#section-11">Be careful when seeding data.</a>
+<a class="h3" href="#section-12">A recommendation preview is not proof of which criterion executed.</a>
+<a class="h3" href="#section-13">Explore the application:</a>
+<a class="h3" href="#section-14">Which part of your recommendation workflow takes the most time to investigate or troubleshoot today?</a></aside></div></section>
 </main><footer class="site-footer"><div class="container footer-inner"><div><div class="footer-brand">The Sainath Revankar Journal</div><div class="footer-note">Ideas, insights and experiences worth sharing.</div></div><div class="footer-links"><a href="../../index.html">Journal</a><a href="../../../about.html">About</a><a href="../../../projects.html">Projects</a><a href="../../../contact.html">Contact</a><a href="../../../testimonials.html">Testimonials</a></div><div class="footer-note">© <span id="year">2026</span> Sainath Revankar</div></div></footer>
 <button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
 <script src="../../../assets/js/site-config.js"></script><script src="../../../assets/js/main.js"></script>

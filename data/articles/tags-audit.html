@@ -1,6 +1,7 @@
 <p><em>A consolidated dashboard for reviewing Adobe Experience Platform Tags properties, rules, libraries, builds, findings and configuration health.</em></p>
 <p>Large Adobe Experience Platform Tags setups grow quickly. A single organization can span hundreds of Launch properties, each with its own rules, data elements, extensions, libraries, and build history. Answering simple questions like “Which libraries still need a build?” or “Did a rule change between these two properties?” often means clicking through the Adobe UI one property at a time.</p>
 <p>Tags Audit is a dashboard that pulls that configuration into one place so you can review it, compare it, and export it. You can try it at adobe-tags-audit.onrender.com .</p>
+<h3>What it does</h3>
 <p>The app connects to the Adobe Reactor API on the server side and builds a snapshot of everything your credentials can access: companies, properties, rules, rule components, data elements, extensions, environments, libraries, library builds, hosts, callbacks, and property notes. It follows pagination for every collection, so large organizations are covered in full.</p>
 <figure><img src="../../../assets/images/articles/tags-audit-source-01.png" alt="From that snapshot, the dashboard gives you several views:" width="610" height="400" loading="lazy"><figcaption>From that snapshot, the dashboard gives you several views:</figcaption></figure>
 <p>Review queue collects failed builds, libraries that need a build, disabled resources, and scan errors into one list, so the items that need attention are easy to find.</p>
@@ -13,9 +14,12 @@
 <p>You can export the results as JSON or as an Excel workbook with summary, resource, detail, and warning sheets.</p>
 <figure><img src="../../../assets/images/articles/tags-audit-source-05.png" alt="Property explorer and resource inspector" width="610" height="400" loading="lazy"><figcaption>Property explorer and resource inspector</figcaption></figure>
 <figure><img src="../../../assets/images/articles/tags-audit-source-06.png" alt="Resource Inventory" width="722" height="400" loading="lazy"><figcaption>Resource Inventory</figcaption></figure>
+<h3>Built for review, not for changes</h3>
 <p>Most of the app is read-only. The one exception is library management, where you can list, look up, create, and delete development libraries, with confirmation before any deletion. Creating a library doesn’t attach it, build it, or publish it.</p>
 <p>The health score is also deliberately limited. It measures configuration readiness and does not verify browser tag execution, consent behavior, data quality, or runtime performance. The app’s thresholds are its own review guidelines, not an Adobe certification.</p>
 <figure><img src="../../../assets/images/articles/tags-audit-source-07.png" alt="Libraries" width="701" height="400" loading="lazy"><figcaption>Libraries</figcaption></figure>
+<h3>Privacy and session handling</h3>
 <p>Each browser gets its own isolated session on the server. Your Adobe credentials, scan results, and cached inventory stay in that session, and other users cannot read or clear them. Credentials are not saved to disk or browser storage, and the browser cookie holds only a random session identifier. Sessions expire after eight hours or when the server restarts, and logging out discards everything in the session immediately.</p>
 <p>Exports can include sensitive settings, so the app’s documentation recommends sharing them carefully. Adobe login credentials are never included.</p>
+<h3>Try it</h3>
 <p>If you manage Adobe Tags across several properties or teams, Tags Audit can give you a clear picture quickly. Visit adobe-tags-audit.onrender.com and connect with your Adobe credentials, or use the demo workspace to explore the interface with sample data first.</p>
