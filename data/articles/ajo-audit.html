@@ -1,0 +1,68 @@
+<p><em>Explore, investigate, and understand journeys, campaigns, decisioning, content, capping, and more — from one sandbox-aware workspace.</em></p>
+<p>If you work with Adobe Journey Optimizer (AJO), you know that understanding an environment can involve more navigation and API work than the investigation itself.</p>
+<p>Which journeys exist in a sandbox, including historical journeys? Which Action campaigns are configured? What surfaces and content templates are available? What capping limits apply to an endpoint? And what does a decision return for a particular placement?</p>
+<p>Finding those answers can mean moving between multiple areas of AJO, identifying the right API for each resource, constructing requests, and working through lengthy JSON responses.</p>
+<p>AJO Audit is a web application designed to bring these investigations together. It provides a single sign-in, an explicit sandbox selector, and searchable workspaces for journeys, campaigns, Decisioning, surfaces, content, capping, and more.</p>
+<p>The objective is straightforward: reduce repetitive API work and make AJO exploration, auditing, and selected operational tasks faster, clearer, and easier to repeat.</p>
+<h3>1. Connect once and select your sandbox</h3>
+<p>Sign in using your Adobe organization ID, client ID, client secret, and the OAuth scopes configured for your AJO project. You can enter the details manually or upload an Adobe JSON credential export or an <code>adobe-ajo.env</code> file.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-01.png" alt="Figure 1. Sign-in page, captured without credentials" width="947" height="1000" loading="lazy"><figcaption>Figure 1. Sign-in page, captured without credentials</figcaption></figure>
+<p>The server verifies OAuth and sandbox-list access before opening the workspace. Resource pages use an explicit sandbox selection, and changing the selected sandbox clears previous results to help prevent information from one environment being mistaken for another.</p>
+<h3>2. Bring your journey inventory into focus</h3>
+<p>The Journeys Explorer retrieves journeys from the selected sandbox, displaying names, versions, types, and statuses, with search and filtering to help narrow the results.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-02.png" alt="Figure 2. Journey inventory with synthetic journeys" width="1425" height="1000" loading="lazy"><figcaption>Figure 2. Journey inventory with synthetic journeys</figcaption></figure>
+<p>Historical coverage matters. Adobe's journey-listing behavior can default to a recent-history window. AJO Audit explicitly requests historical journeys and reports an error if the requested scope cannot be retrieved, rather than presenting an incomplete result as a complete inventory.</p>
+<h3>3. Start with a workspace overview</h3>
+<p>The Overview page brings together sandbox-specific counts for key resources:</p>
+<ul><li>Journeys and Action campaigns.</li><li>Capping configurations.</li><li>Suppressed addresses and domains.</li><li>Content templates and fragments.</li><li>Email-channel surfaces.</li></ul>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-03.png" alt="Figure 3. Workspace overview with synthetic counts" width="640" height="400" loading="lazy"><figcaption>Figure 3. Workspace overview with synthetic counts</figcaption></figure>
+<p>Each resource is retrieved independently. If your Adobe permissions do not allow access to one resource, its error is shown on that card without hiding the other results.</p>
+<h3>4. Investigate Action campaigns</h3>
+<p>Explore Action campaigns and retrieve related details, including versions, publishing-validation notifications, packages, messages, message variants, and read-only audience-definition lookups.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-04.png" alt="Figure 4. Action campaigns with synthetic records" width="1172" height="1000" loading="lazy"><figcaption>Figure 4. Action campaigns with synthetic records</figcaption></figure>
+<p>Publishing validation is read-only. It checks whether a campaign has an acceptable version; it does not publish the campaign.</p>
+<h3>5. Review orchestrated campaigns and execution logs</h3>
+<p>A separate workspace supports the investigation of orchestrated campaigns. You can list campaigns, retrieve an individual campaign, and inspect execution logs using sorting and property filters.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-05.png" alt="Figure 5. Orchestrated campaigns with synthetic records" width="915" height="1000" loading="lazy"><figcaption>Figure 5. Orchestrated campaigns with synthetic records</figcaption></figure>
+<p>The page is read-only. Results reflect the requested page rather than claiming to represent a complete inventory, and the interface makes that scope clear.</p>
+<h3>6. Explore Decisioning and legacy Decision Management</h3>
+<p>The Decisioning workspace lets you inspect decision items, item collections, selection strategies, eligibility rules, ranking formulas, and placements.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-06.png" alt="Figure 6. Decisioning resources with synthetic items" width="1385" height="1000" loading="lazy"><figcaption>Figure 6. Decisioning resources with synthetic items</figcaption></figure>
+<p>For organizations that still use legacy Decision Management, a separate workspace covers legacy placements, decision rules, collection qualifiers, personalized offers, collections, fallback offers, and decisions. The two areas remain separate because legacy placements and Decisioning placements use different API endpoints.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-07.png" alt="Figure 7. Decision Management – Legacy placements" width="1263" height="1000" loading="lazy"><figcaption>Figure 7. Decision Management – Legacy placements</figcaption></figure>
+<h3>7. Build and review offer-delivery requests</h3>
+<p>The Deliver Offers Using API page helps you assemble a legacy offer-delivery request without writing the JSON from scratch. Select a decision and placement from the sandbox's legacy catalog to generate a request, or insert an empty template to build one yourself.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-08.png" alt="Figure 8. Edge request builder" width="640" height="400" loading="lazy"><figcaption>Figure 8. Edge request builder</figcaption></figure>
+<p>Both options populate an editable request editor; neither submits a request automatically. The page also provides sample JSON and field guidance for the available delivery operations.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-09.png" alt="Figure 9. Request template with sample JSON and field guidance" width="640" height="400" loading="lazy"><figcaption>Figure 9. Request template with sample JSON and field guidance</figcaption></figure>
+<p>When you choose to submit a request, the response and returned offer information appear alongside the raw JSON. This makes it easier to compare the API response with the offer content returned.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-10.png" alt="Figure 10. Simulated Decision Management offer response" width="640" height="400" loading="lazy"><figcaption>Figure 10. Simulated Decision Management offer response</figcaption></figure>
+<h3>8. Make sense of workflows and surfaces</h3>
+<p>Workflow IDs can be confused with campaign IDs. The Workflows page retrieves a workflow by ID and explains the distinction, including how workflows relate to campaign types.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-11.png" alt="Figure 11.a Workflow guidance explaining workflow IDs" width="953" height="1000" loading="lazy"><figcaption>Figure 11.a Workflow guidance explaining workflow IDs</figcaption></figure>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-12.png" alt="Figure 11.b About Workflow and Workflow IDs" width="640" height="400" loading="lazy"><figcaption>Figure 11.b About Workflow and Workflow IDs</figcaption></figure>
+<p>The Surfaces page lists surfaces by channel, beginning with email, and lets you retrieve an individual surface by its configuration or surface ID.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-13.png" alt="Figure 12. Surfaces with synthetic records" width="1199" height="1000" loading="lazy"><figcaption>Figure 12. Surfaces with synthetic records</figcaption></figure>
+<h3>9. Inspect content templates and fragments</h3>
+<p>List and retrieve content templates and fragments, inspect fragment content, and review publication status. Content is displayed as text rather than executed, and external images are not loaded.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-14.png" alt="Figure 13. Content templates with synthetic records" width="1276" height="1000" loading="lazy"><figcaption>Figure 13. Content templates with synthetic records</figcaption></figure>
+<p>The live fragment represents the last successful publication, which may not be the same as the latest draft. AJO Audit keeps that distinction visible.</p>
+<h3>10. Review capping and throttling</h3>
+<p>The Capping page lists endpoint capping configurations with their IDs, states, methods, and limits. Opening a record reveals the returned configuration details, including deployed configuration information when available.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-15.png" alt="Figure 14. Endpoint capping configurations" width="1277" height="1000" loading="lazy"><figcaption>Figure 14. Endpoint capping configurations</figcaption></figure>
+<p>Configured values are not automatically treated as deployed values. A separate Throttling page covers organization-wide limits on a production sandbox.</p>
+<h3>11. Preview campaigns and manage controlled proofs</h3>
+<p>The Preview &amp; Proofs page generates a campaign preview for a selected profile without sending a message. Returned HTML is displayed in isolated, non-interactive frames with scripts, links, and forms disabled, alongside the complete response.</p>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-16.png" alt="Figure 15. Campaign preview and proofs page" width="1232" height="1000" loading="lazy"><figcaption>Figure 15. Campaign preview and proofs page</figcaption></figure>
+<p>Proof sending delivers real messages and is disabled by default. An administrator must configure approved test destinations on the server before this capability can be used.</p>
+<h3>Additional capabilities</h3>
+<p>The application also includes:</p>
+<ul><li>A Suppression list view for email addresses and domains, retrieved read-only.</li><li>Throttling configurations for production sandboxes.</li><li>Native capping actions for creating, updating, deploying, undeploying, and deleting configurations.</li><li>Create and update actions for Decisioning and legacy Decision Management resources.</li></ul>
+<figure><img src="../../../assets/images/articles/ajo-audit-source-17.png" alt="Figure 16. Decision Management Simulation" width="640" height="400" loading="lazy"><figcaption>Figure 16. Decision Management Simulation</figcaption></figure>
+<h3>One clear view of your AJO environment</h3>
+<p>Adobe Journey Optimizer is much more than a collection of journeys. Campaigns, surfaces, content, Decisioning, capping, throttling, and suppression all contribute to the experiences customers receive.</p>
+<p>Investigating these areas can involve switching between product screens, APIs, and response formats.</p>
+<p>AJO Audit brings these investigation points together in one sandbox-aware workspace, helping make AJO exploration, auditing, and selected operational workflows more accessible.</p>
+<p>Whether you are an AJO architect, marketing technologist, campaign operator, or data engineer, AJO Audit offers a consolidated starting point for understanding your environment.</p>
+<h3>Explore the application</h3>
+<p><a class="text-link" href="https://adobe-ajo-audit.onrender.com/" target="_blank" rel="noopener noreferrer">https://adobe-ajo-audit.onrender.com</a></p>

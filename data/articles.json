@@ -1,5 +1,19 @@
 [
   {
+    "slug": "ajo-audit",
+    "cover": "ajo-audit.jpg",
+    "title": "Adobe Journey Optimizer, One Clear View: Meet AJO Audit",
+    "description": "Explore, investigate, and understand journeys, campaigns, decisioning, content, capping, and more from one sandbox-aware workspace.",
+    "category": "Adobe Journey Optimizer",
+    "filters": [
+      "aep",
+      "personalization",
+      "architecture"
+    ],
+    "date": "2026-12-28",
+    "source": "https://www.linkedin.com/pulse/adobe-journey-optimizer-one-clear-view-meet-ajo-audit-revankar-obpmc/"
+  },
+  {
     "slug": "target-360",
     "cover": "target-360.jpg",
     "title": "Target 360: Your Command Center for Adobe Target",
