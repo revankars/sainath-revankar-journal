@@ -57,6 +57,20 @@ test("every onsite article has a substantial source-backed body", async () => {
   }
 });
 
+test("the 2019 AEM webinar entry preserves its date, cover and source context", async () => {
+  const article = articles.find(item => item.slug === "enabling-person-based-marketing-with-adobe-experience-manager");
+  assert.ok(article);
+  assert.equal(article.title, "Enabling Person-Based Marketing with Adobe Experience Manager");
+  assert.equal(article.date, "2019-10-16");
+  assert.equal(article.cover, "aem-person-based-marketing.jpg");
+  await stat(new URL(`assets/images/covers/${article.cover}`, root));
+  const body = await read(`data/articles/${article.slug}.html`);
+  assert.ok(body.includes("Wednesday, October 16, 2019"));
+  assert.ok(body.includes("data attributes"));
+  assert.ok(body.includes("rollback sequence"));
+  assert.equal(article.sourceNote, "Webinar and companion analytics blog created Wednesday, October 16, 2019.");
+});
+
 test("every onsite article table of contents matches all H2 and H3 sections", async () => {
   for (const article of articles) {
     const html = await read(`journal/articles/${article.slug}/index.html`);
@@ -293,7 +307,7 @@ test("home features the newest dated articles from both catalogs", async () => {
   }
 });
 
-test("onsite articles appear in chronological order with dual source and website links", async () => {
+test("onsite articles appear in chronological order with available source links", async () => {
   const journal = await read("journal/index.html");
   const cards = journal.match(/<article class="article-card"[\s\S]*?<\/article>/g);
   assert.equal(cards.length, articles.length);
@@ -307,11 +321,16 @@ test("onsite articles appear in chronological order with dual source and website
     assert.ok(card.includes(`datetime="${article.date}"`));
     assert.ok(card.includes(`data-category="${article.filters.join(" ")}"`));
     assert.ok(card.includes("Read on this website →"));
-    assert.ok(card.includes(`href="${article.source}"`));
-    assert.ok(card.includes("Read on this website →</a><br>"));
-    assert.ok(card.includes(article.source.includes("linkedin.com")
-      ? "Original LinkedIn article ↗"
-      : `Read on ${article.sourceLabel || "original source"} ↗`));
+    if (article.source) {
+      assert.ok(card.includes(`href="${article.source}"`));
+      assert.ok(card.includes("Read on this website →</a><br>"));
+      assert.ok(card.includes(article.source.includes("linkedin.com")
+        ? "Original LinkedIn article ↗"
+        : `Read on ${article.sourceLabel || "original source"} ↗`));
+    } else {
+      assert.ok(article.sourceNote);
+      assert.ok(!card.includes('target="_blank"'));
+    }
   }
 });
 

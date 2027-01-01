@@ -894,5 +894,19 @@
     "sourceLabel": "LinkedIn",
     "coverFit": "contain",
     "coverCredit": "Google"
+  },
+  {
+    "slug": "enabling-person-based-marketing-with-adobe-experience-manager",
+    "cover": "aem-person-based-marketing.jpg",
+    "title": "Enabling Person-Based Marketing with Adobe Experience Manager",
+    "description": "A 2019 webinar retrospective on AEM design, implementation, Adobe Launch integration, and dependable analytics measurement.",
+    "category": "Adobe Experience Manager",
+    "filters": [
+      "analytics",
+      "personalization",
+      "architecture"
+    ],
+    "date": "2019-10-16",
+    "sourceNote": "Webinar and companion analytics blog created Wednesday, October 16, 2019."
   }
 ]

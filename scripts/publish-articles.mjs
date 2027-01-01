@@ -41,10 +41,13 @@ const dateLabel = date => new Intl.DateTimeFormat("en-US", {
 const articleLink = (article, prefix) => `${prefix}${article.slug}/index.html`;
 const card = (article, prefix, featured = false) => {
   const onsiteLink = articleLink(article, prefix);
-  const externalLink = escape(article.source);
-  const externalLabel = article.source.includes("www.linkedin.com")
+  const externalLink = article.source ? escape(article.source) : "";
+  const externalLabel = article.source?.includes("www.linkedin.com")
     ? "Original LinkedIn article ↗"
     : `Read on ${escape(article.sourceLabel || "original source")} ↗`;
+  const sourceLink = article.source
+    ? `<br>\n<a class="text-link" href="${externalLink}" target="_blank" rel="noopener noreferrer">${externalLabel}</a>`
+    : "";
   const onsiteLabel = "Read on this website →";
   const imagePrefix = featured ? "" : "../";
   const visual = article.cover
@@ -57,8 +60,7 @@ ${visual}
 <div class="card-body"><div class="meta">${escape(article.category)} · ${date}</div>
 <h${featured ? 3 : 2}><a href="${onsiteLink}">${escape(article.title)}</a></h${featured ? 3 : 2}>
 <p>${escape(article.description)}</p>${credit}
-<a class="text-link" href="${onsiteLink}">${onsiteLabel}</a><br>
-<a class="text-link" href="${externalLink}" target="_blank" rel="noopener noreferrer">${externalLabel}</a></div></article>`;
+<a class="text-link" href="${onsiteLink}">${onsiteLabel}</a>${sourceLink}</div></article>`;
 };
 const pageOutputs = [];
 for (const article of linkedArticles) {
@@ -107,6 +109,9 @@ for (const [index, article] of articles.entries()) {
   const navigationLink = (item, label) => item
     ? `<a href="${articleLink(item, "../")}"><span>${label}</span><strong>${escape(item.title)}</strong></a>`
     : '<a href="../../index.html"><span>All articles</span><strong>Journal index →</strong></a>';
+  const sourceNote = article.source
+    ? `Originally published on <a class="text-link" href="${article.source}" target="_blank" rel="noopener noreferrer">${escape(article.sourceLabel || "LinkedIn")} ↗</a>. Read the article here, with illustrations hosted locally.`
+    : escape(article.sourceNote || "");
   const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -126,7 +131,7 @@ ${nested(header)}
 <a class="text-link" href="../../index.html">← Back to the journal</a><div class="eyebrow">${escape(article.category)}</div>
 <h1>${escape(article.title)}</h1><p>${escape(article.description)}</p>
 <div class="article-byline">By Sainath Revankar · <time datetime="${article.date}">${dateLabel(article.date)}</time> · <span data-reading-time>${minutes} min read</span></div>
-<p class="editorial-note">Originally published on <a class="text-link" href="${article.source}" target="_blank" rel="noopener noreferrer">${escape(article.sourceLabel || "LinkedIn")} ↗</a>. Read the article here, with illustrations hosted locally.</p>
+${sourceNote ? `<p class="editorial-note">${sourceNote}</p>` : ""}
 </div></section>
 <section class="section section-white"><div class="container article-layout"><div>
 <article class="article-content">${body}</article>
